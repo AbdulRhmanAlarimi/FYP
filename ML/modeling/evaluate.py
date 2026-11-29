@@ -52,7 +52,8 @@ def export_count_model(X_train, X_val, path):
 # the day each new benign collection started
 BATCH_STARTS = [pd.Timestamp("2026-11-19", tz="UTC"),
                 pd.Timestamp("2026-11-22", tz="UTC"),   # sessions that press "Get Accounts"
-                pd.Timestamp("2026-11-24", tz="UTC")]   # + preferences, logout/restart, refresh, delete beneficiary
+                pd.Timestamp("2026-11-24", tz="UTC"),   # + preferences, logout/restart, refresh, delete beneficiary
+                pd.Timestamp("2026-11-29", tz="UTC")]   # longer sessions, any action after any action
 
 def temporal_split(labels, train=0.5, val=0.2):
     """
