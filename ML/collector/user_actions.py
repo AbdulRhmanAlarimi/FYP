@@ -84,8 +84,19 @@ def view_account_detalis(driver):
 def view_statement(driver):
     """use of the View Statement tile (file read + WebView load)"""
     open_tile(driver, S.TILE["statement"])
-    think(READ_PAUSE)                     
+    think(READ_PAUSE)
+    close_popups(driver)
     go_back(driver)
+
+def close_popups(driver):
+    """press OK on JavaScript alert boxes: the statement file on the emulator still has <script>alert()
+    from the webview_xss attack runs. (RASP events don't show the page content, so the session data is the same)"""
+    for _ in range(5):
+        ok = driver.find_elements(AppiumBy.ID, "android:id/button1")
+        if not ok:
+            return
+        ok[0].click()
+        think(1)
 
 def change_password_and_relogin(driver, user, new_passw):
     """ change password and  restart then log in again"""

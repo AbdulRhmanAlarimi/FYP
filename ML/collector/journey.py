@@ -89,17 +89,13 @@ def abandon_partial(mrng, user_input, state):
 # each state containt a list of (next_state, weight) pairs example "START" : ("ACCOUNT", 5) .....
 
 # this work for loged in user
-FULL_TRANSITIONS = {
-    "START":     [("ACCOUNT",5),("HISTORY",3),("DEPOSIT",2),("BILL",2),("TRANSFER",2),("BENEFICIARY",1),("PROFILE",1)],
-    "ACCOUNT":   [("HISTORY",3),("TRANSFER",2),("DEPOSIT",2),("BILL",1),("PROFILE",1),("STATEMENT",1),("END",3)],
-    "HISTORY":   [("ACCOUNT",2),("TRANSFER",1),("BILL",1),("END",4)],
-    "BENEFICIARY": [("TRANSFER",6),("ACCOUNT",1),("END",1)],
-    "TRANSFER": [("HISTORY",3),("ACCOUNT",2),("BENEFICIARY",1),("DEPOSIT",1),("STATEMENT",1),("END",3)],
-    "BILL":     [("HISTORY",2),("ACCOUNT",1),("END",4)],
-    "PROFILE":  [("ACCOUNT",1),("END",5)],
-    "DEPOSIT":  [("ACCOUNT",3),("HISTORY",2),("END",3)],
-    "STATEMENT": [("ACCOUNT",2),("HISTORY",1),("END",3)],
-}
+# a real user can do any action after any action (also the same one again), so every order is possible.
+# the weight = how often a user picks that action
+ACTION_WEIGHTS = {"ACCOUNT": 5, "HISTORY": 4, "TRANSFER": 3, "DEPOSIT": 2, "BILL": 2,
+                  "BENEFICIARY": 2, "PROFILE": 2, "STATEMENT": 2}
+END_WEIGHT = 3      # 3 / (22 + 3) = 12% chance to stop after each action, about 6 actions per session
+FULL_TRANSITIONS = {state: list(ACTION_WEIGHTS.items()) + ([("END", END_WEIGHT)] if state != "START" else [])
+                    for state in ["START", *ACTION_WEIGHTS]}
 # new users flows
 NEWUSER_TRANSITIONS = {
     "START":   [("ACCOUNT",4),("PROFILE",2),("HISTORY",2),("END",2)],
@@ -184,7 +180,7 @@ def end_session(driver, xrng):
 
 # --------------- Two user types flow ------------------
 
-def login_session_flow(seed, user="dinesh", pw="Dinesh@123$", max_steps=10, debug=False):
+def login_session_flow(seed, user="dinesh", pw="Dinesh@123$", max_steps=12, debug=False):
     rng = random.Random(seed)
     mrng = random.Random(seed + MISTAKE_SEED_OFFSET)
     user_input, payees = UserInput(seed), []
