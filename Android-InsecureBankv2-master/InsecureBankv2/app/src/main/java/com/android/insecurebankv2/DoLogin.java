@@ -177,6 +177,8 @@ public class DoLogin extends Activity {
 					Rasp.send("ME-06", "EXTERNAL_INPUT", "DoLogin", d);
 				} catch (Exception ignored) {};
 
+				if (RaspResponse.inQuietTime()) return;   // blocked while this login was in progress: do not open PostLogin
+				
 				if (result.indexOf("Correct Credentials") != -1) {
 
 					//Add for ME-09, ME-12, ME-13, ME-04
