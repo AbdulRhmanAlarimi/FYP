@@ -155,3 +155,37 @@ class ZScoreBaseline:
         z = z.fillna((diff > 0) * 1000.0) # feature with std == 0 get z = nan, so if they are different 
                                           # in the new X, fill nan with 1000
         return z.max(axis = 1) # maximum z score
+
+class CountCheck:
+    """
+    the phone's count check (CountDetector.java): how far each count is ABOVE normal sessions
+    (one-sided: on the phone counts only grow, so "too few" can't be known before the session ends).
+    score = the largest z. The spread has a floor, so a count never seen in normal sessions (std 0)
+    gives z = 1/floor = 20 for one occurrence, well above the alarm limit
+    """
+    def __init__(self, floor=0.05):
+        self.floor = floor
+
+    def fit(self, X):
+        self.mean, self.spread = X.mean(), X.std().clip(lower=self.floor)
+        return self
+
+    def score(self, X):
+        return ((X - self.mean) / self.spread).max(axis=1)
+
+    # actions a normal user may repeat a few times in one login (save profile, transfer, ...)
+    WRITE_ACTIONS = ["n_ep_updateprofile", "n_ep_dotransfer", "n_ep_deposit", "n_ep_paybill",
+                     "n_ep_addbeneficiary", "n_ep_deletebeneficiary", "n_ep_getaccounts"]
+
+    def export(self, path, limit, allow_writes=5):
+        """save what the phone needs: the counters, their normal mean and spread, and the alarm limit.
+        write actions get a wider spread so the phone allows at least allow_writes of each in one login
+        (it blocks when count > mean + limit * spread)"""
+        spread = self.spread.copy()
+        for f in self.WRITE_ACTIONS:
+            if f in spread:
+                spread[f] = max(spread[f], (allow_writes - self.mean[f]) / limit)
+        model = {"features": list(self.mean.index), "mean": self.mean.tolist(),
+                 "spread": spread.tolist(), "limit": float(limit)}
+        with open(path, "w") as f:
+            json.dump(model, f, indent=1)

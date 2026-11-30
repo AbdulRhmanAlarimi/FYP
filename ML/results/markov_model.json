@@ -1,870 +1,809 @@
 {
  "order": 2,
- "smoothing": 0.01,
- "threshold": 1.1365758535226973,
- "unseen_step": 3.8066624897703196,
+ "smoothing": 0.003,
+ "threshold": 0.8529533241177399,
+ "unseen_step": 3.784189633918261,
  "unseen_after": {
-  "START > START": 12.008505462520652,
-  "START > ME-09|LoginActivity|ANONYMOUS": 12.008505462520652,
-  "ME-09|LoginActivity|ANONYMOUS > ME-09|DoLogin|ANONYMOUS": 12.15606799416964,
-  "ME-09|DoLogin|ANONYMOUS > ME-06": 12.15764366612567,
-  "ME-06 > ME-10|/login": 12.15764366612567,
-  "ME-10|/login > ME-06|SUCCESS": 12.027215082177381,
-  "ME-06|SUCCESS > ME-05": 12.027215082177381,
-  "ME-05 > ME-01": 12.027215082177381,
-  "ME-01 > ME-01": 12.027215082177381,
-  "ME-01 > ME-09|TrackUserContentProvider|AUTHENTICATED": 12.027215082177381,
-  "ME-09|TrackUserContentProvider|AUTHENTICATED > ME-07|INSERT|PARAMETERIZED": 12.027215082177381,
-  "ME-07|INSERT|PARAMETERIZED > ME-02": 12.027215082177381,
-  "ME-02 > ME-09|PostLogin|AUTHENTICATED": 12.027215082177381,
-  "ME-09|PostLogin|AUTHENTICATED > ME-09|BeneficiaryActivity|AUTHENTICATED": 10.062412531523687,
-  "ME-09|BeneficiaryActivity|AUTHENTICATED > ME-10|/getbeneficiaries": 11.503329571296781,
-  "ME-10|/getbeneficiaries > ME-10|/addbeneficiary": 10.788184412819104,
-  "ME-10|/addbeneficiary > ME-10|/getbeneficiaries": 10.790246481804246,
-  "ME-10|/getbeneficiaries > ME-09|DoTransfer|AUTHENTICATED": 10.61508841175432,
-  "ME-09|DoTransfer|AUTHENTICATED > ME-09|BeneficiaryActivity|AUTHENTICATED": 10.590239326007213,
-  "ME-10|/getbeneficiaries > ME-10|/dotransfer": 10.667675506200325,
-  "ME-10|/dotransfer > ME-03": 10.769431909973544,
-  "ME-10|/login > ME-06|FAILURE": 10.058138107405037,
-  "ME-06|FAILURE > ME-09|WrongLogin|ANONYMOUS": 10.058138107405037,
-  "ME-09|WrongLogin|ANONYMOUS > ME-09|LoginActivity|ANONYMOUS": 10.058138107405037,
-  "ME-09|PostLogin|AUTHENTICATED > ME-09|AccountDetailsActivity|AUTHENTICATED": 10.910441319307525,
-  "ME-09|AccountDetailsActivity|AUTHENTICATED > ME-10|/getaccountdetails": 11.69311976074801,
-  "ME-10|/getaccountdetails > ME-10|/getaccountdetails": 11.69395452017709,
-  "ME-09|PostLogin|AUTHENTICATED > ME-09|ProfileActivity|AUTHENTICATED": 9.445017159104065,
-  "ME-09|ProfileActivity|AUTHENTICATED > ME-10|/getprofile": 10.1752307736864,
-  "ME-10|/getprofile > ME-10|/updateprofile": 10.087682353711763,
-  "ME-10|/updateprofile > ME-10|/getprofile": 10.087682353711763,
-  "ME-10|/getaccountdetails > ME-09|BillPaymentActivity|AUTHENTICATED": 8.915297945118109,
-  "ME-09|BillPaymentActivity|AUTHENTICATED > ME-10|/getbillcategories": 10.478554778363584,
-  "ME-10|/getbillcategories > ME-10|/getmyaccounts": 10.478554778363584,
-  "ME-10|/getmyaccounts > ME-10|/getbillhistory": 10.478554778363584,
-  "ME-10|/getbillhistory > ME-10|/paybill": 10.378012196575787,
-  "ME-10|/paybill > ME-10|/getbillhistory": 10.384214728478085,
-  "ME-10|/getaccountdetails > ME-09|TransactionHistoryActivity|AUTHENTICATED": 10.14033675090645,
-  "ME-09|TransactionHistoryActivity|AUTHENTICATED > ME-10|/gettransactions": 11.438686715034695,
-  "ME-10|/gettransactions > ME-10|/gettransactions": 11.438686715034695,
-  "ME-10|/gettransactions > ME-09|BillPaymentActivity|AUTHENTICATED": 9.253878673990666,
-  "ME-09|PostLogin|AUTHENTICATED > ME-09|DepositActivity|AUTHENTICATED": 9.838682329170013,
-  "ME-09|DepositActivity|AUTHENTICATED > ME-10|/getmyaccounts": 10.651241282586945,
-  "ME-10|/getmyaccounts > ME-10|/gettransactions": 11.322309605351453,
-  "ME-10|/gettransactions > ME-10|/deposit": 10.572470106096775,
-  "ME-10|/deposit > ME-10|/getmyaccounts": 10.575027979342014,
-  "ME-09|PostLogin|AUTHENTICATED > ME-09|TransactionHistoryActivity|AUTHENTICATED": 10.330224795919833,
-  "ME-10|/getbillhistory > ME-09|TransactionHistoryActivity|AUTHENTICATED": 9.087607606593886,
-  "ME-10|/gettransactions > ME-09|AccountDetailsActivity|AUTHENTICATED": 10.500811921918736,
-  "ME-10|/getaccountdetails > ME-09|ProfileActivity|AUTHENTICATED": 9.184509611941662,
-  "ME-10|/getaccountdetails > ME-09|ViewStatement|AUTHENTICATED": 8.967631665167133,
-  "ME-09|ViewStatement|AUTHENTICATED > ME-03": 9.56416124693201,
-  "ME-03 > ME-08": 9.56416124693201,
-  "ME-10|/getprofile > ME-09|AccountDetailsActivity|AUTHENTICATED": 8.305236829492593,
-  "ME-08 > ME-09|AccountDetailsActivity|AUTHENTICATED": 8.421783006611578,
-  "ME-09|LoginActivity|ANONYMOUS > ME-09|SignUpActivity|ANONYMOUS": 10.2126252970172,
-  "ME-09|SignUpActivity|ANONYMOUS > ME-10|/signup": 10.2126252970172,
-  "ME-10|/signup > ME-09|LoginActivity|ANONYMOUS": 10.2126252970172,
-  "ME-10|/getaccountdetails > ME-09|ChangePassword|AUTHENTICATED": 7.6708948313621175,
-  "ME-09|ChangePassword|AUTHENTICATED > ME-10|/changepassword": 8.05356916913454,
-  "ME-10|/changepassword > ME-09|LoginActivity|ANONYMOUS": 8.05356916913454,
-  "ME-09|PostLogin|AUTHENTICATED > ME-09|BillPaymentActivity|AUTHENTICATED": 9.683152553543957,
-  "ME-10|/getaccountdetails > ME-09|DepositActivity|AUTHENTICATED": 9.707776758623158,
-  "ME-10|/gettransactions > ME-09|TransactionHistoryActivity|AUTHENTICATED": 9.379661116592885,
-  "ME-10|/getaccountdetails > ME-09|BeneficiaryActivity|AUTHENTICATED": 9.244258590179644,
-  "ME-03 > ME-09|DepositActivity|AUTHENTICATED": 8.280204233279974,
-  "ME-10|/gettransactions > ME-04": 6.300785794663244,
-  "ME-03 > ME-09|AccountDetailsActivity|AUTHENTICATED": 9.163772736159848,
-  "ME-10|/getprofile > ME-09|ChangePassword|AUTHENTICATED": 6.951772164398911,
-  "ME-03 > ME-09|ViewStatement|AUTHENTICATED": 8.021256180143997,
-  "ME-08 > ME-09|TransactionHistoryActivity|AUTHENTICATED": 7.20414929203594,
-  "ME-10|/getbillhistory > ME-09|AccountDetailsActivity|AUTHENTICATED": 8.545780648268149,
-  "ME-10|/gettransactions > ME-09|DoTransfer|AUTHENTICATED": 8.22817689595132,
-  "ME-03 > ME-09|TransactionHistoryActivity|AUTHENTICATED": 9.36263218231844,
-  "ME-10|/getaccountdetails > ME-09|DoTransfer|AUTHENTICATED": 8.305236829492593,
-  "ME-09|DoTransfer|AUTHENTICATED > ME-09|AccountDetailsActivity|AUTHENTICATED": 6.4692503167957724,
-  "ME-10|/gettransactions > ME-09|BeneficiaryActivity|AUTHENTICATED": 9.076237387452702,
-  "ME-10|/getbeneficiaries > ME-09|BeneficiaryActivity|AUTHENTICATED": 7.953318346560431,
-  "ME-04 > ME-04": 8.11522197256233,
-  "ME-04 > ME-10|/deposit": 4.976733742420574,
-  "ME-10|/getbeneficiaries > ME-04": 6.61338421837956,
-  "ME-04 > ME-10|/addbeneficiary": 5.501258210544727,
-  "ME-09|DoTransfer|AUTHENTICATED > ME-04": 4.976733742420574,
-  "ME-04 > ME-09|BeneficiaryActivity|AUTHENTICATED": 4.976733742420574,
-  "ME-04 > ME-10|/dotransfer": 5.84354441703136,
-  "ME-04 > ME-09|TransactionHistoryActivity|AUTHENTICATED": 5.84354441703136,
-  "ME-10|/getaccountdetails > ME-04": 5.501258210544727,
-  "ME-09|LoginActivity|ANONYMOUS > ME-04": 5.84354441703136,
-  "ME-04 > ME-09|DoLogin|ANONYMOUS": 5.84354441703136,
-  "ME-10|/getbeneficiaries > ME-09|AccountDetailsActivity|AUTHENTICATED": 7.76004068088038,
-  "ME-03 > ME-09|BeneficiaryActivity|AUTHENTICATED": 8.11522197256233,
-  "ME-09|PostLogin|AUTHENTICATED > ME-04": 5.501258210544727,
-  "ME-04 > ME-09|BillPaymentActivity|AUTHENTICATED": 4.976733742420574,
-  "ME-10|/addbeneficiary > ME-09|DoTransfer|AUTHENTICATED": 4.976733742420574,
-  "ME-09|DoTransfer|AUTHENTICATED > ME-10|/getbeneficiaries": 4.976733742420574,
-  "ME-09|DoTransfer|AUTHENTICATED > ME-09|TransactionHistoryActivity|AUTHENTICATED": 6.61338421837956,
-  "ME-10|/getbillhistory > ME-04": 5.501258210544727,
-  "ME-04 > ME-10|/paybill": 5.501258210544727,
-  "ME-09|PostLogin|AUTHENTICATED > ME-09|DoTransfer|AUTHENTICATED": 6.851184927493742,
-  "ME-04 > ME-09|AccountDetailsActivity|AUTHENTICATED": 5.84354441703136,
-  "ME-09|DoTransfer|AUTHENTICATED > ME-09|ViewStatement|AUTHENTICATED": 6.4692503167957724,
-  "ME-09|DoTransfer|AUTHENTICATED > ME-10|/getaccounts": 8.967631665167133,
-  "ME-10|/getaccounts > ME-09|BeneficiaryActivity|AUTHENTICATED": 8.967631665167133,
-  "ME-09|DoTransfer|AUTHENTICATED > ME-09|DepositActivity|AUTHENTICATED": 4.976733742420574,
-  "ME-09|AccountDetailsActivity|AUTHENTICATED > ME-10|/addbeneficiary": 4.976733742420574,
-  "ME-10|/addbeneficiary > ME-10|/getaccountdetails": 4.976733742420574,
-  "ME-10|/getaccountdetails > ME-10|/getbeneficiaries": 4.976733742420574,
-  "ME-10|/getbeneficiaries > ME-10|/getaccountdetails": 4.976733742420574,
-  "ME-10|/getbeneficiaries > ME-10|/getaccounts": 8.353497098745448,
-  "ME-10|/getaccounts > ME-10|/dotransfer": 8.353497098745448,
-  "ME-09|TransactionHistoryActivity|AUTHENTICATED > ME-10|/paybill": 4.976733742420574,
-  "ME-10|/paybill > ME-10|/gettransactions": 4.976733742420574,
-  "ME-10|/gettransactions > ME-10|/getbillhistory": 4.976733742420574,
-  "ME-10|/getbillhistory > ME-10|/gettransactions": 4.976733742420574,
-  "ME-09|AccountDetailsActivity|AUTHENTICATED > ME-10|/dotransfer": 4.976733742420574,
-  "ME-03 > ME-10|/getaccountdetails": 4.976733742420574,
-  "ME-10|/gettransactions > ME-09|LoginActivity|AUTHENTICATED": 8.08487062913819,
-  "ME-09|PostLogin|AUTHENTICATED > ME-09|FilePrefActivity|AUTHENTICATED": 7.841885928984623,
-  "ME-09|FilePrefActivity|AUTHENTICATED > ME-09|ProfileActivity|AUTHENTICATED": 5.501258210544727,
-  "ME-10|/getprofile > ME-10|/getprofile": 7.20414929203594,
-  "ME-10|/getprofile > ME-09|LoginActivity|AUTHENTICATED": 7.126890808898808,
-  "ME-10|/getbillhistory > ME-10|/getbillhistory": 7.3427791893318455,
-  "ME-09|FilePrefActivity|AUTHENTICATED > ME-09|AccountDetailsActivity|AUTHENTICATED": 6.739336627357174,
-  "ME-10|/getaccountdetails > ME-09|LoginActivity|AUTHENTICATED": 7.623153068476902,
-  "ME-10|/getbillhistory > ME-09|LoginActivity|AUTHENTICATED": 7.0431599159883405,
-  "ME-10|/gettransactions > ME-10|/getmyaccounts": 7.20414929203594,
-  "ME-09|FilePrefActivity|AUTHENTICATED > ME-09|BillPaymentActivity|AUTHENTICATED": 5.501258210544727,
-  "ME-09|PostLogin|AUTHENTICATED > ME-09|LoginActivity|AUTHENTICATED": 5.84354441703136,
-  "ME-09|FilePrefActivity|AUTHENTICATED > ME-09|DepositActivity|AUTHENTICATED": 5.501258210544727,
-  "ME-09|FilePrefActivity|AUTHENTICATED > ME-09|BeneficiaryActivity|AUTHENTICATED": 6.09807428216624,
-  "ME-10|/getbeneficiaries > ME-10|/deletebeneficiary": 7.275864600546533,
-  "ME-10|/deletebeneficiary > ME-10|/getbeneficiaries": 7.275864600546533,
-  "ME-03 > ME-09|LoginActivity|AUTHENTICATED": 6.300785794663244,
-  "ME-08 > ME-09|DoTransfer|AUTHENTICATED": 5.501258210544727,
-  "ME-10|/getbeneficiaries > ME-09|DepositActivity|AUTHENTICATED": 6.61338421837956,
-  "ME-09|PostLogin|AUTHENTICATED > ME-09|ViewStatement|AUTHENTICATED": 5.84354441703136,
-  "ME-08 > ME-09|BillPaymentActivity|AUTHENTICATED": 6.300785794663244,
-  "ME-10|/getprofile > ME-09|BillPaymentActivity|AUTHENTICATED": 6.09807428216624,
-  "ME-10|/getbillhistory > ME-09|BeneficiaryActivity|AUTHENTICATED": 6.851184927493742,
-  "ME-03 > ME-09|ProfileActivity|AUTHENTICATED": 6.4692503167957724,
-  "ME-10|/getprofile > ME-09|BeneficiaryActivity|AUTHENTICATED": 6.61338421837956,
-  "ME-10|/getbeneficiaries > ME-09|TransactionHistoryActivity|AUTHENTICATED": 7.0431599159883405,
-  "ME-08 > ME-09|DepositActivity|AUTHENTICATED": 5.84354441703136,
-  "ME-10|/gettransactions > ME-09|ViewStatement|AUTHENTICATED": 7.20414929203594,
-  "ME-10|/gettransactions > ME-09|DepositActivity|AUTHENTICATED": 7.126890808898808,
-  "ME-08 > ME-09|ProfileActivity|AUTHENTICATED": 4.976733742420574,
-  "ME-03 > ME-09|DoTransfer|AUTHENTICATED": 6.951772164398911,
-  "ME-10|/getbillhistory > ME-09|ProfileActivity|AUTHENTICATED": 6.61338421837956,
-  "ME-10|/getprofile > ME-09|ViewStatement|AUTHENTICATED": 5.84354441703136,
-  "ME-08 > ME-09|BeneficiaryActivity|AUTHENTICATED": 6.851184927493742,
-  "ME-10|/gettransactions > ME-09|ProfileActivity|AUTHENTICATED": 7.275864600546533,
-  "ME-10|/getprofile > ME-09|DepositActivity|AUTHENTICATED": 6.09807428216624,
-  "ME-10|/getprofile > ME-09|TransactionHistoryActivity|AUTHENTICATED": 7.0431599159883405,
-  "ME-10|/getaccountdetails > ME-09|AccountDetailsActivity|AUTHENTICATED": 7.520234556474628,
-  "ME-10|/getbeneficiaries > ME-09|BillPaymentActivity|AUTHENTICATED": 5.501258210544727,
-  "ME-10|/getprofile > ME-09|DoTransfer|AUTHENTICATED": 5.501258210544727,
-  "ME-10|/getprofile > ME-09|ProfileActivity|AUTHENTICATED": 6.300785794663244,
-  "ME-10|/getbillhistory > ME-09|DepositActivity|AUTHENTICATED": 5.501258210544727,
-  "ME-10|/getbeneficiaries > ME-10|/getbeneficiaries": 6.300785794663244,
-  "ME-09|FilePrefActivity|AUTHENTICATED > ME-09|TransactionHistoryActivity|AUTHENTICATED": 5.84354441703136,
-  "ME-10|/getbeneficiaries > ME-09|ProfileActivity|AUTHENTICATED": 5.84354441703136,
-  "ME-09|DoTransfer|AUTHENTICATED > ME-09|ProfileActivity|AUTHENTICATED": 4.976733742420574,
-  "ME-10|/getbeneficiaries > ME-09|LoginActivity|AUTHENTICATED": 5.84354441703136,
-  "ME-10|/getbeneficiaries > ME-09|ViewStatement|AUTHENTICATED": 5.501258210544727,
-  "ME-08 > ME-09|ViewStatement|AUTHENTICATED": 6.09807428216624,
-  "ME-03 > ME-09|BillPaymentActivity|AUTHENTICATED": 5.84354441703136,
-  "ME-09|FilePrefActivity|AUTHENTICATED > ME-04": 4.976733742420574,
-  "ME-04 > ME-09|DepositActivity|AUTHENTICATED": 4.976733742420574,
-  "ME-09|FilePrefActivity|AUTHENTICATED > ME-09|ViewStatement|AUTHENTICATED": 5.84354441703136,
-  "ME-10|/getbillhistory > ME-09|DoTransfer|AUTHENTICATED": 4.976733742420574
+  "START > START": 13.29526963796634,
+  "START > ME-09|LoginActivity|ANONYMOUS": 13.29526963796634,
+  "ME-09|LoginActivity|ANONYMOUS > ME-09|DoLogin|ANONYMOUS": 13.443060408624424,
+  "ME-09|DoLogin|ANONYMOUS > ME-06": 13.443060408624424,
+  "ME-06 > ME-10|/login": 13.443060408624424,
+  "ME-10|/login > ME-06|SUCCESS": 13.315257733543962,
+  "ME-06|SUCCESS > ME-05": 13.315257733543962,
+  "ME-05 > ME-01": 13.315257733543962,
+  "ME-01 > ME-01": 13.315257733543962,
+  "ME-01 > ME-09|TrackUserContentProvider|AUTHENTICATED": 13.315257733543962,
+  "ME-09|TrackUserContentProvider|AUTHENTICATED > ME-07|INSERT|PARAMETERIZED": 13.315257733543962,
+  "ME-07|INSERT|PARAMETERIZED > ME-02": 13.315257733543962,
+  "ME-02 > ME-09|PostLogin|AUTHENTICATED": 13.315257733543962,
+  "ME-09|PostLogin|AUTHENTICATED > ME-09|BeneficiaryActivity|AUTHENTICATED": 11.34699680738243,
+  "ME-09|BeneficiaryActivity|AUTHENTICATED > ME-10|/getbeneficiaries": 12.882524565924161,
+  "ME-10|/getbeneficiaries > ME-10|/addbeneficiary": 12.172398654167576,
+  "ME-10|/addbeneficiary > ME-10|/getbeneficiaries": 12.170673421178307,
+  "ME-10|/getbeneficiaries > ME-09|DoTransfer|AUTHENTICATED": 11.92973047708135,
+  "ME-09|DoTransfer|AUTHENTICATED > ME-09|BeneficiaryActivity|AUTHENTICATED": 11.896217672235332,
+  "ME-10|/getbeneficiaries > ME-10|/dotransfer": 12.001775382012324,
+  "ME-10|/dotransfer > ME-03": 12.135528571550486,
+  "ME-10|/login > ME-06|FAILURE": 11.323103852944445,
+  "ME-06|FAILURE > ME-09|WrongLogin|ANONYMOUS": 11.323103852944445,
+  "ME-09|WrongLogin|ANONYMOUS > ME-09|LoginActivity|ANONYMOUS": 11.323103852944445,
+  "ME-09|PostLogin|AUTHENTICATED > ME-09|AccountDetailsActivity|AUTHENTICATED": 12.17926997499917,
+  "ME-09|AccountDetailsActivity|AUTHENTICATED > ME-10|/getaccountdetails": 13.02668326251579,
+  "ME-10|/getaccountdetails > ME-10|/getaccountdetails": 13.027416598228664,
+  "ME-09|PostLogin|AUTHENTICATED > ME-09|ProfileActivity|AUTHENTICATED": 10.692944413233482,
+  "ME-09|ProfileActivity|AUTHENTICATED > ME-10|/getprofile": 11.55895627005206,
+  "ME-10|/getprofile > ME-10|/updateprofile": 11.479478982148802,
+  "ME-10|/updateprofile > ME-10|/getprofile": 11.479478982148802,
+  "ME-10|/getaccountdetails > ME-09|BillPaymentActivity|AUTHENTICATED": 10.21747069940728,
+  "ME-09|BillPaymentActivity|AUTHENTICATED > ME-10|/getbillcategories": 11.866236089260202,
+  "ME-10|/getbillcategories > ME-10|/getmyaccounts": 11.866236089260202,
+  "ME-10|/getmyaccounts > ME-10|/getbillhistory": 11.866236089260202,
+  "ME-10|/getbillhistory > ME-10|/paybill": 11.778188089234645,
+  "ME-10|/paybill > ME-10|/getbillhistory": 11.778188089234645,
+  "ME-10|/getaccountdetails > ME-09|TransactionHistoryActivity|AUTHENTICATED": 11.426393972817449,
+  "ME-09|TransactionHistoryActivity|AUTHENTICATED > ME-10|/gettransactions": 12.768666850716937,
+  "ME-10|/gettransactions > ME-10|/gettransactions": 12.768666850716937,
+  "ME-10|/gettransactions > ME-09|BillPaymentActivity|AUTHENTICATED": 10.630488505852583,
+  "ME-09|PostLogin|AUTHENTICATED > ME-09|DepositActivity|AUTHENTICATED": 11.082819242945613,
+  "ME-09|DepositActivity|AUTHENTICATED > ME-10|/getmyaccounts": 11.983204056410395,
+  "ME-10|/getmyaccounts > ME-10|/gettransactions": 12.660467590592756,
+  "ME-10|/gettransactions > ME-10|/deposit": 11.907513857708004,
+  "ME-10|/deposit > ME-10|/getmyaccounts": 11.90975786267091,
+  "ME-09|PostLogin|AUTHENTICATED > ME-09|TransactionHistoryActivity|AUTHENTICATED": 11.611660077735664,
+  "ME-10|/getbillhistory > ME-09|TransactionHistoryActivity|AUTHENTICATED": 10.464359693786255,
+  "ME-10|/gettransactions > ME-09|AccountDetailsActivity|AUTHENTICATED": 11.793411709440207,
+  "ME-10|/getaccountdetails > ME-09|ProfileActivity|AUTHENTICATED": 10.501701149037334,
+  "ME-10|/getaccountdetails > ME-09|ViewStatement|AUTHENTICATED": 10.28797868091597,
+  "ME-09|ViewStatement|AUTHENTICATED > ME-03": 11.127909833729474,
+  "ME-03 > ME-08": 11.127909833729474,
+  "ME-10|/getprofile > ME-09|AccountDetailsActivity|AUTHENTICATED": 9.703653543990875,
+  "ME-08 > ME-09|AccountDetailsActivity|AUTHENTICATED": 9.800568498528287,
+  "ME-09|LoginActivity|ANONYMOUS > ME-09|SignUpActivity|ANONYMOUS": 11.506679331764838,
+  "ME-09|SignUpActivity|ANONYMOUS > ME-10|/signup": 11.506679331764838,
+  "ME-10|/signup > ME-09|LoginActivity|ANONYMOUS": 11.506679331764838,
+  "ME-10|/getaccountdetails > ME-09|ChangePassword|AUTHENTICATED": 9.033284924854728,
+  "ME-09|ChangePassword|AUTHENTICATED > ME-10|/changepassword": 9.396321889601625,
+  "ME-10|/changepassword > ME-09|LoginActivity|ANONYMOUS": 9.396321889601625,
+  "ME-09|PostLogin|AUTHENTICATED > ME-09|BillPaymentActivity|AUTHENTICATED": 11.002832905780068,
+  "ME-10|/getaccountdetails > ME-09|DepositActivity|AUTHENTICATED": 10.974682965621327,
+  "ME-10|/gettransactions > ME-09|TransactionHistoryActivity|AUTHENTICATED": 10.77987253667438,
+  "ME-10|/getaccountdetails > ME-09|BeneficiaryActivity|AUTHENTICATED": 10.66220397286065,
+  "ME-03 > ME-09|DepositActivity|AUTHENTICATED": 9.64064984267772,
+  "ME-03 > ME-09|AccountDetailsActivity|AUTHENTICATED": 10.51986167429016,
+  "ME-10|/getprofile > ME-09|ChangePassword|AUTHENTICATED": 8.218966833977671,
+  "ME-03 > ME-09|ViewStatement|AUTHENTICATED": 9.501317011377393,
+  "ME-08 > ME-09|TransactionHistoryActivity|AUTHENTICATED": 8.950359930609999,
+  "ME-10|/getbillhistory > ME-09|AccountDetailsActivity|AUTHENTICATED": 9.985558970216001,
+  "ME-10|/gettransactions > ME-09|DoTransfer|AUTHENTICATED": 9.596328133212086,
+  "ME-03 > ME-09|TransactionHistoryActivity|AUTHENTICATED": 10.630488505852583,
+  "ME-10|/getaccountdetails > ME-09|DoTransfer|AUTHENTICATED": 9.723802517063303,
+  "ME-09|DoTransfer|AUTHENTICATED > ME-09|AccountDetailsActivity|AUTHENTICATED": 8.020927718981577,
+  "ME-10|/gettransactions > ME-09|BeneficiaryActivity|AUTHENTICATED": 10.492495693354927,
+  "ME-10|/getbeneficiaries > ME-09|BeneficiaryActivity|AUTHENTICATED": 9.618734519590227,
+  "ME-10|/getbeneficiaries > ME-09|AccountDetailsActivity|AUTHENTICATED": 9.247379219411169,
+  "ME-03 > ME-09|BeneficiaryActivity|AUTHENTICATED": 9.396321889601625,
+  "ME-10|/addbeneficiary > ME-09|DoTransfer|AUTHENTICATED": 5.9331289700950185,
+  "ME-09|DoTransfer|AUTHENTICATED > ME-10|/getbeneficiaries": 5.9331289700950185,
+  "ME-09|DoTransfer|AUTHENTICATED > ME-09|TransactionHistoryActivity|AUTHENTICATED": 7.773734690314921,
+  "ME-09|PostLogin|AUTHENTICATED > ME-09|DoTransfer|AUTHENTICATED": 8.218966833977671,
+  "ME-09|DoTransfer|AUTHENTICATED > ME-09|ViewStatement|AUTHENTICATED": 7.622663951323595,
+  "ME-09|DoTransfer|AUTHENTICATED > ME-10|/getaccounts": 10.614245417355734,
+  "ME-10|/getaccounts > ME-09|BeneficiaryActivity|AUTHENTICATED": 10.614245417355734,
+  "ME-09|DoTransfer|AUTHENTICATED > ME-09|DepositActivity|AUTHENTICATED": 5.9331289700950185,
+  "ME-09|AccountDetailsActivity|AUTHENTICATED > ME-10|/addbeneficiary": 5.9331289700950185,
+  "ME-10|/addbeneficiary > ME-10|/getaccountdetails": 5.9331289700950185,
+  "ME-10|/getaccountdetails > ME-10|/getbeneficiaries": 5.9331289700950185,
+  "ME-10|/getbeneficiaries > ME-10|/getaccountdetails": 5.9331289700950185,
+  "ME-10|/getbeneficiaries > ME-10|/getaccounts": 10.045160710852274,
+  "ME-10|/getaccounts > ME-10|/dotransfer": 10.045160710852274,
+  "ME-09|TransactionHistoryActivity|AUTHENTICATED > ME-10|/paybill": 5.9331289700950185,
+  "ME-10|/paybill > ME-10|/gettransactions": 5.9331289700950185,
+  "ME-10|/gettransactions > ME-10|/getbillhistory": 5.9331289700950185,
+  "ME-10|/getbillhistory > ME-10|/gettransactions": 5.9331289700950185,
+  "ME-09|AccountDetailsActivity|AUTHENTICATED > ME-10|/dotransfer": 5.9331289700950185,
+  "ME-03 > ME-10|/getaccountdetails": 5.9331289700950185,
+  "ME-10|/gettransactions > ME-09|LoginActivity|AUTHENTICATED": 9.573408171333853,
+  "ME-09|PostLogin|AUTHENTICATED > ME-09|FilePrefActivity|AUTHENTICATED": 9.525929397680972,
+  "ME-09|FilePrefActivity|AUTHENTICATED > ME-09|ProfileActivity|AUTHENTICATED": 6.950814768442584,
+  "ME-10|/getprofile > ME-10|/getprofile": 8.859931469616097,
+  "ME-10|/getprofile > ME-09|LoginActivity|AUTHENTICATED": 8.52595469708481,
+  "ME-10|/getbillhistory > ME-10|/getbillhistory": 9.368255386368899,
+  "ME-09|FilePrefActivity|AUTHENTICATED > ME-09|AccountDetailsActivity|AUTHENTICATED": 8.384194989953373,
+  "ME-10|/getaccountdetails > ME-09|LoginActivity|AUTHENTICATED": 9.10985683339786,
+  "ME-10|/getbillhistory > ME-09|LoginActivity|AUTHENTICATED": 8.589947867325149,
+  "ME-10|/gettransactions > ME-10|/getmyaccounts": 8.760505316132077,
+  "ME-09|FilePrefActivity|AUTHENTICATED > ME-09|BillPaymentActivity|AUTHENTICATED": 6.950814768442584,
+  "ME-09|PostLogin|AUTHENTICATED > ME-09|LoginActivity|AUTHENTICATED": 7.444638437067417,
+  "ME-09|FilePrefActivity|AUTHENTICATED > ME-09|DepositActivity|AUTHENTICATED": 6.950814768442584,
+  "ME-09|FilePrefActivity|AUTHENTICATED > ME-09|BeneficiaryActivity|AUTHENTICATED": 7.773734690314921,
+  "ME-10|/getbeneficiaries > ME-10|/deletebeneficiary": 9.07230360729253,
+  "ME-10|/deletebeneficiary > ME-10|/getbeneficiaries": 9.07230360729253,
+  "ME-03 > ME-09|LoginActivity|AUTHENTICATED": 8.304989580140361,
+  "ME-08 > ME-09|DoTransfer|AUTHENTICATED": 7.622663951323595,
+  "ME-10|/getbeneficiaries > ME-09|DepositActivity|AUTHENTICATED": 8.218966833977671,
+  "ME-09|PostLogin|AUTHENTICATED > ME-09|ViewStatement|AUTHENTICATED": 8.020927718981577,
+  "ME-08 > ME-09|BillPaymentActivity|AUTHENTICATED": 8.218966833977671,
+  "ME-10|/getprofile > ME-09|BillPaymentActivity|AUTHENTICATED": 7.773734690314921,
+  "ME-10|/getbillhistory > ME-09|BeneficiaryActivity|AUTHENTICATED": 8.457584719810926,
+  "ME-03 > ME-09|ProfileActivity|AUTHENTICATED": 8.218966833977671,
+  "ME-10|/getprofile > ME-09|BeneficiaryActivity|AUTHENTICATED": 8.218966833977671,
+  "ME-10|/getbeneficiaries > ME-09|TransactionHistoryActivity|AUTHENTICATED": 8.589947867325149,
+  "ME-08 > ME-09|DepositActivity|AUTHENTICATED": 7.904949886080128,
+  "ME-10|/gettransactions > ME-09|ViewStatement|AUTHENTICATED": 9.1460507087598,
+  "ME-10|/gettransactions > ME-09|DepositActivity|AUTHENTICATED": 9.10985683339786,
+  "ME-08 > ME-09|ProfileActivity|AUTHENTICATED": 7.227904541571419,
+  "ME-03 > ME-09|DoTransfer|AUTHENTICATED": 8.90616751534989,
+  "ME-10|/getbillhistory > ME-09|ProfileActivity|AUTHENTICATED": 8.218966833977671,
+  "ME-10|/getprofile > ME-09|ViewStatement|AUTHENTICATED": 7.773734690314921,
+  "ME-08 > ME-09|BeneficiaryActivity|AUTHENTICATED": 8.52595469708481,
+  "ME-10|/gettransactions > ME-09|ProfileActivity|AUTHENTICATED": 9.1460507087598,
+  "ME-10|/getprofile > ME-09|DepositActivity|AUTHENTICATED": 7.904949886080128,
+  "ME-10|/getprofile > ME-09|TransactionHistoryActivity|AUTHENTICATED": 8.90616751534989,
+  "ME-10|/getaccountdetails > ME-09|AccountDetailsActivity|AUTHENTICATED": 9.7629219539825,
+  "ME-10|/getbeneficiaries > ME-09|BillPaymentActivity|AUTHENTICATED": 6.950814768442584,
+  "ME-10|/getprofile > ME-09|DoTransfer|AUTHENTICATED": 7.444638437067417,
+  "ME-10|/getprofile > ME-09|ProfileActivity|AUTHENTICATED": 7.904949886080128,
+  "ME-10|/getbillhistory > ME-09|DepositActivity|AUTHENTICATED": 7.622663951323595,
+  "ME-10|/getbeneficiaries > ME-10|/getbeneficiaries": 8.650091050067152,
+  "ME-09|FilePrefActivity|AUTHENTICATED > ME-09|TransactionHistoryActivity|AUTHENTICATED": 7.773734690314921,
+  "ME-10|/getbeneficiaries > ME-09|ProfileActivity|AUTHENTICATED": 7.773734690314921,
+  "ME-09|DoTransfer|AUTHENTICATED > ME-09|ProfileActivity|AUTHENTICATED": 5.9331289700950185,
+  "ME-10|/getbeneficiaries > ME-09|LoginActivity|AUTHENTICATED": 8.304989580140361,
+  "ME-10|/getbeneficiaries > ME-09|ViewStatement|AUTHENTICATED": 8.020927718981577,
+  "ME-08 > ME-09|ViewStatement|AUTHENTICATED": 8.020927718981577,
+  "ME-03 > ME-09|BillPaymentActivity|AUTHENTICATED": 8.020927718981577,
+  "ME-09|FilePrefActivity|AUTHENTICATED > ME-09|ViewStatement|AUTHENTICATED": 7.227904541571419,
+  "ME-10|/getbillhistory > ME-09|DoTransfer|AUTHENTICATED": 7.622663951323595,
+  "ME-10|/getbillhistory > ME-09|ViewStatement|AUTHENTICATED": 7.227904541571419,
+  "ME-09|DoTransfer|AUTHENTICATED > ME-09|BillPaymentActivity|AUTHENTICATED": 5.9331289700950185,
+  "ME-08 > ME-09|LoginActivity|AUTHENTICATED": 7.622663951323595,
+  "ME-09|DoTransfer|AUTHENTICATED > ME-09|DoTransfer|AUTHENTICATED": 5.9331289700950185,
+  "ME-10|/getbillhistory > ME-09|BillPaymentActivity|AUTHENTICATED": 7.773734690314921,
+  "ME-08 > ME-10|/deposit": 5.9331289700950185
  },
  "pairs": {
   "START > START": {
-   "ME-09|LoginActivity|ANONYMOUS": 0.0002680916158219207
+   "ME-09|LoginActivity|ANONYMOUS": 7.234723310046172e-05
   },
   "START > ME-09|LoginActivity|ANONYMOUS": {
-   "ME-09|DoLogin|ANONYMOUS": 0.1836859157844054,
-   "ME-09|SignUpActivity|ANONYMOUS": 1.7974964462064873,
-   "ME-04": 6.301395197771777
+   "ME-09|DoLogin|ANONYMOUS": 0.1829545762155332,
+   "ME-09|SignUpActivity|ANONYMOUS": 1.7890230940834875
   },
   "ME-09|LoginActivity|ANONYMOUS > ME-09|DoLogin|ANONYMOUS": {
-   "ME-06": 0.00023130746647973693
+   "ME-06": 6.24072508720097e-05
   },
   "ME-09|DoLogin|ANONYMOUS > ME-06": {
-   "ME-10|/login": 0.00023094324672380315
+   "ME-10|/login": 6.24072508720097e-05
   },
   "ME-06 > ME-10|/login": {
-   "ME-06|SUCCESS": 0.13069170564957372,
-   "ME-06|FAILURE": 2.101392109037914
+   "ME-06|SUCCESS": 0.1278735905358008,
+   "ME-06|FAILURE": 2.120476575444387
   },
   "ME-10|/login > ME-06|SUCCESS": {
-   "ME-05": 0.00026312170128423804
+   "ME-05": 7.091545533858153e-05
   },
   "ME-06|SUCCESS > ME-05": {
-   "ME-01": 0.00026312170128423804
+   "ME-01": 7.091545533858153e-05
   },
   "ME-05 > ME-01": {
-   "ME-01": 0.00026312170128423804
+   "ME-01": 7.091545533858153e-05
   },
   "ME-01 > ME-01": {
-   "ME-09|TrackUserContentProvider|AUTHENTICATED": 0.00026312170128423804
+   "ME-09|TrackUserContentProvider|AUTHENTICATED": 7.091545533858153e-05
   },
   "ME-01 > ME-09|TrackUserContentProvider|AUTHENTICATED": {
-   "ME-07|INSERT|PARAMETERIZED": 0.00026312170128423804
+   "ME-07|INSERT|PARAMETERIZED": 7.091545533858153e-05
   },
   "ME-09|TrackUserContentProvider|AUTHENTICATED > ME-07|INSERT|PARAMETERIZED": {
-   "ME-02": 0.00026312170128423804
+   "ME-02": 7.091545533858153e-05
   },
   "ME-07|INSERT|PARAMETERIZED > ME-02": {
-   "ME-09|PostLogin|AUTHENTICATED": 0.00026312170128423804
+   "ME-09|PostLogin|AUTHENTICATED": 7.091545533858153e-05
   },
   "ME-02 > ME-09|PostLogin|AUTHENTICATED": {
-   "ME-09|BeneficiaryActivity|AUTHENTICATED": 1.9666810467019695,
-   "ME-09|AccountDetailsActivity|AUTHENTICATED": 1.117577812398765,
-   "ME-09|ProfileActivity|AUTHENTICATED": 2.585683627307688,
-   "ME-09|DepositActivity|AUTHENTICATED": 2.1908828048286613,
-   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 1.698427115032318,
-   "END": 3.1734068072001835,
-   "ME-09|BillPaymentActivity|AUTHENTICATED": 2.3468085829085066,
-   "ME-04": 6.723910174118306,
-   "ME-09|DoTransfer|AUTHENTICATED": 5.223709824569044,
-   "ME-09|FilePrefActivity|AUTHENTICATED": 4.202769151299762,
-   "ME-09|LoginActivity|AUTHENTICATED": 6.320104817428506,
-   "ME-09|ViewStatement|AUTHENTICATED": 6.320104817428506
+   "ME-09|BeneficiaryActivity|AUTHENTICATED": 1.9687686652575258,
+   "ME-09|AccountDetailsActivity|AUTHENTICATED": 1.1362086234286006,
+   "ME-09|ProfileActivity|AUTHENTICATED": 2.6232900936290973,
+   "ME-09|DepositActivity|AUTHENTICATED": 2.2330998001691453,
+   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 1.703987304449836,
+   "END": 3.1622703610962515,
+   "ME-09|BillPaymentActivity|AUTHENTICATED": 2.313141225811945,
+   "ME-09|DoTransfer|AUTHENTICATED": 5.107946780342159,
+   "ME-09|FilePrefActivity|AUTHENTICATED": 3.792469508470767,
+   "ME-09|LoginActivity|AUTHENTICATED": 5.896077010723867,
+   "ME-09|ViewStatement|AUTHENTICATED": 5.308556888103595
   },
   "ME-09|PostLogin|AUTHENTICATED > ME-09|BeneficiaryActivity|AUTHENTICATED": {
-   "ME-10|/getbeneficiaries": 0.0018784960482748055
+   "ME-10|/getbeneficiaries": 0.0005077390959936028
   },
   "ME-09|BeneficiaryActivity|AUTHENTICATED > ME-10|/getbeneficiaries": {
-   "ME-10|/addbeneficiary": 0.7243524482904311,
-   "ME-10|/dotransfer": 0.8366791566290375,
-   "ME-09|BeneficiaryActivity|AUTHENTICATED": 5.104734636761574,
-   "ME-04": 5.509368143990212,
-   "END": 5.796219306547906,
-   "ME-09|AccountDetailsActivity|AUTHENTICATED": 5.796219306547906,
-   "ME-10|/getaccounts": 3.1602517001273993,
-   "ME-09|DoTransfer|AUTHENTICATED": 6.888209054455522,
-   "ME-10|/deletebeneficiary": 4.258388024959775,
-   "ME-10|/getbeneficiaries": 5.286723470211917,
-   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 6.200024663237706,
-   "ME-09|LoginActivity|AUTHENTICATED": 6.888209054455522
+   "ME-10|/addbeneficiary": 0.7400966188878376,
+   "ME-10|/dotransfer": 0.8810129511847556,
+   "ME-09|BeneficiaryActivity|AUTHENTICATED": 5.281122231340428,
+   "END": 5.9737697866089405,
+   "ME-09|AccountDetailsActivity|AUTHENTICATED": 5.9737697866089405,
+   "ME-10|/getaccounts": 2.839231593697157,
+   "ME-09|DoTransfer|AUTHENTICATED": 7.070386066630336,
+   "ME-10|/deletebeneficiary": 3.81516965962956,
+   "ME-10|/getbeneficiaries": 4.239991776534786,
+   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 6.378735518926453,
+   "ME-09|LoginActivity|AUTHENTICATED": 7.070386066630336
   },
   "ME-10|/getbeneficiaries > ME-10|/addbeneficiary": {
-   "ME-10|/getbeneficiaries": 0.002976869459016539,
-   "ME-09|DoTransfer|AUTHENTICATED": 6.173063895977845
+   "ME-10|/getbeneficiaries": 0.0019480049468268547,
+   "ME-09|DoTransfer|AUTHENTICATED": 6.3602601548737505
   },
   "ME-10|/addbeneficiary > ME-10|/getbeneficiaries": {
-   "ME-09|DoTransfer|AUTHENTICATED": 0.18116453765641666,
-   "END": 3.006605885582992,
-   "ME-09|AccountDetailsActivity|AUTHENTICATED": 3.294149136628289,
-   "ME-09|BeneficiaryActivity|AUTHENTICATED": 3.294149136628289,
-   "ME-09|DepositActivity|AUTHENTICATED": 4.391651547269038,
-   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 4.391651547269038,
-   "ME-09|ProfileActivity|AUTHENTICATED": 5.08313621705537,
-   "ME-04": 5.486941573745169,
-   "ME-09|LoginActivity|AUTHENTICATED": 5.486941573745169,
-   "ME-09|ViewStatement|AUTHENTICATED": 6.1751259649629855
+   "ME-09|DoTransfer|AUTHENTICATED": 0.2522761814554708,
+   "END": 3.02921878357132,
+   "ME-09|AccountDetailsActivity|AUTHENTICATED": 3.1833516083281843,
+   "ME-09|BeneficiaryActivity|AUTHENTICATED": 2.895700782458811,
+   "ME-09|DepositActivity|AUTHENTICATED": 4.163972575737941,
+   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 3.963362467976505,
+   "ME-09|ProfileActivity|AUTHENTICATED": 4.4151918021909005,
+   "ME-09|LoginActivity|AUTHENTICATED": 4.058645382861237,
+   "ME-09|ViewStatement|AUTHENTICATED": 4.4151918021909005,
+   "ME-09|BillPaymentActivity|AUTHENTICATED": 6.358534921884482
   },
   "ME-10|/getbeneficiaries > ME-09|DoTransfer|AUTHENTICATED": {
-   "ME-09|BeneficiaryActivity|AUTHENTICATED": 0.1663448236476944,
-   "ME-04": 5.999967894913061,
-   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 5.311783503695245,
-   "END": 5.999967894913061,
-   "ME-09|ViewStatement|AUTHENTICATED": 5.311783503695245,
-   "ME-10|/getaccounts": 1.9843879795444879
+   "ME-09|BeneficiaryActivity|AUTHENTICATED": 0.20168556801056584,
+   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 5.425941430083642,
+   "END": 6.117591977787525,
+   "ME-09|ViewStatement|AUTHENTICATED": 5.425941430083642,
+   "ME-10|/getaccounts": 1.763840199278896
   },
   "ME-09|DoTransfer|AUTHENTICATED > ME-09|BeneficiaryActivity|AUTHENTICATED": {
-   "ME-10|/getbeneficiaries": 0.0011076707322901442
+   "ME-10|/getbeneficiaries": 0.0002931368504235376
   },
   "ME-10|/getbeneficiaries > ME-10|/dotransfer": {
-   "ME-03": 0.001025091532581108
+   "ME-03": 0.00026376727291819085
   },
   "ME-10|/dotransfer > ME-03": {
-   "END": 1.244207808120436,
-   "ME-09|DepositActivity|AUTHENTICATED": 2.5004437004668882,
-   "ME-09|AccountDetailsActivity|AUTHENTICATED": 1.610279574766795,
-   "ME-09|ViewStatement|AUTHENTICATED": 2.7627310645331775,
-   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 1.4105853296981377,
-   "ME-09|BeneficiaryActivity|AUTHENTICATED": 2.6674511781203516,
-   "ME-10|/getaccountdetails": 6.154311393132285,
-   "ME-09|LoginActivity|AUTHENTICATED": 4.55282580888868,
-   "ME-09|ProfileActivity|AUTHENTICATED": 4.370836975438337,
-   "ME-09|DoTransfer|AUTHENTICATED": 3.860677130658324,
-   "ME-09|BillPaymentActivity|AUTHENTICATED": 5.062321645224669
+   "END": 1.3359325865027005,
+   "ME-09|DepositActivity|AUTHENTICATED": 2.4976789694826205,
+   "ME-09|AccountDetailsActivity|AUTHENTICATED": 1.6168283532623207,
+   "ME-09|ViewStatement|AUTHENTICATED": 2.6374311299348814,
+   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 1.5060798223756935,
+   "ME-09|BeneficiaryActivity|AUTHENTICATED": 2.742783312919044,
+   "ME-10|/getaccountdetails": 6.32339007225666,
+   "ME-09|LoginActivity|AUTHENTICATED": 3.8412289626932505,
+   "ME-09|ProfileActivity|AUTHENTICATED": 3.9282176183486825,
+   "ME-09|DoTransfer|AUTHENTICATED": 3.2352067735384544,
+   "ME-09|BillPaymentActivity|AUTHENTICATED": 4.128827726110119
   },
   "ME-10|/login > ME-06|FAILURE": {
-   "ME-09|WrongLogin|ANONYMOUS": 0.0018865503172804117
+   "ME-09|WrongLogin|ANONYMOUS": 0.0005200197644069732
   },
   "ME-06|FAILURE > ME-09|WrongLogin|ANONYMOUS": {
-   "ME-09|LoginActivity|ANONYMOUS": 0.0018865503172804117
+   "ME-09|LoginActivity|ANONYMOUS": 0.0005200197644069732
   },
   "ME-09|WrongLogin|ANONYMOUS > ME-09|LoginActivity|ANONYMOUS": {
-   "ME-09|DoLogin|ANONYMOUS": 0.0018865503172804117
+   "ME-09|DoLogin|ANONYMOUS": 0.0005200197644069732
   },
   "ME-09|PostLogin|AUTHENTICATED > ME-09|AccountDetailsActivity|AUTHENTICATED": {
-   "ME-10|/getaccountdetails": 0.0008040495289089995
+   "ME-10|/getaccountdetails": 0.00022086488380927905
   },
   "ME-09|AccountDetailsActivity|AUTHENTICATED > ME-10|/getaccountdetails": {
-   "ME-10|/getaccountdetails": 0.000367515017960199
+   "ME-10|/getaccountdetails": 9.463948050734026e-05
   },
   "ME-10|/getaccountdetails > ME-10|/getaccountdetails": {
-   "END": 1.2957402384647214,
-   "ME-09|BillPaymentActivity|AUTHENTICATED": 2.784584114979624,
-   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 1.5553553205508992,
-   "ME-09|ProfileActivity|AUTHENTICATED": 2.5139702682158074,
-   "ME-09|ViewStatement|AUTHENTICATED": 2.7319473105887777,
-   "ME-09|ChangePassword|AUTHENTICATED": 4.04378581933209,
-   "ME-09|DepositActivity|AUTHENTICATED": 1.988856932613982,
-   "ME-09|BeneficiaryActivity|AUTHENTICATED": 2.4539582632933974,
-   "ME-09|DoTransfer|AUTHENTICATED": 3.399654911319856,
-   "ME-04": 6.390649612118016,
-   "ME-09|LoginActivity|AUTHENTICATED": 4.092552185593357,
-   "ME-09|AccountDetailsActivity|AUTHENTICATED": 4.197857175001134
+   "END": 1.3517970524338823,
+   "ME-09|BillPaymentActivity|AUTHENTICATED": 2.811517775953757,
+   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 1.601491601216659,
+   "ME-09|ProfileActivity|AUTHENTICATED": 2.5268982031284613,
+   "ME-09|ViewStatement|AUTHENTICATED": 2.74090270310842,
+   "ME-09|ChangePassword|AUTHENTICATED": 3.9992777902458587,
+   "ME-09|DepositActivity|AUTHENTICATED": 2.053470491280916,
+   "ME-09|BeneficiaryActivity|AUTHENTICATED": 2.3662199067696723,
+   "ME-09|DoTransfer|AUTHENTICATED": 3.3061906042864178,
+   "ME-09|LoginActivity|AUTHENTICATED": 3.922325636971578,
+   "ME-09|AccountDetailsActivity|AUTHENTICATED": 3.266972198689653
   },
   "ME-09|PostLogin|AUTHENTICATED > ME-09|ProfileActivity|AUTHENTICATED": {
-   "ME-10|/getprofile": 0.003485704234372323
+   "ME-10|/getprofile": 0.000976773318616997
   },
   "ME-09|ProfileActivity|AUTHENTICATED > ME-10|/getprofile": {
-   "ME-10|/updateprofile": 0.14506651832376882,
-   "END": 3.004342295173895,
-   "ME-09|ChangePassword|AUTHENTICATED": 5.560110256845141,
-   "ME-09|AccountDetailsActivity|AUTHENTICATED": 4.181269346379831,
-   "ME-10|/getprofile": 3.004342295173895,
-   "ME-09|ProfileActivity|AUTHENTICATED": 5.560110256845141,
-   "ME-09|LoginActivity|AUTHENTICATED": 5.560110256845141,
-   "ME-09|BeneficiaryActivity|AUTHENTICATED": 5.560110256845141,
-   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 5.560110256845141
+   "ME-10|/updateprofile": 0.15509074778202334,
+   "END": 3.184633179668849,
+   "ME-09|ChangePassword|AUTHENTICATED": 5.746817770758233,
+   "ME-09|AccountDetailsActivity|AUTHENTICATED": 4.139775547231964,
+   "ME-10|/getprofile": 2.7051479950748614,
+   "ME-09|ProfileActivity|AUTHENTICATED": 5.746817770758233,
+   "ME-09|LoginActivity|AUTHENTICATED": 5.746817770758233,
+   "ME-09|BeneficiaryActivity|AUTHENTICATED": 5.746817770758233,
+   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 5.746817770758233,
+   "ME-09|DepositActivity|AUTHENTICATED": 5.746817770758233
   },
   "ME-10|/getprofile > ME-10|/updateprofile": {
-   "ME-10|/getprofile": 0.001831578583045163
+   "ME-10|/getprofile": 0.000444724080174974
   },
   "ME-10|/updateprofile > ME-10|/getprofile": {
-   "END": 0.4651661079359739,
-   "ME-09|AccountDetailsActivity|AUTHENTICATED": 1.8987154900628878,
-   "ME-09|ChangePassword|AUTHENTICATED": 3.2841770961034253,
-   "ME-09|LoginActivity|AUTHENTICATED": 3.083708216989083,
-   "ME-09|BillPaymentActivity|AUTHENTICATED": 4.093720926405194,
-   "ME-09|BeneficiaryActivity|AUTHENTICATED": 3.6890874191765555,
-   "ME-09|ViewStatement|AUTHENTICATED": 4.380572088962888,
-   "ME-09|DepositActivity|AUTHENTICATED": 4.093720926405194,
-   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 3.1789275743965426,
-   "ME-09|DoTransfer|AUTHENTICATED": 4.784377445652687,
-   "ME-09|ProfileActivity|AUTHENTICATED": 4.093720926405194
+   "END": 0.6077219716462918,
+   "ME-09|AccountDetailsActivity|AUTHENTICATED": 1.8860781784226048,
+   "ME-09|ChangePassword|AUTHENTICATED": 3.36745094383173,
+   "ME-09|LoginActivity|AUTHENTICATED": 3.0310643994611333,
+   "ME-09|BillPaymentActivity|AUTHENTICATED": 3.7239973631613927,
+   "ME-09|BeneficiaryActivity|AUTHENTICATED": 3.36745094383173,
+   "ME-09|ViewStatement|AUTHENTICATED": 3.7239973631613927,
+   "ME-09|DepositActivity|AUTHENTICATED": 3.7239973631613927,
+   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 2.625670707171603,
+   "ME-09|DoTransfer|AUTHENTICATED": 4.060298259328706,
+   "ME-09|ProfileActivity|AUTHENTICATED": 3.7239973631613927
   },
   "ME-10|/getaccountdetails > ME-09|BillPaymentActivity|AUTHENTICATED": {
-   "ME-10|/getbillcategories": 0.005927539920642929
+   "ME-10|/getbillcategories": 0.001571877132373674
   },
   "ME-09|BillPaymentActivity|AUTHENTICATED > ME-10|/getbillcategories": {
-   "ME-10|/getmyaccounts": 0.001238634282731052
+   "ME-10|/getmyaccounts": 0.0003020599811056283
   },
   "ME-10|/getbillcategories > ME-10|/getmyaccounts": {
-   "ME-10|/getbillhistory": 0.001238634282731052
+   "ME-10|/getbillhistory": 0.0003020599811056283
   },
   "ME-10|/getmyaccounts > ME-10|/getbillhistory": {
-   "ME-10|/paybill": 0.10191231708273484,
-   "END": 2.9824574331876272,
-   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 3.926046891328993,
-   "ME-09|AccountDetailsActivity|AUTHENTICATED": 4.079959843828376,
-   "ME-04": 5.175249870304508,
-   "ME-09|ProfileActivity|AUTHENTICATED": 5.863434261522324
+   "ME-10|/paybill": 0.08837786635597142,
+   "END": 3.166554688270688,
+   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 3.9772766275612645,
+   "ME-09|AccountDetailsActivity|AUTHENTICATED": 4.110754470272793,
+   "ME-09|ProfileActivity|AUTHENTICATED": 6.054097589966376,
+   "ME-09|BillPaymentActivity|AUTHENTICATED": 6.054097589966376,
+   "ME-09|BeneficiaryActivity|AUTHENTICATED": 6.054097589966376
   },
   "ME-10|/getbillhistory > ME-10|/paybill": {
-   "ME-10|/getbillhistory": 0.0013697352949384404
+   "ME-10|/getbillhistory": 0.0003298663304154304
   },
   "ME-10|/paybill > ME-10|/getbillhistory": {
-   "END": 0.6669965149840097,
-   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 1.4351092589388357,
-   "ME-09|AccountDetailsActivity|AUTHENTICATED": 2.0176118956943494,
-   "ME-10|/getbillhistory": 3.0703278968446237,
-   "ME-09|LoginActivity|AUTHENTICATED": 3.6983537814097267,
-   "ME-09|BeneficiaryActivity|AUTHENTICATED": 3.831706841443496,
-   "ME-09|ProfileActivity|AUTHENTICATED": 4.167608627393221,
-   "ME-09|DepositActivity|AUTHENTICATED": 5.769094211636826,
-   "ME-09|DoTransfer|AUTHENTICATED": 5.769094211636826
+   "END": 0.8157361635327306,
+   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 1.4916741941144023,
+   "ME-09|AccountDetailsActivity|AUTHENTICATED": 1.9986965831968442,
+   "ME-10|/getbillhistory": 2.4136113268187493,
+   "ME-09|LoginActivity|AUTHENTICATED": 3.570877136032842,
+   "ME-09|BeneficiaryActivity|AUTHENTICATED": 3.570877136032842,
+   "ME-09|ProfileActivity|AUTHENTICATED": 3.889228627535709,
+   "ME-09|DepositActivity|AUTHENTICATED": 5.2743990422369365,
+   "ME-09|DoTransfer|AUTHENTICATED": 4.582001018910181,
+   "ME-09|ViewStatement|AUTHENTICATED": 4.869433309919424,
+   "ME-09|BillPaymentActivity|AUTHENTICATED": 4.869433309919424
   },
   "ME-10|/getaccountdetails > ME-09|TransactionHistoryActivity|AUTHENTICATED": {
-   "ME-10|/gettransactions": 0.0017375512802581107
+   "ME-10|/gettransactions": 0.00046897580544537517
   },
   "ME-09|TransactionHistoryActivity|AUTHENTICATED > ME-10|/gettransactions": {
-   "ME-10|/gettransactions": 0.0004740204563942614
+   "ME-10|/gettransactions": 0.00012249927014308708
   },
   "ME-10|/gettransactions > ME-10|/gettransactions": {
-   "ME-09|BillPaymentActivity|AUTHENTICATED": 2.218297007205512,
-   "ME-09|AccountDetailsActivity|AUTHENTICATED": 1.4628319903726672,
-   "END": 0.7376694443454855,
-   "ME-04": 5.731576450285821,
-   "ME-09|DoTransfer|AUTHENTICATED": 3.399206795934247,
-   "ME-09|BeneficiaryActivity|AUTHENTICATED": 2.476679505446383,
-   "ME-09|LoginActivity|AUTHENTICATED": 3.7885180141896955,
-   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 4.193745168697689,
-   "ME-09|ViewStatement|AUTHENTICATED": 4.886178828000106,
-   "ME-09|DepositActivity|AUTHENTICATED": 5.0400917804994885,
-   "ME-09|ProfileActivity|AUTHENTICATED": 4.752825767966337
+   "ME-09|BillPaymentActivity|AUTHENTICATED": 2.214565645423396,
+   "ME-09|AccountDetailsActivity|AUTHENTICATED": 1.4788724371390423,
+   "END": 0.8239524758357596,
+   "ME-09|DoTransfer|AUTHENTICATED": 3.433075104385135,
+   "ME-09|BeneficiaryActivity|AUTHENTICATED": 2.4708537833736983,
+   "ME-09|LoginActivity|AUTHENTICATED": 3.5582264837404205,
+   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 3.592124587490977,
+   "ME-09|ViewStatement|AUTHENTICATED": 4.068985449727424,
+   "ME-09|DepositActivity|AUTHENTICATED": 4.12613406132756,
+   "ME-09|ProfileActivity|AUTHENTICATED": 4.014926998963689
   },
   "ME-10|/gettransactions > ME-09|BillPaymentActivity|AUTHENTICATED": {
-   "ME-10|/getbillcategories": 0.004221439637533045
+   "ME-10|/getbillcategories": 0.0010397566777904078
   },
   "ME-09|PostLogin|AUTHENTICATED > ME-09|DepositActivity|AUTHENTICATED": {
-   "ME-10|/getmyaccounts": 0.0023500518212924005
+   "ME-10|/getmyaccounts": 0.0006613095707963365
   },
   "ME-09|DepositActivity|AUTHENTICATED > ME-10|/getmyaccounts": {
-   "ME-10|/gettransactions": 0.0010420861611394627
+   "ME-10|/gettransactions": 0.0002687122139620663
   },
   "ME-10|/getmyaccounts > ME-10|/gettransactions": {
-   "ME-10|/deposit": 0.7509670395427548,
-   "END": 1.9130364107761195,
-   "ME-09|AccountDetailsActivity|AUTHENTICATED": 1.7198595803142651,
-   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 2.0726523709983207,
-   "ME-04": 6.019004697292378,
-   "ME-09|LoginActivity|AUTHENTICATED": 4.318335468628774,
-   "ME-10|/getmyaccounts": 4.151421126838948,
-   "ME-09|BillPaymentActivity|AUTHENTICATED": 5.615199340602578,
-   "ME-09|DepositActivity|AUTHENTICATED": 4.9237146708162465,
-   "ME-09|DoTransfer|AUTHENTICATED": 4.9237146708162465,
-   "ME-09|BeneficiaryActivity|AUTHENTICATED": 4.518804347743116,
-   "ME-09|ViewStatement|AUTHENTICATED": 4.9237146708162465,
-   "ME-09|ProfileActivity|AUTHENTICATED": 4.9237146708162465
+   "ME-10|/deposit": 0.753243576562178,
+   "END": 1.9914889403735143,
+   "ME-09|AccountDetailsActivity|AUTHENTICATED": 1.7950596868327258,
+   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 2.1063663852992147,
+   "ME-09|LoginActivity|AUTHENTICATED": 4.286144500209545,
+   "ME-10|/getmyaccounts": 3.906727738839507,
+   "ME-09|BillPaymentActivity|AUTHENTICATED": 4.653766745152388,
+   "ME-09|DepositActivity|AUTHENTICATED": 4.548439552275684,
+   "ME-09|DoTransfer|AUTHENTICATED": 4.548439552275684,
+   "ME-09|BeneficiaryActivity|AUTHENTICATED": 3.906727738839507,
+   "ME-09|ViewStatement|AUTHENTICATED": 4.548439552275684,
+   "ME-09|ProfileActivity|AUTHENTICATED": 4.653766745152388
   },
   "ME-10|/gettransactions > ME-10|/deposit": {
-   "ME-10|/getmyaccounts": 0.001127540288076403
+   "ME-10|/getmyaccounts": 0.00028984367742673675
   },
   "ME-10|/deposit > ME-10|/getmyaccounts": {
-   "ME-10|/gettransactions": 0.0011246582480333009
+   "ME-10|/gettransactions": 0.00028919390204193646
   },
   "ME-09|PostLogin|AUTHENTICATED > ME-09|TransactionHistoryActivity|AUTHENTICATED": {
-   "ME-10|/gettransactions": 0.0014368287747688938
+   "ME-10|/gettransactions": 0.0003896486415373464
   },
   "ME-10|/getbillhistory > ME-09|TransactionHistoryActivity|AUTHENTICATED": {
-   "ME-10|/gettransactions": 0.016414366027861258,
-   "ME-10|/paybill": 4.472487089752626
+   "ME-10|/gettransactions": 0.010796958593050587,
+   "ME-10|/paybill": 4.652221194492428
   },
   "ME-10|/gettransactions > ME-09|AccountDetailsActivity|AUTHENTICATED": {
-   "ME-10|/getaccountdetails": 0.001211353835872224
+   "ME-10|/getaccountdetails": 0.0003248817924778052
   },
   "ME-10|/getaccountdetails > ME-09|ProfileActivity|AUTHENTICATED": {
-   "ME-10|/getprofile": 0.004525359980377575
+   "ME-10|/getprofile": 0.0011827539371330375
   },
   "ME-10|/getaccountdetails > ME-09|ViewStatement|AUTHENTICATED": {
-   "ME-03": 0.00562445557881985
+   "ME-03": 0.0014647857957269094
   },
   "ME-09|ViewStatement|AUTHENTICATED > ME-03": {
-   "ME-08": 0.0030935832869956404
+   "ME-08": 0.000632143797007232
   },
   "ME-03 > ME-08": {
-   "END": 0.8644798459424957,
-   "ME-09|AccountDetailsActivity|AUTHENTICATED": 1.1521063736390758,
-   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 2.393272768419503,
-   "ME-09|DoTransfer|AUTHENTICATED": 4.260856338872933,
-   "ME-09|BillPaymentActivity|AUTHENTICATED": 3.347555145847144,
-   "ME-09|DepositActivity|AUTHENTICATED": 3.857050982183133,
-   "ME-09|ProfileActivity|AUTHENTICATED": 4.949040730090749,
-   "ME-09|BeneficiaryActivity|AUTHENTICATED": 2.760655989323671,
-   "ME-09|ViewStatement|AUTHENTICATED": 3.570199819625439
+   "END": 1.1140294489074976,
+   "ME-09|AccountDetailsActivity|AUTHENTICATED": 1.329727242838769,
+   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 2.1831422012095643,
+   "ME-09|DoTransfer|AUTHENTICATED": 3.52650749914574,
+   "ME-09|BillPaymentActivity|AUTHENTICATED": 2.9205988805276704,
+   "ME-09|DepositActivity|AUTHENTICATED": 3.238950372030537,
+   "ME-09|ProfileActivity|AUTHENTICATED": 3.9317227634050096,
+   "ME-09|BeneficiaryActivity|AUTHENTICATED": 2.6105166623105696,
+   "ME-09|ViewStatement|AUTHENTICATED": 3.1212089882891063,
+   "ME-09|LoginActivity|AUTHENTICATED": 3.52650749914574,
+   "ME-10|/deposit": 5.315771334435648
   },
   "ME-10|/getprofile > ME-09|AccountDetailsActivity|AUTHENTICATED": {
-   "ME-10|/getaccountdetails": 0.010937220635357195
+   "ME-10|/getaccountdetails": 0.0026290329505679723
   },
   "ME-08 > ME-09|AccountDetailsActivity|AUTHENTICATED": {
-   "ME-10|/getaccountdetails": 0.009728133318646574
+   "ME-10|/getaccountdetails": 0.002385907637581974
   },
   "ME-09|LoginActivity|ANONYMOUS > ME-09|SignUpActivity|ANONYMOUS": {
-   "ME-10|/signup": 0.0016162807030329332
+   "ME-10|/signup": 0.0004327878819849425
   },
   "ME-09|SignUpActivity|ANONYMOUS > ME-10|/signup": {
-   "ME-09|LoginActivity|ANONYMOUS": 0.0016162807030329332
+   "ME-09|LoginActivity|ANONYMOUS": 0.0004327878819849425
   },
   "ME-10|/signup > ME-09|LoginActivity|ANONYMOUS": {
-   "ME-09|DoLogin|ANONYMOUS": 0.0016162807030329332
+   "ME-09|DoLogin|ANONYMOUS": 0.0004327878819849425
   },
   "ME-10|/getaccountdetails > ME-09|ChangePassword|AUTHENTICATED": {
-   "ME-10|/changepassword": 0.020726130517116855
+   "ME-10|/changepassword": 0.005146116871923934
   },
   "ME-09|ChangePassword|AUTHENTICATED > ME-10|/changepassword": {
-   "ME-09|LoginActivity|ANONYMOUS": 0.01408925003409185
+   "ME-09|LoginActivity|ANONYMOUS": 0.003576630970182987
   },
   "ME-10|/changepassword > ME-09|LoginActivity|ANONYMOUS": {
-   "ME-09|DoLogin|ANONYMOUS": 0.01408925003409185
+   "ME-09|DoLogin|ANONYMOUS": 0.003576630970182987
   },
   "ME-09|PostLogin|AUTHENTICATED > ME-09|BillPaymentActivity|AUTHENTICATED": {
-   "ME-10|/getbillcategories": 0.002746054275082585
+   "ME-10|/getbillcategories": 0.0007163980480497836
   },
   "ME-10|/getaccountdetails > ME-09|DepositActivity|AUTHENTICATED": {
-   "ME-10|/getmyaccounts": 0.0026791710600483597
+   "ME-10|/getmyaccounts": 0.0007368586735792614
   },
   "ME-10|/gettransactions > ME-09|TransactionHistoryActivity|AUTHENTICATED": {
-   "ME-10|/gettransactions": 0.0037215639671370746
+   "ME-10|/gettransactions": 0.0008954136680306428
   },
   "ME-10|/getaccountdetails > ME-09|BeneficiaryActivity|AUTHENTICATED": {
-   "ME-10|/getbeneficiaries": 0.004262333295949953
+   "ME-10|/getbeneficiaries": 0.001007281401660398
   },
   "ME-03 > ME-09|DepositActivity|AUTHENTICATED": {
-   "ME-10|/getmyaccounts": 0.011216023773318264
-  },
-  "ME-10|/gettransactions > ME-04": {
-   "END": 1.6856652778219847,
-   "ME-04": 0.9974808866041684,
-   "ME-09|AccountDetailsActivity|AUTHENTICATED": 0.9974808866041684
+   "ME-10|/getmyaccounts": 0.0028002406098545075
   },
   "ME-03 > ME-09|AccountDetailsActivity|AUTHENTICATED": {
-   "ME-10|/getaccountdetails": 0.004620400953098499
+   "ME-10|/getaccountdetails": 0.0011614560019946262
   },
   "ME-10|/getprofile > ME-09|ChangePassword|AUTHENTICATED": {
-   "ME-10|/changepassword": 0.0430173850836907
+   "ME-10|/changepassword": 0.011655880775868696
   },
   "ME-03 > ME-09|ViewStatement|AUTHENTICATED": {
-   "ME-03": 0.014555334703630244
+   "ME-03": 0.0032195697617893575
   },
   "ME-08 > ME-09|TransactionHistoryActivity|AUTHENTICATED": {
-   "ME-10|/gettransactions": 0.03326081352343418
+   "ME-10|/gettransactions": 0.005592298090090126
   },
   "ME-10|/getbillhistory > ME-09|AccountDetailsActivity|AUTHENTICATED": {
-   "ME-10|/getaccountdetails": 0.008588770345223472
+   "ME-10|/getaccountdetails": 0.0019825572252388933
   },
   "ME-10|/gettransactions > ME-09|DoTransfer|AUTHENTICATED": {
-   "ME-09|BeneficiaryActivity|AUTHENTICATED": 0.29044512069121137,
-   "END": 2.5210666312024443,
-   "ME-09|ViewStatement|AUTHENTICATED": 3.6130563791100605,
-   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 3.6130563791100605,
-   "ME-10|/getaccounts": 2.5210666312024443,
-   "ME-09|AccountDetailsActivity|AUTHENTICATED": 3.6130563791100605
+   "ME-09|BeneficiaryActivity|AUTHENTICATED": 0.3531011689016851,
+   "END": 2.6875733538968665,
+   "ME-09|ViewStatement|AUTHENTICATED": 3.7841896339182615,
+   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 3.7841896339182615,
+   "ME-10|/getaccounts": 1.9949257986283535,
+   "ME-09|AccountDetailsActivity|AUTHENTICATED": 3.7841896339182615,
+   "ME-09|DoTransfer|AUTHENTICATED": 3.7841896339182615
   },
   "ME-03 > ME-09|TransactionHistoryActivity|AUTHENTICATED": {
-   "ME-10|/gettransactions": 0.0037856020430346317
+   "ME-10|/gettransactions": 0.0010397566777904078
   },
   "ME-10|/getaccountdetails > ME-09|DoTransfer|AUTHENTICATED": {
-   "ME-09|AccountDetailsActivity|AUTHENTICATED": 2.5981265647437164,
-   "ME-09|BeneficiaryActivity|AUTHENTICATED": 0.7038344949088586,
-   "END": 1.9066418949573845,
-   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 3.0019319214335165,
-   "ME-09|ViewStatement|AUTHENTICATED": 3.6901163126513326,
-   "ME-10|/getaccounts": 1.619375882424233
+   "ME-09|AccountDetailsActivity|AUTHENTICATED": 2.527615446738839,
+   "ME-09|BeneficiaryActivity|AUTHENTICATED": 0.7364807042131792,
+   "END": 2.1224001824795695,
+   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 3.2200134700655947,
+   "ME-09|ViewStatement|AUTHENTICATED": 3.9116640177694775,
+   "ME-10|/getaccounts": 1.349479426680093
   },
   "ME-09|DoTransfer|AUTHENTICATED > ME-09|AccountDetailsActivity|AUTHENTICATED": {
-   "ME-10|/getaccountdetails": 0.07065538226056498
+   "ME-10|/getaccountdetails": 0.014226873541209249
   },
   "ME-10|/gettransactions > ME-09|BeneficiaryActivity|AUTHENTICATED": {
-   "ME-10|/getbeneficiaries": 0.0050441468866780255
+   "ME-10|/getbeneficiaries": 0.0011936985246985366
   },
   "ME-10|/getbeneficiaries > ME-09|BeneficiaryActivity|AUTHENTICATED": {
-   "ME-10|/getbeneficiaries": 0.015586571300322725
-  },
-  "ME-04 > ME-04": {
-   "ME-04": 0.46505327171732835,
-   "ME-10|/deposit": 3.5001014557210692,
-   "ME-10|/addbeneficiary": 3.5001014557210692,
-   "ME-09|BeneficiaryActivity|AUTHENTICATED": 3.5001014557210692,
-   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 2.811917064503253,
-   "ME-10|/dotransfer": 2.811917064503253,
-   "END": 2.811917064503253,
-   "ME-09|DoLogin|ANONYMOUS": 3.5001014557210692,
-   "ME-10|/paybill": 3.5001014557210692,
-   "ME-09|AccountDetailsActivity|AUTHENTICATED": 3.5001014557210692
-  },
-  "ME-04 > ME-10|/deposit": {
-   "ME-10|/getmyaccounts": 0.36161322557931486
-  },
-  "ME-10|/getbeneficiaries > ME-04": {
-   "ME-04": 0.3967781172946947,
-   "ME-10|/dotransfer": 1.9982637015383,
-   "ME-10|/addbeneficiary": 1.9982637015383
-  },
-  "ME-04 > ME-10|/addbeneficiary": {
-   "ME-10|/getbeneficiaries": 0.19795330248565143
-  },
-  "ME-09|DoTransfer|AUTHENTICATED > ME-04": {
-   "ME-04": 0.36161322557931486
-  },
-  "ME-04 > ME-09|BeneficiaryActivity|AUTHENTICATED": {
-   "ME-10|/getbeneficiaries": 0.36161322557931486
-  },
-  "ME-04 > ME-10|/dotransfer": {
-   "ME-03": 0.13643415228248412
-  },
-  "ME-04 > ME-09|TransactionHistoryActivity|AUTHENTICATED": {
-   "ME-10|/gettransactions": 0.13643415228248412
-  },
-  "ME-10|/getaccountdetails > ME-04": {
-   "ME-04": 0.19795330248565143
-  },
-  "ME-09|LoginActivity|ANONYMOUS > ME-04": {
-   "ME-04": 1.2284239001901003,
-   "ME-09|DoLogin|ANONYMOUS": 0.5402395089722842
-  },
-  "ME-04 > ME-09|DoLogin|ANONYMOUS": {
-   "ME-06": 0.13643415228248412
+   "ME-10|/getbeneficiaries": 0.0028623750613366323
   },
   "ME-10|/getbeneficiaries > ME-09|AccountDetailsActivity|AUTHENTICATED": {
-   "ME-10|/getaccountdetails": 0.10987198003537918,
-   "ME-10|/addbeneficiary": 3.1449201640391204,
-   "ME-10|/dotransfer": 3.1449201640391204
+   "ME-10|/getaccountdetails": 0.07083695618520959,
+   "ME-10|/addbeneficiary": 3.4352407201173434,
+   "ME-10|/dotransfer": 3.4352407201173434
   },
   "ME-03 > ME-09|BeneficiaryActivity|AUTHENTICATED": {
-   "ME-10|/getbeneficiaries": 0.01324124070913597
-  },
-  "ME-09|PostLogin|AUTHENTICATED > ME-04": {
-   "ME-09|BillPaymentActivity|AUTHENTICATED": 0.8861376937034676,
-   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 0.8861376937034676
-  },
-  "ME-04 > ME-09|BillPaymentActivity|AUTHENTICATED": {
-   "ME-10|/getbillcategories": 0.36161322557931486
+   "ME-10|/getbeneficiaries": 0.003576630970182987
   },
   "ME-10|/addbeneficiary > ME-09|DoTransfer|AUTHENTICATED": {
-   "ME-10|/getbeneficiaries": 0.36161322557931486
+   "ME-10|/getbeneficiaries": 0.12099047080119288
   },
   "ME-09|DoTransfer|AUTHENTICATED > ME-10|/getbeneficiaries": {
-   "ME-09|BeneficiaryActivity|AUTHENTICATED": 0.36161322557931486
+   "ME-09|BeneficiaryActivity|AUTHENTICATED": 0.12099047080119288
   },
   "ME-09|DoTransfer|AUTHENTICATED > ME-09|TransactionHistoryActivity|AUTHENTICATED": {
-   "ME-10|/gettransactions": 0.060876331344969475
-  },
-  "ME-10|/getbillhistory > ME-04": {
-   "ME-04": 0.8861376937034676,
-   "ME-10|/paybill": 0.8861376937034676
-  },
-  "ME-04 > ME-10|/paybill": {
-   "ME-10|/getbillhistory": 0.19795330248565143
+   "ME-10|/gettransactions": 0.018253071327513252
   },
   "ME-09|PostLogin|AUTHENTICATED > ME-09|DoTransfer|AUTHENTICATED": {
-   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 1.5478800194346671,
-   "ME-09|ViewStatement|AUTHENTICATED": 1.5478800194346671,
-   "ME-09|AccountDetailsActivity|AUTHENTICATED": 1.5478800194346671,
-   "ME-09|DepositActivity|AUTHENTICATED": 2.236064410652483,
-   "END": 2.236064410652483,
-   "ME-09|ProfileActivity|AUTHENTICATED": 2.236064410652483
-  },
-  "ME-04 > ME-09|AccountDetailsActivity|AUTHENTICATED": {
-   "ME-10|/getaccountdetails": 0.13643415228248412
+   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 1.715177786979963,
+   "ME-09|ViewStatement|AUTHENTICATED": 1.715177786979963,
+   "ME-09|AccountDetailsActivity|AUTHENTICATED": 1.3102120546624512,
+   "ME-09|DepositActivity|AUTHENTICATED": 2.406828334683846,
+   "END": 2.406828334683846,
+   "ME-09|ProfileActivity|AUTHENTICATED": 2.406828334683846,
+   "ME-09|BeneficiaryActivity|AUTHENTICATED": 2.406828334683846
   },
   "ME-09|DoTransfer|AUTHENTICATED > ME-09|ViewStatement|AUTHENTICATED": {
-   "ME-03": 0.07065538226056498
+   "ME-03": 0.0212616167398616
   },
   "ME-09|DoTransfer|AUTHENTICATED > ME-10|/getaccounts": {
-   "ME-09|BeneficiaryActivity|AUTHENTICATED": 0.00562445557881985
+   "ME-09|BeneficiaryActivity|AUTHENTICATED": 0.0010567924468488008
   },
   "ME-10|/getaccounts > ME-09|BeneficiaryActivity|AUTHENTICATED": {
-   "ME-10|/getbeneficiaries": 0.00562445557881985
+   "ME-10|/getbeneficiaries": 0.0010567924468488008
   },
   "ME-09|DoTransfer|AUTHENTICATED > ME-09|DepositActivity|AUTHENTICATED": {
-   "ME-10|/getmyaccounts": 0.36161322557931486
+   "ME-10|/getmyaccounts": 0.12099047080119288
   },
   "ME-09|AccountDetailsActivity|AUTHENTICATED > ME-10|/addbeneficiary": {
-   "ME-10|/getaccountdetails": 0.36161322557931486
+   "ME-10|/getaccountdetails": 0.12099047080119288
   },
   "ME-10|/addbeneficiary > ME-10|/getaccountdetails": {
-   "ME-10|/getbeneficiaries": 0.36161322557931486
+   "ME-10|/getbeneficiaries": 0.12099047080119288
   },
   "ME-10|/getaccountdetails > ME-10|/getbeneficiaries": {
-   "ME-10|/getaccountdetails": 0.36161322557931486
+   "ME-10|/getaccountdetails": 0.12099047080119288
   },
   "ME-10|/getbeneficiaries > ME-10|/getaccountdetails": {
-   "END": 0.36161322557931486
+   "END": 0.12099047080119288
   },
   "ME-10|/getbeneficiaries > ME-10|/getaccounts": {
-   "ME-10|/dotransfer": 0.010419227576065794
+   "ME-10|/dotransfer": 0.0018677386252696805
   },
   "ME-10|/getaccounts > ME-10|/dotransfer": {
-   "ME-03": 0.010419227576065794
+   "ME-03": 0.0018677386252696805
   },
   "ME-09|TransactionHistoryActivity|AUTHENTICATED > ME-10|/paybill": {
-   "ME-10|/gettransactions": 0.36161322557931486
+   "ME-10|/gettransactions": 0.12099047080119288
   },
   "ME-10|/paybill > ME-10|/gettransactions": {
-   "ME-10|/getbillhistory": 0.36161322557931486
+   "ME-10|/getbillhistory": 0.12099047080119288
   },
   "ME-10|/gettransactions > ME-10|/getbillhistory": {
-   "ME-10|/gettransactions": 0.36161322557931486
+   "ME-10|/gettransactions": 0.12099047080119288
   },
   "ME-10|/getbillhistory > ME-10|/gettransactions": {
-   "END": 0.36161322557931486
+   "END": 0.12099047080119288
   },
   "ME-09|AccountDetailsActivity|AUTHENTICATED > ME-10|/dotransfer": {
-   "ME-03": 0.36161322557931486
+   "ME-03": 0.12099047080119288
   },
   "ME-03 > ME-10|/getaccountdetails": {
-   "ME-10|/getaccountdetails": 0.36161322557931486
+   "ME-10|/getaccountdetails": 0.12099047080119288
   },
   "ME-10|/gettransactions > ME-09|LoginActivity|AUTHENTICATED": {
-   "END": 0.013652089168327433
+   "END": 0.002995300318037788
   },
   "ME-09|PostLogin|AUTHENTICATED > ME-09|FilePrefActivity|AUTHENTICATED": {
-   "ME-09|ProfileActivity|AUTHENTICATED": 2.5385810209255473,
-   "ME-09|AccountDetailsActivity|AUTHENTICATED": 1.156024981916264,
-   "ME-09|BillPaymentActivity|AUTHENTICATED": 2.5385810209255473,
-   "ME-09|DepositActivity|AUTHENTICATED": 2.5385810209255473,
-   "ME-09|BeneficiaryActivity|AUTHENTICATED": 1.8479245016780539,
-   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 2.134775664235747,
-   "ME-04": 3.2267654121433638,
-   "ME-09|ViewStatement|AUTHENTICATED": 2.134775664235747
+   "ME-09|ProfileActivity|AUTHENTICATED": 2.617174618365751,
+   "ME-09|AccountDetailsActivity|AUTHENTICATED": 1.1516063072977614,
+   "ME-09|BillPaymentActivity|AUTHENTICATED": 2.617174618365751,
+   "ME-09|DepositActivity|AUTHENTICATED": 2.617174618365751,
+   "ME-09|BeneficiaryActivity|AUTHENTICATED": 1.7704477786935635,
+   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 1.7704477786935635,
+   "ME-09|ViewStatement|AUTHENTICATED": 2.3297423273565077,
+   "END": 3.713790898387146
   },
   "ME-09|FilePrefActivity|AUTHENTICATED > ME-09|ProfileActivity|AUTHENTICATED": {
-   "ME-10|/getprofile": 0.19795330248565143
+   "ME-10|/getprofile": 0.04205998912736346
   },
   "ME-10|/getprofile > ME-10|/getprofile": {
-   "ME-10|/updateprofile": 0.03326081352343418
+   "ME-10|/updateprofile": 0.006123194638899266
   },
   "ME-10|/getprofile > ME-09|LoginActivity|AUTHENTICATED": {
-   "END": 0.035980986818824466
+   "END": 0.008561525665906454
   },
   "ME-10|/getbillhistory > ME-10|/getbillhistory": {
-   "ME-09|AccountDetailsActivity|AUTHENTICATED": 2.03947428127277,
-   "ME-09|LoginActivity|AUTHENTICATED": 1.63566892458297,
-   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 1.3488177620252766,
-   "END": 2.03947428127277,
-   "ME-09|ProfileActivity|AUTHENTICATED": 2.7276586724905862,
-   "ME-09|DepositActivity|AUTHENTICATED": 2.7276586724905862,
-   "ME-09|BeneficiaryActivity|AUTHENTICATED": 2.03947428127277
+   "ME-09|AccountDetailsActivity|AUTHENTICATED": 1.9490746635488028,
+   "ME-09|LoginActivity|AUTHENTICATED": 1.9490746635488028,
+   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 1.361554540928531,
+   "END": 2.8644663393711896,
+   "ME-09|ProfileActivity|AUTHENTICATED": 2.8644663393711896,
+   "ME-09|DepositActivity|AUTHENTICATED": 2.1720683160444345,
+   "ME-09|BeneficiaryActivity|AUTHENTICATED": 2.8644663393711896,
+   "ME-09|BillPaymentActivity|AUTHENTICATED": 2.459500607053678,
+   "ME-09|DoTransfer|AUTHENTICATED": 2.8644663393711896,
+   "ME-09|ViewStatement|AUTHENTICATED": 3.5561168870750723
   },
   "ME-09|FilePrefActivity|AUTHENTICATED > ME-09|AccountDetailsActivity|AUTHENTICATED": {
-   "ME-10|/getaccountdetails": 0.0534756802888146
+   "ME-10|/getaccountdetails": 0.0098718995701634
   },
   "ME-10|/getaccountdetails > ME-09|LoginActivity|AUTHENTICATED": {
-   "END": 0.02175073389316856
+   "END": 0.004765872140775286
   },
   "ME-10|/getbillhistory > ME-09|LoginActivity|AUTHENTICATED": {
-   "END": 0.03918577926565997
+   "END": 0.008028672347268615
   },
   "ME-10|/gettransactions > ME-10|/getmyaccounts": {
-   "ME-10|/gettransactions": 0.03326081352343418
+   "ME-10|/gettransactions": 0.006765464378829918
   },
   "ME-09|FilePrefActivity|AUTHENTICATED > ME-09|BillPaymentActivity|AUTHENTICATED": {
-   "ME-10|/getbillcategories": 0.19795330248565143
+   "ME-10|/getbillcategories": 0.04205998912736346
   },
   "ME-09|PostLogin|AUTHENTICATED > ME-09|LoginActivity|AUTHENTICATED": {
-   "END": 0.13643415228248412
+   "END": 0.025457714247321878
   },
   "ME-09|FilePrefActivity|AUTHENTICATED > ME-09|DepositActivity|AUTHENTICATED": {
-   "ME-10|/getmyaccounts": 0.19795330248565143
+   "ME-10|/getmyaccounts": 0.04205998912736346
   },
   "ME-09|FilePrefActivity|AUTHENTICATED > ME-09|BeneficiaryActivity|AUTHENTICATED": {
-   "ME-10|/getbeneficiaries": 0.10411285485967108
+   "ME-10|/getbeneficiaries": 0.018253071327513252
   },
   "ME-10|/getbeneficiaries > ME-10|/deletebeneficiary": {
-   "ME-10|/getbeneficiaries": 0.030923054209525555
+   "ME-10|/getbeneficiaries": 0.004948700997930013
   },
   "ME-10|/deletebeneficiary > ME-10|/getbeneficiaries": {
-   "ME-09|DoTransfer|AUTHENTICATED": 2.660744083705273,
-   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 1.5687543357976568,
-   "ME-09|BeneficiaryActivity|AUTHENTICATED": 1.5687543357976568,
-   "ME-09|BillPaymentActivity|AUTHENTICATED": 1.9725596924874569,
-   "END": 2.660744083705273,
-   "ME-09|DepositActivity|AUTHENTICATED": 2.660744083705273,
-   "ME-09|AccountDetailsActivity|AUTHENTICATED": 1.9725596924874569,
-   "ME-09|ViewStatement|AUTHENTICATED": 2.660744083705273
+   "ME-09|DoTransfer|AUTHENTICATED": 1.8761165369680675,
+   "ME-09|TransactionHistoryActivity|AUTHENTICATED": 2.1635488279773107,
+   "ME-09|BeneficiaryActivity|AUTHENTICATED": 1.470901272708798,
+   "ME-09|BillPaymentActivity|AUTHENTICATED": 2.5685145602948225,
+   "END": 2.5685145602948225,
+   "ME-09|DepositActivity|AUTHENTICATED": 2.5685145602948225,
+   "ME-09|AccountDetailsActivity|AUTHENTICATED": 1.8761165369680675,
+   "ME-09|ViewStatement|AUTHENTICATED": 2.5685145602948225,
+   "ME-09|LoginActivity|AUTHENTICATED": 3.2601651079987057
   },
   "ME-03 > ME-09|LoginActivity|AUTHENTICATED": {
-   "END": 0.0841796935783794
+   "END": 0.010689971283126919
   },
   "ME-08 > ME-09|DoTransfer|AUTHENTICATED": {
-   "ME-10|/getaccounts": 0.8861376937034676,
-   "ME-09|BeneficiaryActivity|AUTHENTICATED": 0.8861376937034676
+   "ME-10|/getaccounts": 0.42647688099913106,
+   "ME-09|BeneficiaryActivity|AUTHENTICATED": 1.8105254520297691,
+   "END": 1.8105254520297691
   },
   "ME-10|/getbeneficiaries > ME-09|DepositActivity|AUTHENTICATED": {
-   "ME-10|/getmyaccounts": 0.060876331344969475
+   "ME-10|/getmyaccounts": 0.011655880775868696
   },
   "ME-09|PostLogin|AUTHENTICATED > ME-09|ViewStatement|AUTHENTICATED": {
-   "ME-03": 0.13643415228248412
+   "ME-03": 0.014226873541209249
   },
   "ME-08 > ME-09|BillPaymentActivity|AUTHENTICATED": {
-   "ME-10|/getbillcategories": 0.0841796935783794
+   "ME-10|/getbillcategories": 0.011655880775868696
   },
   "ME-10|/getprofile > ME-09|BillPaymentActivity|AUTHENTICATED": {
-   "ME-10|/getbillcategories": 0.10411285485967108
+   "ME-10|/getbillcategories": 0.018253071327513252
   },
   "ME-10|/getbillhistory > ME-09|BeneficiaryActivity|AUTHENTICATED": {
-   "ME-10|/getbeneficiaries": 0.047679669885404743
+   "ME-10|/getbeneficiaries": 0.009170137123258714
   },
   "ME-03 > ME-09|ProfileActivity|AUTHENTICATED": {
-   "ME-10|/getprofile": 0.07065538226056498
+   "ME-10|/getprofile": 0.011655880775868696
   },
   "ME-10|/getprofile > ME-09|BeneficiaryActivity|AUTHENTICATED": {
-   "ME-10|/getbeneficiaries": 0.060876331344969475
+   "ME-10|/getbeneficiaries": 0.011655880775868696
   },
   "ME-10|/getbeneficiaries > ME-09|TransactionHistoryActivity|AUTHENTICATED": {
-   "ME-10|/gettransactions": 0.03918577926565997
+   "ME-10|/gettransactions": 0.008028672347268615
   },
   "ME-08 > ME-09|DepositActivity|AUTHENTICATED": {
-   "ME-10|/getmyaccounts": 0.13643415228248412
+   "ME-10|/getmyaccounts": 0.015990424381191023
   },
   "ME-10|/gettransactions > ME-09|ViewStatement|AUTHENTICATED": {
-   "ME-03": 0.03326081352343418
+   "ME-03": 0.004596071152811072
   },
   "ME-10|/gettransactions > ME-09|DepositActivity|AUTHENTICATED": {
-   "ME-10|/getmyaccounts": 0.035980986818824466
+   "ME-10|/getmyaccounts": 0.004765872140775286
   },
   "ME-08 > ME-09|ProfileActivity|AUTHENTICATED": {
-   "ME-10|/getprofile": 0.36161322557931486
+   "ME-10|/getprofile": 0.03171747124695543
   },
   "ME-03 > ME-09|DoTransfer|AUTHENTICATED": {
-   "ME-10|/getaccounts": 0.2659112173305522,
-   "ME-09|BeneficiaryActivity|AUTHENTICATED": 1.6484672563398357
+   "ME-10|/getaccounts": 0.3887743439309871,
+   "ME-09|BeneficiaryActivity|AUTHENTICATED": 1.1506858963624826
   },
   "ME-10|/getbillhistory > ME-09|ProfileActivity|AUTHENTICATED": {
-   "ME-10|/getprofile": 0.060876331344969475
+   "ME-10|/getprofile": 0.011655880775868696
   },
   "ME-10|/getprofile > ME-09|ViewStatement|AUTHENTICATED": {
-   "ME-03": 0.13643415228248412
+   "ME-03": 0.018253071327513252
   },
   "ME-08 > ME-09|BeneficiaryActivity|AUTHENTICATED": {
-   "ME-10|/getbeneficiaries": 0.047679669885404743
+   "ME-10|/getbeneficiaries": 0.008561525665906454
   },
   "ME-10|/gettransactions > ME-09|ProfileActivity|AUTHENTICATED": {
-   "ME-10|/getprofile": 0.030923054209525555
+   "ME-10|/getprofile": 0.004596071152811072
   },
   "ME-10|/getprofile > ME-09|DepositActivity|AUTHENTICATED": {
-   "ME-10|/getmyaccounts": 0.10411285485967108
+   "ME-10|/getmyaccounts": 0.015990424381191023
   },
   "ME-10|/getprofile > ME-09|TransactionHistoryActivity|AUTHENTICATED": {
-   "ME-10|/gettransactions": 0.03918577926565997
+   "ME-10|/gettransactions": 0.0058457173378593874
   },
   "ME-10|/getaccountdetails > ME-09|AccountDetailsActivity|AUTHENTICATED": {
-   "ME-10|/getaccountdetails": 0.024137211298671364
+   "ME-10|/getaccountdetails": 0.0024775544434908485
   },
   "ME-10|/getbeneficiaries > ME-09|BillPaymentActivity|AUTHENTICATED": {
-   "ME-10|/getbillcategories": 0.19795330248565143
+   "ME-10|/getbillcategories": 0.04205998912736346
   },
   "ME-10|/getprofile > ME-09|DoTransfer|AUTHENTICATED": {
-   "ME-10|/getaccounts": 0.8861376937034676,
-   "ME-09|BeneficiaryActivity|AUTHENTICATED": 0.8861376937034676
+   "ME-10|/getaccounts": 1.6324999377735916,
+   "ME-09|BeneficiaryActivity|AUTHENTICATED": 0.5358836577521966,
+   "ME-09|BillPaymentActivity|AUTHENTICATED": 1.6324999377735916
   },
   "ME-10|/getprofile > ME-09|ProfileActivity|AUTHENTICATED": {
-   "ME-10|/getprofile": 0.0841796935783794
+   "ME-10|/getprofile": 0.015990424381191023
   },
   "ME-10|/getbillhistory > ME-09|DepositActivity|AUTHENTICATED": {
-   "ME-10|/getmyaccounts": 0.19795330248565143
+   "ME-10|/getmyaccounts": 0.0212616167398616
   },
   "ME-10|/getbeneficiaries > ME-10|/getbeneficiaries": {
-   "ME-10|/addbeneficiary": 0.3068243673566749,
-   "ME-04": 1.6856652778219847
+   "ME-10|/addbeneficiary": 0.007558260677775854
   },
   "ME-09|FilePrefActivity|AUTHENTICATED > ME-09|TransactionHistoryActivity|AUTHENTICATED": {
-   "ME-10|/gettransactions": 0.13643415228248412
+   "ME-10|/gettransactions": 0.018253071327513252
   },
   "ME-10|/getbeneficiaries > ME-09|ProfileActivity|AUTHENTICATED": {
-   "ME-10|/getprofile": 0.13643415228248412
+   "ME-10|/getprofile": 0.018253071327513252
   },
   "ME-09|DoTransfer|AUTHENTICATED > ME-09|ProfileActivity|AUTHENTICATED": {
-   "ME-10|/getprofile": 0.36161322557931486
+   "ME-10|/getprofile": 0.12099047080119288
   },
   "ME-10|/getbeneficiaries > ME-09|LoginActivity|AUTHENTICATED": {
-   "END": 0.13643415228248412
+   "END": 0.010689971283126919
   },
   "ME-10|/getbeneficiaries > ME-09|ViewStatement|AUTHENTICATED": {
-   "ME-03": 0.19795330248565143
+   "ME-03": 0.014226873541209249
   },
   "ME-08 > ME-09|ViewStatement|AUTHENTICATED": {
-   "ME-03": 0.10411285485967108
+   "ME-03": 0.014226873541209249
   },
   "ME-03 > ME-09|BillPaymentActivity|AUTHENTICATED": {
-   "ME-10|/getbillcategories": 0.13643415228248412
-  },
-  "ME-09|FilePrefActivity|AUTHENTICATED > ME-04": {
-   "ME-09|DepositActivity|AUTHENTICATED": 0.36161322557931486
-  },
-  "ME-04 > ME-09|DepositActivity|AUTHENTICATED": {
-   "ME-10|/getmyaccounts": 0.36161322557931486
+   "ME-10|/getbillcategories": 0.014226873541209249
   },
   "ME-09|FilePrefActivity|AUTHENTICATED > ME-09|ViewStatement|AUTHENTICATED": {
-   "ME-03": 0.13643415228248412
+   "ME-03": 0.03171747124695543
   },
   "ME-10|/getbillhistory > ME-09|DoTransfer|AUTHENTICATED": {
-   "ME-10|/getaccounts": 0.36161322557931486
+   "ME-10|/getaccounts": 0.20348322850349965,
+   "ME-09|BeneficiaryActivity|AUTHENTICATED": 1.8105254520297691
+  },
+  "ME-10|/getbillhistory > ME-09|ViewStatement|AUTHENTICATED": {
+   "ME-03": 0.03171747124695543
+  },
+  "ME-09|DoTransfer|AUTHENTICATED > ME-09|BillPaymentActivity|AUTHENTICATED": {
+   "ME-10|/getbillcategories": 0.12099047080119288
+  },
+  "ME-08 > ME-09|LoginActivity|AUTHENTICATED": {
+   "END": 0.0212616167398616
+  },
+  "ME-09|DoTransfer|AUTHENTICATED > ME-09|DoTransfer|AUTHENTICATED": {
+   "ME-09|AccountDetailsActivity|AUTHENTICATED": 0.12099047080119288
+  },
+  "ME-10|/getbillhistory > ME-09|BillPaymentActivity|AUTHENTICATED": {
+   "ME-10|/getbillcategories": 0.018253071327513252
+  },
+  "ME-08 > ME-10|/deposit": {
+   "ME-10|/getmyaccounts": 0.12099047080119288
   }
  }
 }
