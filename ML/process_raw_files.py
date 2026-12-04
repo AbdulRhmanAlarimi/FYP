@@ -10,7 +10,8 @@ OUTPUT_DIR = os.path.join(CURR_DIR, "datasets")
 
 # Rule events that are not usefull for the ML models, (debugger, integrity, root, emulator)
 # + ME-ML: the in-app ML alert, so the ML never reads its own alarm
-RULE_EVENTS = {"ME-11", "ME-13", "ME-14", "ME-15", "ME-ML"}
+# + ME-04: clipboard changes happen at any moment (also from other apps), so they are left to the rules
+RULE_EVENTS = {"ME-04", "ME-11", "ME-13", "ME-14", "ME-15", "ME-ML"}
 ML_EVENTS = [f"ME-{i:02d}" for i in range(1, 16) if f"ME-{i:02d}" not in RULE_EVENTS]
 
 # every backend endpoint the app calls

@@ -20,7 +20,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")   # .../ML
 sys.path.insert(0, ROOT)                                                # search ML/first
 
 import process_raw_files as prf
-from models import TabularModel, MarkovModel, LSTMModel, ZScoreBaseline
+from models import TabularModel, MarkovModel, LSTMModel, ZScoreBaseline, CountCheck
 
 
 RESULTS_DIR = os.path.join(ROOT, "results")
@@ -38,22 +38,12 @@ def tuned_markov(order, train_sequences, val_sequences):
     return MarkovModel(order, best).fit(train_sequences)
 
 
-def export_count_model(X_train, X_val, path):
-    """what the phone's CountDetector needs: mean and spread of each count on normal training sessions,
-    and the alarm limit = 99% of the 'too high' score on normal validation sessions"""
-    mean, spread = X_train.mean(), X_train.std().clip(lower=0.1)
-    too_high = ((X_val - mean) / spread).max(axis=1)
-    model = {"features": list(X_train.columns), "mean": mean.tolist(), "spread": spread.tolist(),
-             "limit": float(too_high.quantile(QUANTILE))}
-    with open(path, "w") as f:
-        json.dump(model, f, indent=1)
-
-
 # the day each new benign collection started
 BATCH_STARTS = [pd.Timestamp("2026-11-19", tz="UTC"),
                 pd.Timestamp("2026-11-22", tz="UTC"),   # sessions that press "Get Accounts"
                 pd.Timestamp("2026-11-24", tz="UTC"),   # + preferences, logout/restart, refresh, delete beneficiary
-                pd.Timestamp("2026-11-29", tz="UTC")]   # longer sessions, any action after any action
+                pd.Timestamp("2026-11-29", tz="UTC"),   # longer sessions, any action after any action
+                pd.Timestamp("2026-11-29 17:00", tz="UTC")]   # second run of long sessions (overnight)
 
 def temporal_split(labels, train=0.5, val=0.2):
     """
@@ -147,7 +137,7 @@ def main():
     scores["ZScoreBaseline"] = ZScoreBaseline().fit(X.loc[train]).score(X)
 
     # hybrid: alarm when the steps (Markov2) OR the counts (ZScore) are unusual.
-    # each score is divided by its 99% value on training sessions so both are on the same scale, then take the larger
+    # each score is divided by its 99.5% value on training sessions so both are on the same scale, then take the larger
     limit = lambda name: scores[name] / scores.loc[train, name].quantile(QUANTILE)
     scores["Markov2+ZScore"] = pd.concat([limit("Markov2"), limit("ZScoreBaseline")], axis=1).max(axis=1)
 
@@ -188,8 +178,10 @@ def main():
     scores.join(labels[["label", "attack_class"]]).to_csv(os.path.join(RESULTS_DIR, "scores.csv"))
     save_charts(scores.loc[test], y, results, per_class)
 
+    # the files the phone loads. count check limit = 99.5% of the "too many" score on normal validation sessions
     markov2.export(os.path.join(RESULTS_DIR, "markov_model.json"), thresholds["Markov2"])
-    export_count_model(X.loc[train], X.loc[val], os.path.join(RESULTS_DIR, "count_model.json"))   # phone's count check
+    count = CountCheck().fit(X.loc[train])
+    count.export(os.path.join(RESULTS_DIR, "count_model.json"), count.score(X.loc[val]).quantile(QUANTILE))
 
     print(f"train {len(train)}  val {len(val)}  test {len(test)}   "
           f"{X.shape[1]} features, timing {'on' if USE_TIMING else 'off'}, "
