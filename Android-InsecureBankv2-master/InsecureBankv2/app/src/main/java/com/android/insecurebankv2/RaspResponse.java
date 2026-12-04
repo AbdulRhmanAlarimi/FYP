@@ -33,6 +33,21 @@ public class RaspResponse {
     private static final String ALERT_FILE = "alerts.jsonl";   // in the app's private storage
     private static final long TERMINATE_DELAY_MS = 1500;      // time to show the message and finish sending
 
+    private static final long QUIET_MS = 2000;   // after a block: late events of the old session are ignored by the detectors
+    private static volatile long blockedAt = 0;
+
+    /** True for 2 seconds after a block. */
+    public static boolean inQuietTime() {
+        return System.currentTimeMillis() - blockedAt < QUIET_MS;
+    }
+
+    /** Starts the quiet time. Returns false if a block is already running (= only one logout). */
+    private static synchronized boolean startBlock() {
+        if (inQuietTime()) return false;
+        blockedAt = System.currentTimeMillis();
+        return true;
+    }
+
     private static Context app;
     private static final Handler main = new Handler(Looper.getMainLooper());
 
@@ -53,6 +68,7 @@ public class RaspResponse {
         Log.w(TAG, action.toUpperCase(Locale.US) + " [" + source + "/" + ruleId + "] " + reason);
 
         if ("block".equals(action)) {                    // 2. then act (messages never say WHAT was detected)
+            if (!startBlock()) return;                   // already blocking: no second logout
             toast("Your session too long ended. Please log in again.");
             logout();
         } else if ("terminate".equals(action)) {
@@ -90,14 +106,22 @@ public class RaspResponse {
         });
     }
 
+    /**
+     * Any logout (normal or block): the user is anonymous again and the detectors start a new
+     * session from START, so a second login in the same app run is not scored as one long session.
+     */
+    public static void newSession() {
+        RaspApp.loggedIn = false;
+        com.intellirasp.detector.MarkovDetector.reset();
+        com.intellirasp.detector.CountDetector.reset();
+    }
+
     /** Same as BankActivity.performLogout(), plus a fresh session for the detectors. */
     private static void logout() {
         main.post(new Runnable() {
             @Override public void run() {
                 BankSession.clear(app);
-                RaspApp.loggedIn = false;
-                com.intellirasp.detector.MarkovDetector.reset();   // the next session starts from START
-                com.intellirasp.detector.CountDetector.reset();
+                newSession();
                 Intent i = new Intent(app, LoginActivity.class);
                 // NEW_TASK: we start from the Application, not from a screen
                 // CLEAR_TASK: remove every open screen, so "back" cannot return to them

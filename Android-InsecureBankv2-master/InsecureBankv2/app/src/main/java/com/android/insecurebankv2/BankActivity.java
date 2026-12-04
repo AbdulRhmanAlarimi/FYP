@@ -246,6 +246,7 @@ public abstract class BankActivity extends Activity {
      */
     protected void performLogout() {
         BankSession.clear(this);
+        RaspResponse.newSession();   // detectors start a fresh session on the next login
         Intent i = new Intent(getBaseContext(), LoginActivity.class);
         i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(i);

@@ -96,27 +96,18 @@ def _path(data: dict[str, Any]) -> str:
 
 def _is_failed_login(event: Event) -> bool:
     data = event.data or {}
+    # One failed login = one ME-06 with login_result=FAILURE. The WrongLogin screen (ME-09) and the
+    # /login network event (ME-10) belong to the same attempt, so counting them too made one typo count 2-3 times.
     login_result = _data_str(data, "login_result")
-    conn = _data_str(data, "connection_result")
-    if login_result in _FAILED_LOGIN_RESULTS:
-        return True
-    if event.event_id == "ME-09" and "wronglogin" in (event.component or "").lower():
-        return True
-    if event.event_id == "ME-10" and conn and conn.startswith("HTTP_4") and "/login" in _path(data):
-        return True
-    return False
+    return login_result in _FAILED_LOGIN_RESULTS
 
 
 def _is_success_login(event: Event) -> bool:
     data = event.data or {}
     login_result = _data_str(data, "login_result")
-    if login_result in _SUCCESS_LOGIN_RESULTS:
-        return True
-    # Common positive server response for login endpoint
-    conn = _data_str(data, "connection_result")
-    if event.event_id == "ME-10" and conn == "HTTP_200" and _path(data).rstrip("/") == "/login":
-        return True
-    return False
+    # Only ME-06 login_result=SUCCESS. The server answers /login with HTTP 200 even for a wrong
+    # password, so HTTP_200 on /login is not a success and must not count as one.
+    return login_result in _SUCCESS_LOGIN_RESULTS
 
 
 def _runtime_signal_kind(event: Event) -> Optional[str]:

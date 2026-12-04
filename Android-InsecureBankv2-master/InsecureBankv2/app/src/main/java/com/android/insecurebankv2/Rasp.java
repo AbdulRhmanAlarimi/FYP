@@ -37,15 +37,23 @@ public class Rasp {
     {
          final int seq = SEQ.incrementAndGet();   // order number, taken before the thread starts
 
+         // After a block: the old session's late events go to the SIEM but NOT to the detectors.
+         // Only the new login screen passes, because it is the first step of the new session.
+         boolean newSession = "ME-09".equals(eventId) && "LoginActivity".equals(component);
+         if (RaspResponse.inQuietTime() && !newSession) {
+             postEvent(seq, eventId, eventType, component, data);
+             return;
+         }
+
         // On-device Markov2+ZScore: each detector sees every event; either one = ME-ML alert (once each).
          boolean markovAlarm = com.intellirasp.detector.MarkovDetector.onEvent(eventId, component, data);
          boolean countAlarm = com.intellirasp.detector.CountDetector.onEvent(eventId, component, data);
          postEvent(seq, eventId, eventType, component, data);
          if (markovAlarm) postMlAnomalyAlert("Markov2");
          if (countAlarm) postMlAnomalyAlert("Count");
-         if (markovAlarm || countAlarm) {      // ML = block: logout, back to login (see the action table)
-            RaspResponse.respond("block", "ML", markovAlarm ? "Markov2" : "Count", "unusual session");
-         }
+         // Count = block (0 false blocks in testing); Markov2 = alert only (it had false blocks on normal use)
+         if (countAlarm) RaspResponse.respond("block", "ML", "Count", "unusual session");
+         if (markovAlarm) RaspResponse.respond("alert", "ML", "Markov2", "unusual order of steps");
     }
 
     /** POST one RASP event to the backend (no Markov scoring). */
