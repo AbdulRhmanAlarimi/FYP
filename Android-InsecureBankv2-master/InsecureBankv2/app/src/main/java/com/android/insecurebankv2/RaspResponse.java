@@ -106,14 +106,22 @@ public class RaspResponse {
         });
     }
 
+    /**
+     * Any logout (normal or block): the user is anonymous again and the detectors start a new
+     * session from START, so a second login in the same app run is not scored as one long session.
+     */
+    public static void newSession() {
+        RaspApp.loggedIn = false;
+        com.intellirasp.detector.MarkovDetector.reset();
+        com.intellirasp.detector.CountDetector.reset();
+    }
+
     /** Same as BankActivity.performLogout(), plus a fresh session for the detectors. */
     private static void logout() {
         main.post(new Runnable() {
             @Override public void run() {
                 BankSession.clear(app);
-                RaspApp.loggedIn = false;
-                com.intellirasp.detector.MarkovDetector.reset();   // the next session starts from START
-                com.intellirasp.detector.CountDetector.reset();
+                newSession();
                 Intent i = new Intent(app, LoginActivity.class);
                 // NEW_TASK: we start from the Application, not from a screen
                 // CLEAR_TASK: remove every open screen, so "back" cannot return to them

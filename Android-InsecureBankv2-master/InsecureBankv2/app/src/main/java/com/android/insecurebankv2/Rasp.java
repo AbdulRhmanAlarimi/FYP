@@ -51,9 +51,9 @@ public class Rasp {
          postEvent(seq, eventId, eventType, component, data);
          if (markovAlarm) postMlAnomalyAlert("Markov2");
          if (countAlarm) postMlAnomalyAlert("Count");
-         if (markovAlarm || countAlarm) {      // ML = block: logout, back to login (see the action table)
-            RaspResponse.respond("block", "ML", markovAlarm ? "Markov2" : "Count", "unusual session");
-         }
+         // Count = block (0 false blocks in testing); Markov2 = alert only (it had false blocks on normal use)
+         if (countAlarm) RaspResponse.respond("block", "ML", "Count", "unusual session");
+         if (markovAlarm) RaspResponse.respond("alert", "ML", "Markov2", "unusual order of steps");
     }
 
     /** POST one RASP event to the backend (no Markov scoring). */
