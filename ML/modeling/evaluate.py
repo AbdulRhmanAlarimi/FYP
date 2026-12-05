@@ -20,13 +20,17 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")   # .../ML
 sys.path.insert(0, ROOT)                                                # search ML/first
 
 import process_raw_files as prf
-from models import TabularModel, MarkovModel, LSTMModel, ZScoreBaseline, CountCheck
+from models import TabularModel, MarkovModel, LSTMModel, TransformerModel, ZScoreBaseline, CountCheck
 
 
 RESULTS_DIR = os.path.join(ROOT, "results")
 TIMING = ["duration_s", "mean_gap_s", "std_gap_s"]
 USE_TIMING = False     # execlude the timing feature
 QUANTILE = 0.995        # alarm threshold: 99.5% of normal validation scores
+# insecure storage is a storage vulnerability exploited from outside the app (adb reads the logs, backups and
+# files): the app behaves normally, so no in-app event can show it. It is handled by hardening, not detection,
+# so it is left out of the measures and charts (results.csv still lists its per-class detection)
+OUT_OF_SCOPE = ["insecure_storage"]
 
 SMOOTHING = [0.0003, 0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0]   # Markov smoothing values to try
 
@@ -77,7 +81,8 @@ def save_charts(scores, y, results, per_class):
 
     # 0b. recall, precision and F1 side by side for each model (F1 value written on top)
     metrics = results[["recall_%", "precision_%", "F1_%"]]
-    ax = metrics.plot.bar(figsize=(11, 4), width=0.8, rot=0, color=["tab:blue", "tab:orange", "tab:green"])
+    ax = metrics.plot.bar(figsize=(12, 4.5), width=0.8, rot=30, color=["tab:blue", "tab:orange", "tab:green"])
+    plt.setp(ax.get_xticklabels(), ha="right")           # tilted names, so long ones do not overlap
     for bar, f1 in zip(ax.containers[2], metrics["F1_%"]):
         ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 1, f"{f1:.0f}", ha="center", fontsize=8)
     ax.set(ylim=(0, 105), ylabel="%", xlabel="", title="Recall, precision and F1 per model (test set)")
@@ -85,10 +90,11 @@ def save_charts(scores, y, results, per_class):
     ax.figure.savefig(os.path.join(RESULTS_DIR, "scores_per_model.png"), dpi=150, bbox_inches="tight")
 
     # 1. ROC: how well each model's score ranks attacks above benign sessions
-    fig, ax = plt.subplots(figsize=(6, 5))
-    for name in scores:
+    fig, ax = plt.subplots(figsize=(7, 5.5))
+    colours = plt.cm.tab20.colors                         # 20 distinct colours: one per model
+    for i, name in enumerate(scores):
         fpr, tpr, _ = roc_curve(y, scores[name])
-        ax.plot(fpr, tpr, label=f"{name} (AUC {roc_auc_score(y, scores[name]):.2f})")
+        ax.plot(fpr, tpr, color=colours[(2 * i) % 20 + (i >= 10)], label=f"{name} (AUC {roc_auc_score(y, scores[name]):.2f})")
     ax.plot([0, 1], [0, 1], color="grey", linewidth=1, linestyle="--")   # random guess
     ax.set(xlabel="false positive rate", ylabel="attacks detected (true positive rate)", title="ROC curves (test set)")
     ax.legend(loc="lower right")
@@ -103,7 +109,7 @@ def save_charts(scores, y, results, per_class):
         for j in range(per_class.shape[1]):
             v = per_class.values[i, j]
             ax.text(j, i, f"{v:.0f}%", ha="center", va="center", fontsize=8, color="white" if v > 60 else "black")
-    ax.set_title(f"Attacks detected per class (threshold = {QUANTILE:.0%} of validation scores)")
+    ax.set_title(f"Attacks detected per class (threshold = {QUANTILE:.1%} of validation scores)")
     fig.colorbar(im, ax=ax)
     fig.savefig(os.path.join(RESULTS_DIR, "detection_per_class.png"), dpi=150, bbox_inches="tight")
 
@@ -134,19 +140,25 @@ def main():
     markov2 = tuned_markov(2, train_sequences, val_sequences)   # the model exported to the phone
     scores["Markov2"] = markov2.score(sequences)
     scores["LSTM"] = LSTMModel().fit(train_sequences).score(sequences)        # report only
+    scores["Transformer"] = TransformerModel().fit(train_sequences).score(sequences)                    # report only
     scores["ZScoreBaseline"] = ZScoreBaseline().fit(X.loc[train]).score(X)
 
     # hybrid: alarm when the steps (Markov2) OR the counts (ZScore) are unusual.
     # each score is divided by its 99.5% value on training sessions so both are on the same scale, then take the larger
     limit = lambda name: scores[name] / scores.loc[train, name].quantile(QUANTILE)
     scores["Markov2+ZScore"] = pd.concat([limit("Markov2"), limit("ZScoreBaseline")], axis=1).max(axis=1)
+    # report only: the Transformer combined the same way
+    scores["Transformer+ZScore"] = pd.concat([limit("Transformer"), limit("ZScoreBaseline")], axis=1).max(axis=1)
 
     # threshold on validation then measure on test
     thresholds = scores.loc[val].quantile(QUANTILE)   # one threshold per model
     alarms = scores > thresholds
 
     benign_test = [s for s in test if labels.label[s] == "benign"] # being data in test split
-    attacks = labels.loc[[s for s in test if labels.label[s] != "benign"]] #attack data in test split
+    all_attacks = labels.loc[[s for s in test if labels.label[s] != "benign"]] #attack data in test split
+    attacks = all_attacks[~all_attacks.attack_class.isin(OUT_OF_SCOPE)]          # the ones the overall measures count
+    test_all = test
+    test = benign_test + list(attacks.index)
     y = labels.loc[test, "label"] != "benign"                     # True = attack
 
     rows = []
@@ -163,7 +175,7 @@ def main():
                "ROC_AUC": round(roc_auc_score(y, scores.loc[test, name]), 3),
                "PR_AUC": round(average_precision_score(y, scores.loc[test, name]), 3)}
 
-        for attack_class, group in attacks.groupby("attack_class"):
+        for attack_class, group in all_attacks.groupby("attack_class"):     # every class, out of scope included
             row[f"{attack_class}_detected_%"] = round(100 * alarms.loc[group.index, name].mean(), 1)
 
         rows.append(row)
@@ -176,7 +188,7 @@ def main():
     results.to_csv(os.path.join(RESULTS_DIR, "results.csv"))
     alarms.add_suffix("_alarm").join(labels[["label", "attack_class"]]).to_csv(os.path.join(RESULTS_DIR, "alarms.csv"))
     scores.join(labels[["label", "attack_class"]]).to_csv(os.path.join(RESULTS_DIR, "scores.csv"))
-    save_charts(scores.loc[test], y, results, per_class)
+    save_charts(scores.loc[test], y, results, per_class.drop(columns=OUT_OF_SCOPE, errors="ignore"))   # charts: in-scope classes
 
     # the files the phone loads. count check limit = 99.5% of the "too many" score on normal validation sessions
     markov2.export(os.path.join(RESULTS_DIR, "markov_model.json"), thresholds["Markov2"])
@@ -189,6 +201,12 @@ def main():
     print(results.drop(columns=per_class.columns.map(lambda c: c + "_detected_%")).to_string(), "\n")
     print("Detection rate per attack class (%):")
     print(per_class.to_string())
+
+    # the same result with the out-of-scope attacks counted too, reported in one sentence
+    y_all = labels.loc[test_all, "label"] != "benign"
+    hybrid = alarms.loc[test_all, "Markov2+ZScore"]
+    print(f"\nWith {', '.join(OUT_OF_SCOPE)} included: Markov2+ZScore detects "
+          f"{alarms.loc[all_attacks.index, 'Markov2+ZScore'].sum()}/{len(all_attacks)}, F1 {100 * f1_score(y_all, hybrid):.1f}")
 
 if __name__ == "__main__":
     main()
