@@ -104,20 +104,28 @@ class LSTMModel:
         """steps to numbers: 0 = padding, 1 = step never seen in training"""
         return torch.tensor([self.vocab.get(s, 1) for s in ["START"] + sequence + ["END"]])
 
+    def build(self, size):
+        """the network: embedding, LSTM, a layer that scores every possible next step"""
+        return nn.ModuleDict({"embed": nn.Embedding(size, self.embed, padding_idx=0),
+                              "lstm": nn.LSTM(self.embed, self.hidden, batch_first=True),
+                              "out": nn.Linear(self.hidden, size)})
+
+    def logits(self, x):
+        """scores of every possible next step, at every position of x"""
+        h, _ = self.net["lstm"](self.net["embed"](x))
+        return self.net["out"](h)
+
     def surprise(self, x):
         """-log probability of each real next step (0 at padding)"""
-        h, _ = self.net["lstm"](self.net["embed"](x[:, :-1]))
-        logits = self.net["out"](h)
+        logits = self.logits(x[:, :-1])
         return nn.functional.cross_entropy(logits.transpose(1, 2), x[:, 1:], ignore_index=0, reduction="none")
 
     def fit(self, sequences):
         torch.manual_seed(self.seed)
         steps = sorted({s for seq in sequences.values() for s in seq})
         self.vocab = {s: i + 2 for i, s in enumerate(["START", "END"] + steps)}
-        size = len(self.vocab) + 2
-        self.net = nn.ModuleDict({"embed": nn.Embedding(size, self.embed, padding_idx=0),
-                                  "lstm": nn.LSTM(self.embed, self.hidden, batch_first=True),
-                                  "out": nn.Linear(self.hidden, size)})
+        self.net = self.build(len(self.vocab) + 2)
+        self.net.train()
         optimizer = torch.optim.Adam(self.net.parameters(), lr=self.lr)
 
         data = [self.encode(s) for s in sequences.values()]
@@ -132,11 +140,41 @@ class LSTMModel:
                 optimizer.step()
         return self
 
-    def score(self, sequences):
+    def score(self, sequences, chunk=256):
+        self.net.eval()                                      # no dropout while scoring
+        result = []
         with torch.no_grad():
-            x = pad_sequence([self.encode(s) for s in sequences.values()], batch_first=True)
-            per_session = self.surprise(x).sum(1) / (x[:, 1:] != 0).sum(1)
-        return pd.Series(per_session.numpy(), index=list(sequences))
+            seqs = list(sequences.values())
+            for i in range(0, len(seqs), chunk):             # in chunks, to keep memory small
+                x = pad_sequence([self.encode(s) for s in seqs[i:i + chunk]], batch_first=True)
+                result += (self.surprise(x).sum(1) / (x[:, 1:] != 0).sum(1)).tolist()
+        return pd.Series(result, index=list(sequences))
+
+
+class TransformerModel(LSTMModel):
+    """
+    same as the LSTM, but attention over all earlier steps replaces the LSTM (report only).
+    It predicts the next step, so it can score a session while it happens; a masked model (LogBERT)
+    would need the whole session first. Size (width 64, 2 layers, 2 heads, feed-forward 128) chosen by
+    transformer_sizes.py: lowest surprise on the normal validation sessions, no attack data used
+    """
+    def __init__(self, layers=2, heads=2, embed=64, hidden=128, lr=0.001, **kw):
+        super().__init__(embed=embed, hidden=hidden, lr=lr, **kw)
+        self.layers, self.heads = layers, heads
+
+    def build(self, size):
+        layer = nn.TransformerEncoderLayer(self.embed, self.heads, self.hidden, dropout=0.1, batch_first=True)
+        return nn.ModuleDict({"embed": nn.Embedding(size, self.embed, padding_idx=0),
+                              "position": nn.Embedding(512, self.embed),
+                              "attention": nn.TransformerEncoder(layer, self.layers),
+                              "out": nn.Linear(self.embed, size)})
+
+    def logits(self, x):
+        n = x.shape[1]
+        h = self.net["embed"](x) + self.net["position"](torch.arange(n))
+        causal = torch.triu(torch.full((n, n), float("-inf")), 1)      # a step only sees the steps before it
+        return self.net["out"](self.net["attention"](h, mask=causal, src_key_padding_mask=(x == 0)))
+
 
 # ------------- baseline ---------------------
 class ZScoreBaseline:
