@@ -127,10 +127,14 @@ public class TrackUserContentProvider extends ContentProvider {
 				Cursor c = null;
 		boolean ok = false;
 		boolean blocked = false;
+		StringBuilder extra = new StringBuilder();
+		if (projection != null) for (String p : projection) extra.append(' ').append(p);
+		if (sortOrder != null) extra.append(' ').append(sortOrder);
 		try {
-			// AS08 BEFORE the query: check the selection and every argument
+			// AS08 BEFORE the query: check selection, arguments, projection and sortOrder
 			String input = selection == null ? "" : selection;
 			if (selectionArgs != null) for (String a : selectionArgs) input += " " + a;
+			input += extra.toString();
 			if (com.intellirasp.detector.AS08SqlInjectionRule.match(getContext(), input) != null) {
 				blocked = true;
 				throw new SecurityException("Permission denied");
@@ -138,7 +142,8 @@ public class TrackUserContentProvider extends ContentProvider {
 			c = qb.query(db, projection, selection, selectionArgs, null, null, sortOrder);
 			ok = true;
 		} finally {   // runs even if the query crashes, so injected SQL is still reported
-			Rasp.sql(getContext(), DATABASE_NAME, "SELECT", TABLE_NAME, selection, selectionArgs, ok, "TrackUserContentProvider");
+			Rasp.sql(getContext(), DATABASE_NAME, "SELECT", TABLE_NAME, selection, selectionArgs, ok,
+					"TrackUserContentProvider", extra.toString());
 			if (blocked) {
 				RaspResponse.respond("alert", "RULE", "AS08", "provider sql injection");
 			}

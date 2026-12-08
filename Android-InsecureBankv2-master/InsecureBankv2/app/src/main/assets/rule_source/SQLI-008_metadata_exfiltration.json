@@ -1,0 +1,7 @@
+{
+  "id": "SQLI-008",
+  "name": "Schema/metadata or file exfiltration",
+  "severity": "CRITICAL",
+  "pattern": "(?i)\\b(sqlite_master|sqlite_schema|sqlite_temp_master|information_schema|pg_catalog|pg_shadow|sys\\.tables|sys\\.columns|mysql\\.user|load_file|load_extension|into\\s+(out|dump)file|xp_cmdshell)\\b",
+  "description": "Access to database catalogs, extension loading, or file read/write primitives used to steal schema or data"
+}

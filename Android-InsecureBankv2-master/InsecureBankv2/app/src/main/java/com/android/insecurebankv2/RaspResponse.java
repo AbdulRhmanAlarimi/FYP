@@ -114,6 +114,7 @@ public class RaspResponse {
         RaspApp.loggedIn = false;
         com.intellirasp.detector.MarkovDetector.reset();
         com.intellirasp.detector.CountDetector.reset();
+        com.intellirasp.detector.BehaviorRuleEngine.reset();
     }
 
     /** Same as BankActivity.performLogout(), plus a fresh session for the detectors. */

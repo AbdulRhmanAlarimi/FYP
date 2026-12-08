@@ -18,6 +18,8 @@ _MEDIUM_EVENT_TYPES = {
     "EXTERNAL_INPUT",
 }
 
+_APP_PACKAGE = "com.android.insecurebankv2"
+
 _FAILED_LOGIN_RESULTS = {
     "FAILED",
     "FAILURE",
@@ -88,6 +90,70 @@ def classify_rasp_event(event: RaspEvent) -> Optional[ThreatMatch]:
             reason=f"WrongLogin screen opened ({event.event_id})",
             source="RULE",
         )
+
+    # --- Exported Android components / content provider invoked by another app ---
+    if event.event_type == "ANDROID_COMPONENT_INVOCATION":
+        caller = str(data.get("caller_package") or "")
+        name = str(data.get("component_name") or event.component or "")
+        short_name = name.rsplit(".", 1)[-1]
+        auth_state = _data_str(data, "authentication_state")
+        external_caller = bool(caller) and caller != _APP_PACKAGE
+        if short_name == "TrackUserContentProvider" and external_caller:
+            return ThreatMatch(
+                severity="high",
+                title="Content provider accessed by external app",
+                reason=f"caller_package={caller} action={data.get('intent_action', '?')} ({event.event_id})",
+                source="RULE",
+            )
+        if (
+            short_name != "LoginActivity"
+            and external_caller
+            and auth_state in {"ANONYMOUS", "UNAUTHENTICATED"}
+        ):
+            return ThreatMatch(
+                severity="high",
+                title="Exported component invoked externally",
+                reason=f"{short_name} called by {caller} while {auth_state.lower()} ({event.event_id})",
+                source="RULE",
+            )
+
+    # --- WebView: script content or navigation away to an external domain ---
+    if event.event_type == "WEBVIEW_ACTIVITY":
+        scheme = str(data.get("scheme") or "").lower()
+        domain = str(data.get("domain") or "").lower()
+        nav_source = _data_str(data, "navigation_source") or ""
+        url = str(data.get("url") or "").lower()
+        external_link = (
+            scheme in {"http", "https"}
+            and nav_source == "LINK"
+            and bool(domain)
+            and "insecurebankv2" not in domain
+        )
+        if validation == "SUSPICIOUS" or external_link or "javascript:" in url or "<script" in url:
+            return ThreatMatch(
+                severity="high",
+                title="Risky WebView content",
+                reason=(
+                    f"scheme={scheme or '?'} js={_data_str(data, 'javascript_execution_status') or '?'} "
+                    f"source={nav_source or '?'} domain={domain or '?'} ({event.event_id})"
+                ),
+                source="RULE",
+            )
+
+    # --- Clipboard writes (possible sensitive-data exposure) ---
+    if event.event_type == "CLIPBOARD_ACCESS":
+        operation = _data_str(data, "operation")
+        try:
+            length = int(data.get("data_length") or 0)
+        except (TypeError, ValueError):
+            length = 0
+        if operation == "WRITE" and length > 0:
+            return ThreatMatch(
+                severity="medium",
+                title="Clipboard write captured",
+                reason=f"clipboard WRITE data_length={length} type={data.get('data_type', '?')} ({event.event_id})",
+                source="RULE",
+            )
 
     # /login HTTP client errors (if the server ever returns 4xx).
     if (

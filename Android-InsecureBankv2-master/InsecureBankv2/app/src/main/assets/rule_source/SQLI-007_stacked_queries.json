@@ -1,0 +1,7 @@
+{
+  "id": "SQLI-007",
+  "name": "Stacked query / chained statement",
+  "severity": "CRITICAL",
+  "pattern": "(?i)(;\\s*(select|insert|update|delete|drop|alter|create|truncate|replace|exec|execute|call|grant|revoke)\\b|\\bexec(ute)?\\s*\\(|\\bxp_cmdshell\\b)",
+  "description": "Statement separator followed by any SQL verb, or an execution primitive, appended to the original query"
+}

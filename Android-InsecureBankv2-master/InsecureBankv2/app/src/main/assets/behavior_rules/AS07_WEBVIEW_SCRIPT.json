@@ -1,0 +1,11 @@
+{
+  "id": "AS07-WEBVIEW-SCRIPT",
+  "name": "Script content loaded into the app WebView",
+  "severity": "CRITICAL",
+  "action": "alert",
+  "event_id": "ME-08",
+  "logic": "all",
+  "conditions": [
+    {"field": "validation_result", "op": "eq", "value": "SUSPICIOUS"}
+  ]
+}

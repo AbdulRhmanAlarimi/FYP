@@ -1,0 +1,7 @@
+{
+  "id": "SQLI-005",
+  "name": "SQL fragment / wildcard injection",
+  "severity": "HIGH",
+  "pattern": "(?i)(\\bselect\\b.{0,40}\\bfrom\\b|\\border\\s+by\\b|\\bgroup\\s+by\\b|\\blike\\s*'[^']*%|%{2,}|_{2,}%|\\bchar\\s*\\(|\\bwaitfor\\s+delay\\b)",
+  "description": "Embedded SELECT/ORDER BY/GROUP BY fragment or suspicious wildcard/pattern abuse"
+}

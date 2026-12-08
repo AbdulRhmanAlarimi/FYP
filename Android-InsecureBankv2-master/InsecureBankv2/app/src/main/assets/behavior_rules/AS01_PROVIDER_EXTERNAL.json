@@ -1,0 +1,13 @@
+{
+  "id": "AS01-PROVIDER-EXTERNAL",
+  "name": "Exported content provider used by another app",
+  "severity": "CRITICAL",
+  "action": "alert",
+  "event_id": "ME-09",
+  "component_regex": "TrackUserContentProvider",
+  "logic": "all",
+  "conditions": [
+    {"field": "component_type", "op": "eq", "value": "PROVIDER"},
+    {"field": "caller_uid", "op": "ne", "value": "@@APP_UID@@"}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "AS08-FOREIGN-DEPOSIT",
+  "name": "Deposit credited to an account the user does not own",
+  "severity": "CRITICAL",
+  "action": "alert",
+  "event_id": "ME-09",
+  "logic": "all",
+  "conditions": [
+    {"field": "operation", "op": "eq", "value": "DEPOSIT"},
+    {"field": "account_ownership", "op": "eq", "value": "FOREIGN"}
+  ]
+}

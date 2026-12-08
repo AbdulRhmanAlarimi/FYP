@@ -1,0 +1,7 @@
+{
+  "id": "SQLI-015",
+  "name": "Chained LIKE wildcard padding",
+  "severity": "HIGH",
+  "pattern": "(?i)((%[^%]{0,30}%){2,}|%_{2,}%|%{2,}[a-z0-9]%{2,})",
+  "description": "Multiple wildcard gaps in one term turn a LIKE filter into a full-table scan or bypass"
+}

@@ -1,0 +1,140 @@
+#!/usr/bin/env bash
+# Evaluation entry point.
+#
+# By default this builds the newest debug APK (so the on-device SQLI rules in
+# assets/rule_source are up to date), installs it, verifies that it is
+# debuggable (run-as works), and only then starts the Python evaluator.
+#
+# Flags consumed here and NOT passed to Python:
+#   --no-build     reuse the existing APK instead of running compile-apk.sh
+#   --no-install   do not reinstall the APK on the device
+# --list / --dry-run skip build+install because they do not touch the device.
+set -euo pipefail
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$HERE/../.." && pwd)"
+PKG="com.android.insecurebankv2"
+
+if [ -n "${PYTHON:-}" ]; then
+    PY="$PYTHON"
+elif [ -x "$HERE/.venv/bin/python" ]; then
+    PY="$HERE/.venv/bin/python"
+else
+    echo "eval_rasp: $HERE/.venv/bin/python not found; run ./run_qais.sh once or set PYTHON" >&2
+    exit 1
+fi
+
+ANDROID_SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Android/Sdk}}"
+ADB="${ADB:-$ANDROID_SDK/platform-tools/adb}"
+if [ ! -x "$ADB" ]; then
+    ADB="$(command -v adb || true)"
+fi
+if [ -z "${ADB:-}" ] || [ ! -x "$ADB" ]; then
+    echo "eval_rasp: adb not found (set ANDROID_SDK_ROOT/ADB)" >&2
+    exit 1
+fi
+
+BUILD=1
+INSTALL=1
+DEVICE_FREE=0
+ARGS=()
+for arg in "$@"; do
+    case "$arg" in
+        --no-build)      BUILD=0 ;;
+        --no-install)    INSTALL=0 ;;
+        --list|--dry-run) DEVICE_FREE=1; ARGS+=("$arg") ;;
+        *)               ARGS+=("$arg") ;;
+    esac
+done
+
+find_apk() {
+    local found
+    found="$(find "$ROOT/Android-InsecureBankv2-master/InsecureBankv2/app/build/outputs/apk" \
+             -name 'app-debug.apk' -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -1 | cut -d' ' -f2-)"
+    if [ -n "$found" ] && [ -f "$found" ]; then
+        printf '%s\n' "$found"
+    else
+        printf '%s\n' "$ROOT/Android-InsecureBankv2-master/InsecureBankv2.apk"
+    fi
+}
+
+apk_sha() {
+    sha256sum "$1" | cut -d' ' -f1
+}
+
+# True only when the APK installed on the device is byte-identical to $APK.
+# The AVD can load a stale snapshot and silently restore an old build; that
+# would run the evaluation against old SQLI rules, so we refuse to start.
+installed_apk_matches() {
+    local path tmp
+    path="$("$ADB" shell pm path "$PKG" 2>/dev/null | sed 's/package://' | tr -d '\r' | head -1)"
+    [ -n "$path" ] || return 1
+    tmp="$(mktemp)"
+    if ! "$ADB" pull "$path" "$tmp" >/dev/null 2>&1; then
+        rm -f "$tmp"
+        return 1
+    fi
+    local ok=1
+    if [ "$(apk_sha "$tmp")" = "$(apk_sha "$1")" ]; then
+        ok=0
+    fi
+    rm -f "$tmp"
+    return "$ok"
+}
+
+install_apk() {
+    local apk="$1" installed=0
+    "$ADB" wait-for-device
+    for attempt in 1 2 3; do
+        if "$ADB" install -r "$apk" >/dev/null 2>&1; then
+            installed=1
+            break
+        fi
+        echo "   install attempt $attempt failed; retrying in 3s" >&2
+        sleep 3
+    done
+    if [ "$installed" -ne 1 ]; then
+        echo "eval_rasp: could not install $apk" >&2
+        exit 1
+    fi
+}
+
+if [ "$DEVICE_FREE" -eq 0 ]; then
+    if [ "$BUILD" -eq 1 ]; then
+        echo ">> building newest APK (SQLI rules are APK assets)..."
+        "$ROOT/compile-apk.sh"
+    fi
+
+    APK="$(find_apk)"
+    if [ ! -f "$APK" ]; then
+        echo "eval_rasp: no APK found; run ./compile-apk.sh first" >&2
+        exit 1
+    fi
+
+    if [ "$INSTALL" -eq 1 ]; then
+        echo ">> installing $(basename "$APK") ($(date -r "$APK" '+%Y-%m-%d %H:%M:%S'))..."
+        install_apk "$APK"
+        if ! installed_apk_matches "$APK"; then
+            echo ">> device still has a different APK (stale AVD snapshot?); reinstalling..." >&2
+            install_apk "$APK"
+        fi
+    fi
+
+    if ! installed_apk_matches "$APK"; then
+        echo "eval_rasp: installed APK does not match the local build." >&2
+        echo "          The evaluation would test old SQLI rules; refusing to start." >&2
+        echo "          Reinstall it: adb install -r \"$APK\"" >&2
+        exit 1
+    fi
+    echo ">> verified installed APK matches local build"
+
+    # The evaluator reads alerts.jsonl via run-as, which needs a debuggable build.
+    if ! "$ADB" shell run-as "$PKG" true >/dev/null 2>&1; then
+        echo "eval_rasp: $PKG is not debuggable; run-as fails and every session would skip." >&2
+        echo "          Rebuild with ./compile-apk.sh and install app-debug.apk." >&2
+        exit 1
+    fi
+fi
+
+export EVAL_RASP_WRAPPER=1
+exec "$PY" "$HERE/verify_rasp_performance.py" "${ARGS[@]}"

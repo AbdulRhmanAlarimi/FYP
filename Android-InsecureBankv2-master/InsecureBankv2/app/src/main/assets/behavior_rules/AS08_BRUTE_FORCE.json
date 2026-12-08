@@ -1,0 +1,12 @@
+{
+  "id": "AS08-BRUTE-FORCE",
+  "name": "Repeated failed logins in one session",
+  "severity": "HIGH",
+  "action": "alert",
+  "event_id": "ME-06",
+  "logic": "all",
+  "conditions": [
+    {"field": "login_result", "op": "eq", "value": "FAILURE"}
+  ],
+  "count_gte": 3
+}

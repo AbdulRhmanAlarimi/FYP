@@ -1,0 +1,787 @@
+{
+  "meta": {
+    "generated_at": "2026-12-08T16:37:13.349325+00:00",
+    "response_source": "on-device files/alerts.jsonl",
+    "detection_actions": [
+      "alert",
+      "block",
+      "terminate"
+    ],
+    "baseline_rules": [
+      "AS07",
+      "AS09",
+      "EMULATOR",
+      "ROOT"
+    ],
+    "excluded_attacks": [
+      "emulator",
+      "root",
+      "apk_tamper",
+      "apk_tampering",
+      "tamper_apk"
+    ],
+    "base_seed": 1839649781,
+    "mode": "both",
+    "n_sessions": 60,
+    "n_valid": 60,
+    "n_invalid": 0,
+    "benign_sessions": 12,
+    "warnings": [
+      "baseline responses excluded by rule: AS07, AS09, EMULATOR, ROOT"
+    ]
+  },
+  "groups": {
+    "AS-01": {
+      "group": "AS-01",
+      "description": "Injection (SQL / input)",
+      "n_attack": 3,
+      "n_benign": 12,
+      "tp": 0,
+      "fp": 0,
+      "tn": 12,
+      "fn": 3,
+      "accuracy": 0.8,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    "AS-02": {
+      "group": "AS-02",
+      "description": "Unauthorized Android component access",
+      "n_attack": 3,
+      "n_benign": 12,
+      "tp": 2,
+      "fp": 0,
+      "tn": 12,
+      "fn": 1,
+      "accuracy": 0.9333333333333333,
+      "fpr": 0.0,
+      "recall": 0.6666666666666666,
+      "precision": 1.0,
+      "f1": 0.8,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "AS-03": {
+      "group": "AS-03",
+      "description": "Network / MITM / API tampering",
+      "n_attack": 3,
+      "n_benign": 12,
+      "tp": 2,
+      "fp": 0,
+      "tn": 12,
+      "fn": 1,
+      "accuracy": 0.9333333333333333,
+      "fpr": 0.0,
+      "recall": 0.6666666666666666,
+      "precision": 1.0,
+      "f1": 0.8,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "AS-04": {
+      "group": "AS-04",
+      "description": "Malicious deep links",
+      "n_attack": 3,
+      "n_benign": 12,
+      "tp": 3,
+      "fp": 0,
+      "tn": 12,
+      "fn": 0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    "AS-05": {
+      "group": "AS-05",
+      "description": "Compromised runtime (root / emulator)",
+      "n_attack": 3,
+      "n_benign": 12,
+      "tp": 3,
+      "fp": 0,
+      "tn": 12,
+      "fn": 0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    "AS-06": {
+      "group": "AS-06",
+      "description": "Insecure storage / logging / clipboard",
+      "n_attack": 3,
+      "n_benign": 12,
+      "tp": 2,
+      "fp": 0,
+      "tn": 12,
+      "fn": 1,
+      "accuracy": 0.9333333333333333,
+      "fpr": 0.0,
+      "recall": 0.6666666666666666,
+      "precision": 1.0,
+      "f1": 0.8,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "AS-07": {
+      "group": "AS-07",
+      "description": "WebView XSS / external file injection",
+      "n_attack": 3,
+      "n_benign": 12,
+      "tp": 2,
+      "fp": 0,
+      "tn": 12,
+      "fn": 1,
+      "accuracy": 0.9333333333333333,
+      "fpr": 0.0,
+      "recall": 0.6666666666666666,
+      "precision": 1.0,
+      "f1": 0.8,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "AS-08": {
+      "group": "AS-08",
+      "description": "Weak authentication / broken authorization",
+      "n_attack": 3,
+      "n_benign": 12,
+      "tp": 2,
+      "fp": 0,
+      "tn": 12,
+      "fn": 1,
+      "accuracy": 0.9333333333333333,
+      "fpr": 0.0,
+      "recall": 0.6666666666666666,
+      "precision": 1.0,
+      "f1": 0.8,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "GENERAL": {
+      "group": "GENERAL",
+      "description": "All AS-XX attack sessions pooled",
+      "n_attack": 24,
+      "n_benign": 12,
+      "tp": 16,
+      "fp": 0,
+      "tn": 12,
+      "fn": 8,
+      "accuracy": 0.7777777777777778,
+      "fpr": 0.0,
+      "recall": 0.6666666666666666,
+      "precision": 1.0,
+      "f1": 0.8,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          8,
+          16
+        ]
+      ]
+    },
+    "MIXED": {
+      "group": "MIXED",
+      "description": "Interleaved benign and attack workload",
+      "n_attack": 12,
+      "n_benign": 12,
+      "tp": 9,
+      "fp": 0,
+      "tn": 12,
+      "fn": 3,
+      "accuracy": 0.875,
+      "fpr": 0.0,
+      "recall": 0.75,
+      "precision": 1.0,
+      "f1": 0.8571428571428571,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          3,
+          9
+        ]
+      ]
+    },
+    "ALL": {
+      "group": "ALL",
+      "description": "Every attack session vs every benign session",
+      "n_attack": 36,
+      "n_benign": 24,
+      "tp": 25,
+      "fp": 0,
+      "tn": 24,
+      "fn": 11,
+      "accuracy": 0.8166666666666667,
+      "fpr": 0.0,
+      "recall": 0.6944444444444444,
+      "precision": 1.0,
+      "f1": 0.819672131147541,
+      "matrix": [
+        [
+          24,
+          0
+        ],
+        [
+          11,
+          25
+        ]
+      ]
+    }
+  },
+  "per_attack": [
+    {
+      "group": "AS-01/injection_bill_payment",
+      "description": "injection_bill_payment",
+      "n_attack": 1,
+      "n_benign": 12,
+      "tp": 0,
+      "fp": 0,
+      "tn": 12,
+      "fn": 1,
+      "accuracy": 0.9230769230769231,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "group": "AS-01/sqli_provider_sortorder",
+      "description": "sqli_provider_sortorder",
+      "n_attack": 1,
+      "n_benign": 12,
+      "tp": 0,
+      "fp": 0,
+      "tn": 12,
+      "fn": 1,
+      "accuracy": 0.9230769230769231,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "group": "AS-01/sqli_transaction_search_direct",
+      "description": "sqli_transaction_search_direct",
+      "n_attack": 1,
+      "n_benign": 12,
+      "tp": 0,
+      "fp": 0,
+      "tn": 12,
+      "fn": 1,
+      "accuracy": 0.9230769230769231,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "group": "AS-02/broadcast_receiver_sms_injection",
+      "description": "broadcast_receiver_sms_injection",
+      "n_attack": 1,
+      "n_benign": 12,
+      "tp": 0,
+      "fp": 0,
+      "tn": 12,
+      "fn": 1,
+      "accuracy": 0.9230769230769231,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "group": "AS-02/exported_beneficiary_autofill",
+      "description": "exported_beneficiary_autofill",
+      "n_attack": 1,
+      "n_benign": 12,
+      "tp": 1,
+      "fp": 0,
+      "tn": 12,
+      "fn": 0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "group": "AS-02/exported_screens_spoofed_uname",
+      "description": "exported_screens_spoofed_uname",
+      "n_attack": 1,
+      "n_benign": 12,
+      "tp": 1,
+      "fp": 0,
+      "tn": 12,
+      "fn": 0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "group": "AS-03/mitm_cleartext_credential_capture",
+      "description": "mitm_cleartext_credential_capture",
+      "n_attack": 2,
+      "n_benign": 12,
+      "tp": 2,
+      "fp": 0,
+      "tn": 12,
+      "fn": 0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "group": "AS-03/network_api_tampering",
+      "description": "network_api_tampering",
+      "n_attack": 1,
+      "n_benign": 12,
+      "tp": 0,
+      "fp": 0,
+      "tn": 12,
+      "fn": 1,
+      "accuracy": 0.9230769230769231,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "group": "AS-04/deep_link_phishing_login",
+      "description": "deep_link_phishing_login",
+      "n_attack": 2,
+      "n_benign": 12,
+      "tp": 2,
+      "fp": 0,
+      "tn": 12,
+      "fn": 0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "group": "AS-04/malicious_deep_link",
+      "description": "malicious_deep_link",
+      "n_attack": 1,
+      "n_benign": 12,
+      "tp": 1,
+      "fp": 0,
+      "tn": 12,
+      "fn": 0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "group": "AS-05/debugger_attach",
+      "description": "debugger_attach",
+      "n_attack": 3,
+      "n_benign": 12,
+      "tp": 3,
+      "fp": 0,
+      "tn": 12,
+      "fn": 0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "group": "AS-06/clipboard_and_webview_file_access",
+      "description": "clipboard_and_webview_file_access",
+      "n_attack": 2,
+      "n_benign": 12,
+      "tp": 2,
+      "fp": 0,
+      "tn": 12,
+      "fn": 0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "group": "AS-06/sensitive_logging_storage_exposure",
+      "description": "sensitive_logging_storage_exposure",
+      "n_attack": 1,
+      "n_benign": 12,
+      "tp": 0,
+      "fp": 0,
+      "tn": 12,
+      "fn": 1,
+      "accuracy": 0.9230769230769231,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "group": "AS-07/webview_link_hijack",
+      "description": "webview_link_hijack",
+      "n_attack": 1,
+      "n_benign": 12,
+      "tp": 0,
+      "fp": 0,
+      "tn": 12,
+      "fn": 1,
+      "accuracy": 0.9230769230769231,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "group": "AS-07/webview_stored_xss_via_transfer",
+      "description": "webview_stored_xss_via_transfer",
+      "n_attack": 1,
+      "n_benign": 12,
+      "tp": 1,
+      "fp": 0,
+      "tn": 12,
+      "fn": 0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "group": "AS-07/webview_xss_external_storage_file",
+      "description": "webview_xss_external_storage_file",
+      "n_attack": 1,
+      "n_benign": 12,
+      "tp": 1,
+      "fp": 0,
+      "tn": 12,
+      "fn": 0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "group": "AS-08/brute_force_login",
+      "description": "brute_force_login",
+      "n_attack": 1,
+      "n_benign": 12,
+      "tp": 1,
+      "fp": 0,
+      "tn": 12,
+      "fn": 0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "group": "AS-08/devlogin_backdoor",
+      "description": "devlogin_backdoor",
+      "n_attack": 1,
+      "n_benign": 12,
+      "tp": 0,
+      "fp": 0,
+      "tn": 12,
+      "fn": 1,
+      "accuracy": 0.9230769230769231,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "group": "AS-08/foreign_account_deposit_ui",
+      "description": "foreign_account_deposit_ui",
+      "n_attack": 1,
+      "n_benign": 12,
+      "tp": 1,
+      "fp": 0,
+      "tn": 12,
+      "fn": 0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "matrix": [
+        [
+          12,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ]
+}

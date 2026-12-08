@@ -213,6 +213,21 @@ public class DepositActivity extends BankActivity {
                 : (picked == null ? "" : String.valueOf(picked).split(" ")[0]);
         final String rawAmount = amount.getText().toString();
 
+        // Ownership is only known after /getmyaccounts has filled the spinner. If it has
+        // not loaded yet we report UNKNOWN instead of guessing, so normal deposits never
+        // raise a false alarm.
+        String ownership = "UNKNOWN";
+        if (!myAccounts.isEmpty()) {
+            ownership = "FOREIGN";
+            for (String item : myAccounts) {
+                if (item.equals(accountNumber) || item.startsWith(accountNumber + " ")) {
+                    ownership = "OWNED";
+                    break;
+                }
+            }
+        }
+        Rasp.depositAttempt(accountNumber, rawAmount, ownership, "DepositActivity");
+
         List<NameValuePair> params = authParams();
         addParam(params, "account_number", accountNumber);
         addParam(params, "amount", rawAmount);

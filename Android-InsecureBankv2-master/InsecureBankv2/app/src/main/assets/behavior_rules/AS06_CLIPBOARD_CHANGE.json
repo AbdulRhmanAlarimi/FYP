@@ -1,0 +1,12 @@
+{
+  "id": "AS06-CLIPBOARD-CHANGE",
+  "name": "Clipboard written while the app is running",
+  "severity": "MEDIUM",
+  "action": "alert",
+  "event_id": "ME-04",
+  "logic": "all",
+  "conditions": [
+    {"field": "operation", "op": "eq", "value": "WRITE"},
+    {"field": "data_length", "op": "gte", "value": "1"}
+  ]
+}

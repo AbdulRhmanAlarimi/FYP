@@ -1,0 +1,7 @@
+{
+  "id": "SQLI-014",
+  "name": "Database version/user function probing",
+  "severity": "HIGH",
+  "pattern": "(?i)\\b(sqlite_version|version|database|schema|current_user|session_user|system_user|user)\\s*\\(",
+  "description": "Calls to metadata functions used to fingerprint the database or current user"
+}

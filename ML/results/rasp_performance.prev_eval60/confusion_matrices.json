@@ -1,0 +1,363 @@
+{
+  "meta": {
+    "generated_at": "2026-12-08T10:48:02.489889+00:00",
+    "response_source": "on-device files/alerts.jsonl",
+    "detection_actions": [
+      "alert",
+      "block",
+      "terminate"
+    ],
+    "baseline_rules": [
+      "AS07",
+      "AS09",
+      "EMULATOR",
+      "ROOT"
+    ],
+    "excluded_attacks": [
+      "debugger",
+      "apk_tamper",
+      "apk_tampering",
+      "tamper_apk",
+      "emulator",
+      "root"
+    ],
+    "base_seed": 2008376809,
+    "mode": "both",
+    "n_sessions": 19,
+    "n_valid": 19,
+    "n_invalid": 0,
+    "benign_sessions": 6,
+    "warnings": [
+      "baseline responses excluded by rule: AS07, AS09, EMULATOR, ROOT"
+    ]
+  },
+  "groups": {
+    "AS-01": {
+      "group": "AS-01",
+      "description": "Injection (SQL / input)",
+      "n_attack": 1,
+      "n_benign": 6,
+      "tp": 1,
+      "fp": 0,
+      "tn": 6,
+      "fn": 0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "matrix": [
+        [
+          6,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "AS-02": {
+      "group": "AS-02",
+      "description": "Unauthorized Android component access",
+      "n_attack": 1,
+      "n_benign": 6,
+      "tp": 1,
+      "fp": 0,
+      "tn": 6,
+      "fn": 0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "matrix": [
+        [
+          6,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "AS-03": {
+      "group": "AS-03",
+      "description": "Network / MITM / API tampering",
+      "n_attack": 1,
+      "n_benign": 6,
+      "tp": 1,
+      "fp": 0,
+      "tn": 6,
+      "fn": 0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "matrix": [
+        [
+          6,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "AS-04": {
+      "group": "AS-04",
+      "description": "Malicious deep links",
+      "n_attack": 1,
+      "n_benign": 6,
+      "tp": 1,
+      "fp": 0,
+      "tn": 6,
+      "fn": 0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "matrix": [
+        [
+          6,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "AS-08": {
+      "group": "AS-08",
+      "description": "Weak authentication / broken authorization",
+      "n_attack": 1,
+      "n_benign": 6,
+      "tp": 0,
+      "fp": 0,
+      "tn": 6,
+      "fn": 1,
+      "accuracy": 0.8571428571428571,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "matrix": [
+        [
+          6,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "GENERAL": {
+      "group": "GENERAL",
+      "description": "All AS-XX attack sessions pooled",
+      "n_attack": 5,
+      "n_benign": 6,
+      "tp": 4,
+      "fp": 0,
+      "tn": 6,
+      "fn": 1,
+      "accuracy": 0.9090909090909091,
+      "fpr": 0.0,
+      "recall": 0.8,
+      "precision": 1.0,
+      "f1": 0.888888888888889,
+      "matrix": [
+        [
+          6,
+          0
+        ],
+        [
+          1,
+          4
+        ]
+      ]
+    },
+    "MIXED": {
+      "group": "MIXED",
+      "description": "Interleaved benign and attack workload",
+      "n_attack": 4,
+      "n_benign": 4,
+      "tp": 2,
+      "fp": 0,
+      "tn": 4,
+      "fn": 2,
+      "accuracy": 0.75,
+      "fpr": 0.0,
+      "recall": 0.5,
+      "precision": 1.0,
+      "f1": 0.6666666666666666,
+      "matrix": [
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "ALL": {
+      "group": "ALL",
+      "description": "Every attack session vs every benign session",
+      "n_attack": 9,
+      "n_benign": 10,
+      "tp": 6,
+      "fp": 0,
+      "tn": 10,
+      "fn": 3,
+      "accuracy": 0.8421052631578947,
+      "fpr": 0.0,
+      "recall": 0.6666666666666666,
+      "precision": 1.0,
+      "f1": 0.8,
+      "matrix": [
+        [
+          10,
+          0
+        ],
+        [
+          3,
+          6
+        ]
+      ]
+    }
+  },
+  "per_attack": [
+    {
+      "group": "AS-01/sqli_boolean_blind_search",
+      "description": "sqli_boolean_blind_search",
+      "n_attack": 1,
+      "n_benign": 6,
+      "tp": 1,
+      "fp": 0,
+      "tn": 6,
+      "fn": 0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "matrix": [
+        [
+          6,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "group": "AS-02/exported_beneficiary_autofill",
+      "description": "exported_beneficiary_autofill",
+      "n_attack": 1,
+      "n_benign": 6,
+      "tp": 1,
+      "fp": 0,
+      "tn": 6,
+      "fn": 0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "matrix": [
+        [
+          6,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "group": "AS-03/mitm_cleartext_credential_capture",
+      "description": "mitm_cleartext_credential_capture",
+      "n_attack": 1,
+      "n_benign": 6,
+      "tp": 1,
+      "fp": 0,
+      "tn": 6,
+      "fn": 0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "matrix": [
+        [
+          6,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "group": "AS-04/malicious_deep_link",
+      "description": "malicious_deep_link",
+      "n_attack": 1,
+      "n_benign": 6,
+      "tp": 1,
+      "fp": 0,
+      "tn": 6,
+      "fn": 0,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "matrix": [
+        [
+          6,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "group": "AS-08/devlogin_backdoor",
+      "description": "devlogin_backdoor",
+      "n_attack": 1,
+      "n_benign": 6,
+      "tp": 0,
+      "fp": 0,
+      "tn": 6,
+      "fn": 1,
+      "accuracy": 0.8571428571428571,
+      "fpr": 0.0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "matrix": [
+        [
+          6,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

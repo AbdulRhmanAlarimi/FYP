@@ -1,0 +1,7 @@
+{
+  "id": "SQLI-013",
+  "name": "Subquery predicate injection",
+  "severity": "HIGH",
+  "pattern": "(?i)(\\b(and|or|where)\\s*\\(\\s*select\\b|\\b(and|or)\\s+exists\\s*\\(|\\bexists\\s*\\(\\s*select\\b|\\bif\\s*\\(\\s*\\(?\\s*select\\b)",
+  "description": "Subquery used as a boolean predicate to read data out of band"
+}

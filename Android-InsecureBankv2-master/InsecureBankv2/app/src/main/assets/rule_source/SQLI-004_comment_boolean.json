@@ -1,0 +1,7 @@
+{
+  "id": "SQLI-004",
+  "name": "Comment/boolean-blind SQL injection",
+  "severity": "HIGH",
+  "pattern": "(?i)('\\s*(or|and)\\s+|\\b(or|and)\\s+\\(?select\\b|--\\s*$|/\\*|\\bsubstr\\s*\\(|\\bcase\\s+when\\b)",
+  "description": "Comment truncation, boolean-blind subquery, or CASE/SELECT fragment in input"
+}

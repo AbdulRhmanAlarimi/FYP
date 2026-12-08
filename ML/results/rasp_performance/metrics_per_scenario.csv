@@ -1,0 +1,12 @@
+group,description,n_attack,n_benign,tp,fp,tn,fn,accuracy,fpr,recall,precision,f1
+AS-01,Injection (SQL / input),3,12,0,0,12,3,0.8,0.0,0.0,0.0,0.0
+AS-02,Unauthorized Android component access,3,12,2,0,12,1,0.9333333333333333,0.0,0.6666666666666666,1.0,0.8
+AS-03,Network / MITM / API tampering,3,12,2,0,12,1,0.9333333333333333,0.0,0.6666666666666666,1.0,0.8
+AS-04,Malicious deep links,3,12,3,0,12,0,1.0,0.0,1.0,1.0,1.0
+AS-05,Compromised runtime (root / emulator),3,12,3,0,12,0,1.0,0.0,1.0,1.0,1.0
+AS-06,Insecure storage / logging / clipboard,3,12,2,0,12,1,0.9333333333333333,0.0,0.6666666666666666,1.0,0.8
+AS-07,WebView XSS / external file injection,3,12,2,0,12,1,0.9333333333333333,0.0,0.6666666666666666,1.0,0.8
+AS-08,Weak authentication / broken authorization,3,12,2,0,12,1,0.9333333333333333,0.0,0.6666666666666666,1.0,0.8
+GENERAL,All AS-XX attack sessions pooled,24,12,16,0,12,8,0.7777777777777778,0.0,0.6666666666666666,1.0,0.8
+MIXED,Interleaved benign and attack workload,12,12,9,0,12,3,0.875,0.0,0.75,1.0,0.8571428571428571
+ALL,Every attack session vs every benign session,36,24,25,0,24,11,0.8166666666666667,0.0,0.6944444444444444,1.0,0.819672131147541

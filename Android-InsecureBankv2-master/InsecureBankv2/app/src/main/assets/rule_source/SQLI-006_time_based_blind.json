@@ -1,0 +1,7 @@
+{
+  "id": "SQLI-006",
+  "name": "Time-based blind SQL injection",
+  "severity": "CRITICAL",
+  "pattern": "(?i)(\\b(sleep|pg_sleep|pg_sleep_for|benchmark|dbms_lock\\.sleep)\\s*\\(|\\bwaitfor\\s+delay\\b|\\bheavyquery\\b|\\brandomblob\\s*\\(\\s*\\d{5,})",
+  "description": "Deliberate delay primitive (SLEEP/BENCHMARK/WAITFOR/randomblob) used to infer data one bit at a time"
+}

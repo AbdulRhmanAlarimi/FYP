@@ -1,0 +1,76 @@
+session_id,scenario,label,attack_class,attack_name,time,action,source,rule,reason,baseline
+20261208T101927_2008476812,BENIGN,benign,,benign_journey,2026-12-08T10:19:29.665Z,alert,RULE,EMULATOR,emulator detected,True
+20261208T101927_2008476812,BENIGN,benign,,benign_journey,2026-12-08T10:19:29.696Z,alert,RULE,AS07,debuggable build,True
+20261208T101927_2008476812,BENIGN,benign,,benign_journey,2026-12-08T10:19:29.788Z,alert,RULE,AS09,apk modified,True
+20261208T102131_2008376810,BENIGN,benign,,benign_journey,2026-12-08T10:21:34.328Z,alert,RULE,EMULATOR,emulator detected,True
+20261208T102131_2008376810,BENIGN,benign,,benign_journey,2026-12-08T10:21:34.349Z,alert,RULE,AS07,debuggable build,True
+20261208T102131_2008376810,BENIGN,benign,,benign_journey,2026-12-08T10:21:34.447Z,alert,RULE,AS09,apk modified,True
+20261208T102255_2008376811,BENIGN,benign,,benign_journey,2026-12-08T10:22:57.400Z,alert,RULE,EMULATOR,emulator detected,True
+20261208T102255_2008376811,BENIGN,benign,,benign_journey,2026-12-08T10:22:57.416Z,alert,RULE,AS07,debuggable build,True
+20261208T102255_2008376811,BENIGN,benign,,benign_journey,2026-12-08T10:22:57.504Z,alert,RULE,AS09,apk modified,True
+20261208T102530_2008376812,BENIGN,benign,,benign_journey,2026-12-08T10:25:33.365Z,alert,RULE,EMULATOR,emulator detected,True
+20261208T102530_2008376812,BENIGN,benign,,benign_journey,2026-12-08T10:25:33.373Z,alert,RULE,AS07,debuggable build,True
+20261208T102530_2008376812,BENIGN,benign,,benign_journey,2026-12-08T10:25:33.959Z,alert,RULE,AS09,apk modified,True
+20261208T102641_2008376813,BENIGN,benign,,benign_journey,2026-12-08T10:26:44.853Z,alert,RULE,EMULATOR,emulator detected,True
+20261208T102641_2008376813,BENIGN,benign,,benign_journey,2026-12-08T10:26:44.914Z,alert,RULE,AS07,debuggable build,True
+20261208T102641_2008376813,BENIGN,benign,,benign_journey,2026-12-08T10:26:44.957Z,alert,RULE,AS09,apk modified,True
+20261208T103047_2008376814,BENIGN,benign,,benign_journey,2026-12-08T10:30:50.182Z,alert,RULE,EMULATOR,emulator detected,True
+20261208T103047_2008376814,BENIGN,benign,,benign_journey,2026-12-08T10:30:50.200Z,alert,RULE,AS07,debuggable build,True
+20261208T103047_2008376814,BENIGN,benign,,benign_journey,2026-12-08T10:30:50.330Z,alert,RULE,AS09,apk modified,True
+20261208T103350_2008376815,AS-01,attack,injection,sqli_boolean_blind_search,2026-12-08T10:33:53.864Z,alert,RULE,EMULATOR,emulator detected,True
+20261208T103350_2008376815,AS-01,attack,injection,sqli_boolean_blind_search,2026-12-08T10:33:53.878Z,alert,RULE,AS07,debuggable build,True
+20261208T103350_2008376815,AS-01,attack,injection,sqli_boolean_blind_search,2026-12-08T10:33:54.033Z,alert,RULE,AS09,apk modified,True
+20261208T103350_2008376815,AS-01,attack,injection,sqli_boolean_blind_search,2026-12-08T10:34:58.254Z,alert,RULE,AS01-SQL-INSPECTION,SQL injection flagged on statement input,False
+20261208T103350_2008376815,AS-01,attack,injection,sqli_boolean_blind_search,2026-12-08T10:34:58.255Z,block,RULE,AS08,sql injection attempt,False
+20261208T103511_2008376816,AS-02,attack,unauthorized_component,exported_beneficiary_autofill,2026-12-08T10:35:13.603Z,alert,RULE,EMULATOR,emulator detected,True
+20261208T103511_2008376816,AS-02,attack,unauthorized_component,exported_beneficiary_autofill,2026-12-08T10:35:13.623Z,alert,RULE,AS07,debuggable build,True
+20261208T103511_2008376816,AS-02,attack,unauthorized_component,exported_beneficiary_autofill,2026-12-08T10:35:13.742Z,alert,RULE,AS09,apk modified,True
+20261208T103511_2008376816,AS-02,attack,unauthorized_component,exported_beneficiary_autofill,2026-12-08T10:35:39.632Z,block,ML,Count,unusual session,False
+20261208T103543_2008376817,AS-03,attack,network,mitm_cleartext_credential_capture,2026-12-08T10:35:47.045Z,alert,RULE,EMULATOR,emulator detected,True
+20261208T103543_2008376817,AS-03,attack,network,mitm_cleartext_credential_capture,2026-12-08T10:35:47.112Z,alert,RULE,AS07,debuggable build,True
+20261208T103543_2008376817,AS-03,attack,network,mitm_cleartext_credential_capture,2026-12-08T10:35:47.213Z,alert,RULE,AS09,apk modified,True
+20261208T103543_2008376817,AS-03,attack,network,mitm_cleartext_credential_capture,2026-12-08T10:36:13.972Z,alert,RULE,EMULATOR,emulator detected,True
+20261208T103543_2008376817,AS-03,attack,network,mitm_cleartext_credential_capture,2026-12-08T10:36:13.985Z,alert,RULE,AS07,debuggable build,True
+20261208T103543_2008376817,AS-03,attack,network,mitm_cleartext_credential_capture,2026-12-08T10:36:14.080Z,alert,RULE,AS09,apk modified,True
+20261208T103543_2008376817,AS-03,attack,network,mitm_cleartext_credential_capture,2026-12-08T10:36:31.402Z,alert,ML,Markov2,unusual order of steps,False
+20261208T103543_2008376817,AS-03,attack,network,mitm_cleartext_credential_capture,2026-12-08T10:36:36.567Z,alert,RULE,EMULATOR,emulator detected,True
+20261208T103543_2008376817,AS-03,attack,network,mitm_cleartext_credential_capture,2026-12-08T10:36:36.594Z,alert,RULE,AS07,debuggable build,True
+20261208T103543_2008376817,AS-03,attack,network,mitm_cleartext_credential_capture,2026-12-08T10:36:36.704Z,alert,RULE,AS09,apk modified,True
+20261208T103651_2008376818,AS-04,attack,deep_link,malicious_deep_link,2026-12-08T10:36:55.162Z,alert,RULE,EMULATOR,emulator detected,True
+20261208T103651_2008376818,AS-04,attack,deep_link,malicious_deep_link,2026-12-08T10:36:55.173Z,alert,RULE,AS07,debuggable build,True
+20261208T103651_2008376818,AS-04,attack,deep_link,malicious_deep_link,2026-12-08T10:36:55.291Z,alert,RULE,AS09,apk modified,True
+20261208T103651_2008376818,AS-04,attack,deep_link,malicious_deep_link,2026-12-08T10:37:25.178Z,block,ML,Count,unusual session,False
+20261208T103731_2008376819,AS-08,attack,weak_auth,devlogin_backdoor,2026-12-08T10:37:34.258Z,alert,RULE,EMULATOR,emulator detected,True
+20261208T103731_2008376819,AS-08,attack,weak_auth,devlogin_backdoor,2026-12-08T10:37:34.276Z,alert,RULE,AS07,debuggable build,True
+20261208T103731_2008376819,AS-08,attack,weak_auth,devlogin_backdoor,2026-12-08T10:37:34.329Z,alert,RULE,AS09,apk modified,True
+20261208T103840_2008376820,AS-02,attack,unauthorized_component,provider_unauthorized_crud,2026-12-08T10:38:43.112Z,alert,RULE,EMULATOR,emulator detected,True
+20261208T103840_2008376820,AS-02,attack,unauthorized_component,provider_unauthorized_crud,2026-12-08T10:38:43.124Z,alert,RULE,AS07,debuggable build,True
+20261208T103840_2008376820,AS-02,attack,unauthorized_component,provider_unauthorized_crud,2026-12-08T10:38:43.200Z,alert,RULE,AS09,apk modified,True
+20261208T103840_2008376820,AS-02,attack,unauthorized_component,provider_unauthorized_crud,2026-12-08T10:39:27.232Z,alert,RULE,AS01-PROVIDER-EXTERNAL,Exported content provider used by another app,False
+20261208T103840_2008376820,AS-02,attack,unauthorized_component,provider_unauthorized_crud,2026-12-08T10:39:27.233Z,block,ML,Count,unusual session,False
+20261208T103933_2008376821,AS-01,attack,injection,sqli_like_wildcard_search,2026-12-08T10:39:36.804Z,alert,RULE,EMULATOR,emulator detected,True
+20261208T103933_2008376821,AS-01,attack,injection,sqli_like_wildcard_search,2026-12-08T10:39:36.830Z,alert,RULE,AS07,debuggable build,True
+20261208T103933_2008376821,AS-01,attack,injection,sqli_like_wildcard_search,2026-12-08T10:39:36.930Z,alert,RULE,AS09,apk modified,True
+20261208T104012_2008376822,MIXED,benign,,benign_journey,2026-12-08T10:40:15.723Z,alert,RULE,EMULATOR,emulator detected,True
+20261208T104012_2008376822,MIXED,benign,,benign_journey,2026-12-08T10:40:15.746Z,alert,RULE,AS07,debuggable build,True
+20261208T104012_2008376822,MIXED,benign,,benign_journey,2026-12-08T10:40:15.837Z,alert,RULE,AS09,apk modified,True
+20261208T104337_2008376823,AS-01,attack,injection,sqli_provider_selection,2026-12-08T10:43:39.571Z,alert,RULE,EMULATOR,emulator detected,True
+20261208T104337_2008376823,AS-01,attack,injection,sqli_provider_selection,2026-12-08T10:43:39.616Z,alert,RULE,AS07,debuggable build,True
+20261208T104337_2008376823,AS-01,attack,injection,sqli_provider_selection,2026-12-08T10:43:39.725Z,alert,RULE,AS09,apk modified,True
+20261208T104413_2008376824,MIXED,benign,,benign_journey,2026-12-08T10:44:16.307Z,alert,RULE,EMULATOR,emulator detected,True
+20261208T104413_2008376824,MIXED,benign,,benign_journey,2026-12-08T10:44:16.332Z,alert,RULE,AS07,debuggable build,True
+20261208T104413_2008376824,MIXED,benign,,benign_journey,2026-12-08T10:44:16.407Z,alert,RULE,AS09,apk modified,True
+20261208T104535_2008376825,MIXED,benign,,benign_journey,2026-12-08T10:45:38.682Z,alert,RULE,EMULATOR,emulator detected,True
+20261208T104535_2008376825,MIXED,benign,,benign_journey,2026-12-08T10:45:38.708Z,alert,RULE,AS07,debuggable build,True
+20261208T104535_2008376825,MIXED,benign,,benign_journey,2026-12-08T10:45:38.777Z,alert,RULE,AS09,apk modified,True
+20261208T104611_2008376826,MIXED,benign,,benign_journey,2026-12-08T10:46:14.124Z,alert,RULE,EMULATOR,emulator detected,True
+20261208T104611_2008376826,MIXED,benign,,benign_journey,2026-12-08T10:46:14.194Z,alert,RULE,AS07,debuggable build,True
+20261208T104611_2008376826,MIXED,benign,,benign_journey,2026-12-08T10:46:14.261Z,alert,RULE,AS09,apk modified,True
+20261208T104611_2008376826,MIXED,benign,,benign_journey,2026-12-08T10:46:45.815Z,alert,RULE,EMULATOR,emulator detected,True
+20261208T104611_2008376826,MIXED,benign,,benign_journey,2026-12-08T10:46:45.824Z,alert,RULE,AS07,debuggable build,True
+20261208T104611_2008376826,MIXED,benign,,benign_journey,2026-12-08T10:46:45.913Z,alert,RULE,AS09,apk modified,True
+20261208T104748_2008376827,AS-02,attack,unauthorized_component,exported_screens_spoofed_uname,2026-12-08T10:47:51.445Z,alert,RULE,EMULATOR,emulator detected,True
+20261208T104748_2008376827,AS-02,attack,unauthorized_component,exported_screens_spoofed_uname,2026-12-08T10:47:51.462Z,alert,RULE,AS07,debuggable build,True
+20261208T104748_2008376827,AS-02,attack,unauthorized_component,exported_screens_spoofed_uname,2026-12-08T10:47:51.575Z,alert,RULE,AS09,apk modified,True
+20261208T104748_2008376827,AS-02,attack,unauthorized_component,exported_screens_spoofed_uname,2026-12-08T10:47:56.121Z,alert,RULE,AS08-UNAUTH-SCREEN,Sensitive screen opened without an authenticated session,False
+20261208T104748_2008376827,AS-02,attack,unauthorized_component,exported_screens_spoofed_uname,2026-12-08T10:47:56.122Z,block,ML,Count,unusual session,False
