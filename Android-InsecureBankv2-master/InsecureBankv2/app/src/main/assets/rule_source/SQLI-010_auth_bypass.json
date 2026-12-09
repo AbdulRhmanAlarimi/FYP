@@ -1,0 +1,7 @@
+{
+  "id": "SQLI-010",
+  "name": "Authentication bypass payload",
+  "severity": "CRITICAL",
+  "pattern": "(?i)('\\s*or\\s*'?[a-z0-9_]*'?\\s*=\\s*'?[a-z0-9_]*|\"\\s*or\\s*\"?[a-z0-9_]*\"?\\s*=\\s*\"?[a-z0-9_]*|\\badmin\\s*'\\s*(--|#)|'\\s*or\\s+\\d+\\s*(--|#)|\"\\s*or\\s+\\d+\\s*(--|#)|\\bor\\s+['\"]?1['\"]?\\s*=\\s*['\"]?1['\"]?)",
+  "description": "Classic login-bypass forms such as admin'--, ' or 1=1# and quoted equality predicates"
+}

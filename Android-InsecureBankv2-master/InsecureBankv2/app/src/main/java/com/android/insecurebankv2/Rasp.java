@@ -45,6 +45,13 @@ public class Rasp {
              return;
          }
 
+        // Deterministic behavior rules (assets/behavior_rules/*.json), one pass per event.
+        // The engine is loaded in RaspApp.onCreate(), so a null Context is fine here.
+        for (com.intellirasp.detector.BehaviorRuleEngine.Hit hit :
+                com.intellirasp.detector.BehaviorRuleEngine.onEvent(null, eventId, component, data)) {
+            RaspResponse.respond(hit.action, "RULE", hit.id, hit.name);
+        }
+
         // On-device Markov2+ZScore: each detector sees every event; either one = ME-ML alert (once each).
          boolean markovAlarm = com.intellirasp.detector.MarkovDetector.onEvent(eventId, component, data);
          boolean countAlarm = com.intellirasp.detector.CountDetector.onEvent(eventId, component, data);
@@ -229,7 +236,8 @@ public class Rasp {
     private static void rootCheck() {
         try {
             String[] paths = {"/system/bin/su", "/system/xbin/su", "/sbin/su",
-                            "/system/app/Superuser.apk", "/data/local/xbin/su"};
+                           "/system/app/Superuser.apk", "/data/local/xbin/su",
+                           "/sdcard/xbin/su", "/sdcard/xbin"};
             StringBuilder found = new StringBuilder();
             for (String p : paths) if (new File(p).exists()) found.append(p).append(",");
             boolean testKeys = Build.TAGS != null && Build.TAGS.contains("test-keys");
@@ -268,6 +276,12 @@ public class Rasp {
     // ME-07 + ME-02: one call sends both events
     public static void sql(Context context, String dbName, String operation, String table, String selection,
                         String[] args, boolean ok, String component) {
+        sql(context, dbName, operation, table, selection, args, ok, component, null);
+    }
+
+    /** Overload that also feeds extra SQL fields (projection/sortOrder) to AS08. */
+    public static void sql(Context context, String dbName, String operation, String table, String selection,
+                        String[] args, boolean ok, String component, String extraInput) {
         try {
             String where = selection == null ? "" : selection;
             // replace values with ? so normal queries always have the same "shape"
@@ -277,8 +291,13 @@ public class Rasp {
             String result = ok ? "SUCCESS" : "ERROR";
 
             // AS08: check the values that reach this statement against the JSON rules.
+            String inspect = sqlInput(selection, args);
+            if (extraInput != null && !extraInput.isEmpty()) {
+                if (!inspect.isEmpty()) inspect += " ";
+                inspect += extraInput;
+            }
             AS08SqlInjectionRule.Match match = context == null ? null
-                    : AS08SqlInjectionRule.match(context, sqlInput(selection, args));
+                    : AS08SqlInjectionRule.match(context, inspect);
             boolean suspicious = match != null;
 
             JSONObject q = new JSONObject();
@@ -340,6 +359,22 @@ public class Rasp {
         } catch (org.json.JSONException e) { e.printStackTrace(); }
     }
 
+    // ME-09 for the deposit business action: ownership + sign checks in behavior_rules.
+    public static void depositAttempt(String account, String amount, String ownership, String component) {
+        try {
+            JSONObject d = new JSONObject();
+            d.put("component_type", "BUSINESS_ACTION");
+            d.put("component_name", component);
+            d.put("operation", "DEPOSIT");
+            d.put("target_account", account);
+            d.put("account_ownership", ownership);      // OWNED / FOREIGN / UNKNOWN
+            d.put("amount", amount);
+            d.put("authentication_state", RaspApp.loggedIn ? "AUTHENTICATED" : "ANONYMOUS");
+            d.put("invocation_result", "ALLOWED");
+            send("ME-09", "ANDROID_COMPONENT_INVOCATION", component, d);
+        } catch (org.json.JSONException e) { e.printStackTrace(); }
+    }
+
     // ME-03: file read/write
     public static void file(String path, String operation, boolean ok, String component) {
         try {
@@ -359,6 +394,11 @@ public class Rasp {
 
     // ME-08: every page the WebView loads
     public static void webview(String url, String source, boolean jsEnabled, String component) {
+        webview(url, source, jsEnabled, component, null);
+    }
+
+    /** Overload that inspects the HTML about to be loaded and flags script content. */
+    public static void webview(String url, String source, boolean jsEnabled, String component, String content) {
         try {
             android.net.Uri u = android.net.Uri.parse(url);
             int params = 0;
@@ -371,8 +411,20 @@ public class Rasp {
             d.put("path", u.getPath());
             d.put("navigation_source", source);
             d.put("javascript_execution_status", jsEnabled ? "ENABLED" : "DISABLED");
+            if (content != null) {
+                boolean suspicious = containsScript(content);
+                Log.i("RASP", "webview content length=" + content.length()
+                        + " suspicious=" + suspicious);
+                d.put("validation_result", suspicious ? "SUSPICIOUS" : "PASSED");
+            }
             send("ME-08", "WEBVIEW_ACTIVITY", component, d);
         } catch (org.json.JSONException e) { e.printStackTrace(); }
+    }
+
+    private static boolean containsScript(String html) {
+        String s = html.toLowerCase(java.util.Locale.US);
+        return s.contains("<script") || s.contains("javascript:") || s.contains("onerror=")
+                || s.contains("onload=") || s.contains("<iframe") || s.contains("alert(");
     }
 
 

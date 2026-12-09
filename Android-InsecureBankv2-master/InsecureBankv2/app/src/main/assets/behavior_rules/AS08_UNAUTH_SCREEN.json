@@ -1,0 +1,13 @@
+{
+  "id": "AS08-UNAUTH-SCREEN",
+  "name": "Sensitive screen opened without an authenticated session",
+  "severity": "CRITICAL",
+  "action": "alert",
+  "event_id": "ME-09",
+  "logic": "all",
+  "conditions": [
+    {"field": "component_type", "op": "eq", "value": "ACTIVITY"},
+    {"field": "authentication_state", "op": "eq", "value": "ANONYMOUS"},
+    {"field": "component", "op": "nregex", "value": "^(LoginActivity|DoLogin|WrongLogin|SignUpActivity|FilePrefActivity)$"}
+  ]
+}

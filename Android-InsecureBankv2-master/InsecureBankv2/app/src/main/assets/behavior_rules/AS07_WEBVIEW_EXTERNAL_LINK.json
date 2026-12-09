@@ -1,0 +1,14 @@
+{
+  "id": "AS07-WEBVIEW-EXTERNAL-LINK",
+  "name": "WebView navigated from a link to an external site with JavaScript on",
+  "severity": "HIGH",
+  "action": "alert",
+  "event_id": "ME-08",
+  "logic": "all",
+  "conditions": [
+    {"field": "navigation_source", "op": "eq", "value": "LINK"},
+    {"field": "javascript_execution_status", "op": "eq", "value": "ENABLED"},
+    {"field": "scheme", "op": "regex", "value": "^https?$"},
+    {"field": "domain", "op": "nregex", "value": "^(localhost|127\\.0\\.0\\.1|10\\.0\\.2\\.2)?$"}
+  ]
+}

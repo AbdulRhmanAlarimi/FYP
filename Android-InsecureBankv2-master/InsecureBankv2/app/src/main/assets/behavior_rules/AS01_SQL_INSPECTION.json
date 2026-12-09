@@ -1,0 +1,11 @@
+{
+  "id": "AS01-SQL-INSPECTION",
+  "name": "SQL injection flagged on statement input",
+  "severity": "HIGH",
+  "action": "alert",
+  "event_id": "ME-07",
+  "logic": "all",
+  "conditions": [
+    {"field": "validation_result", "op": "eq", "value": "SUSPICIOUS"}
+  ]
+}

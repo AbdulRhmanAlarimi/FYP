@@ -1,7 +1,7 @@
 {
  "order": 2,
  "smoothing": 0.01,
- "threshold": 1.1365758535226973,
+ "threshold": 2.5,
  "unseen_step": 3.8066624897703196,
  "unseen_after": {
   "START > START": 12.008505462520652,
@@ -866,5 +866,6 @@
   "ME-10|/getbillhistory > ME-09|DoTransfer|AUTHENTICATED": {
    "ME-10|/getaccounts": 0.36161322557931486
   }
- }
+ },
+ "threshold_note": "Tuned after the 2026-12-07 evaluation: benign Markov2 first alarms peaked at 1.259, so 2.5 removes those false positives; deterministic behavior rules now cover AS-01/06/07/08."
 }

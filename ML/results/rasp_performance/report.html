@@ -1,0 +1,1725 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IntelliRASP Evaluation Report</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--ink:#1b2330;--muted:#6b7684;--line:#dde3ec;
+--good:#1a7f37;--warn:#b26a00;--bad:#b42318;--accent:#2457d6;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#163a8f,#2457d6);color:#fff;padding:28px 32px}
+header h1{margin:0 0 6px;font-size:26px}
+header .sub{opacity:.85;font-size:13px}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+section{margin:30px 0}
+h2{font-size:19px;margin:0 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+h3{font-size:15px;margin:18px 0 8px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;
+box-shadow:0 1px 2px rgba(20,30,60,.05)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 24px;font-size:13px}
+.meta b{color:var(--muted);font-weight:600;display:inline-block;min-width:120px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:6px 0 4px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
+.card-label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.card-value{font-size:24px;font-weight:700;margin-top:4px}
+.table-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+thead th{background:#eef2fa;color:#33405a;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+tbody tr:hover{background:#f8faff}
+td.desc{white-space:normal;min-width:180px;color:#465160}
+td.group{font-weight:600}
+td.num{text-align:right}
+td.err{white-space:normal;color:var(--muted);font-size:12px}
+.good{color:var(--good);font-weight:600}
+.warn{color:var(--warn);font-weight:600}
+.bad{color:var(--bad);font-weight:600}
+.muted{color:var(--muted)}
+table.matrix{width:auto;min-width:290px}
+table.matrix th,table.matrix td{text-align:center;padding:10px 16px}
+table.matrix tbody th,table.matrix thead th{background:#eef2fa}
+.cell{font-size:18px;font-weight:700}
+.tn{background:#eaf6ee;color:var(--good)}
+.tp{background:#eaf6ee;color:var(--good)}
+.fp{background:#fdecea;color:var(--bad)}
+.fn{background:#fdf1e6;color:var(--warn)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.matrix-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.matrix-card h4{margin:0 0 8px;font-size:14px}
+.matrix-card .sub{color:var(--muted);font-size:12px;margin-bottom:8px}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
+</style></head>
+<body>
+<header>
+  <h1>IntelliRASP On-Device Evaluation</h1>
+  <div class="sub">Detection performance by abuse scenario and attack variant &middot; generated 2026-12-08 16:37:13 UTC</div>
+</header>
+<main>
+
+<section>
+  <h2>Run summary</h2>
+  <div class="panel meta">
+    <div><b>Generated</b>2026-12-08T16:37:13.349325+00:00</div>
+    <div><b>Response source</b>on-device files/alerts.jsonl</div>
+    <div><b>Sessions</b>60 total / 60 valid / 0 skipped</div>
+    <div><b>Benign sessions</b>12</div>
+    <div><b>Detection actions</b>alert, block, terminate</div>
+    <div><b>Baseline rules</b>AS07, AS09, EMULATOR, ROOT</div>
+    <div><b>Excluded attacks</b>emulator, root, apk_tamper, apk_tampering, tamper_apk</div>
+    <div><b>Base seed</b>1839649781</div>
+  </div>
+</section>
+
+<section>
+  <h2>Overall performance (ALL sessions)</h2>
+  <div class="cards"><div class="card"><div class="card-label">Accuracy</div><div class="card-value good">81.7%</div></div><div class="card"><div class="card-label">Precision</div><div class="card-value good">100.0%</div></div><div class="card"><div class="card-label">Recall</div><div class="card-value warn">69.4%</div></div><div class="card"><div class="card-label">FPR</div><div class="card-value good">0.0%</div></div><div class="card"><div class="card-label">F1</div><div class="card-value good">82.0%</div></div><div class="card"><div class="card-label">TP</div><div class="card-value good">25</div></div><div class="card"><div class="card-label">FP</div><div class="card-value good">0</div></div><div class="card"><div class="card-label">TN</div><div class="card-value good">24</div></div><div class="card"><div class="card-label">FN</div><div class="card-value bad">11</div></div></div>
+  <div class="panel" style="margin-top:16px">
+    <h3>General confusion matrix</h3>
+    
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">24</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">11</td><td class="cell tp">25</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">60</td></tr></tfoot>
+    </table>
+    <p class="muted">Rows are the true label, columns are the predicted label.
+    TP = attack detected, TN = benign clean, FP = benign flagged, FN = attack missed.</p>
+  </div>
+</section>
+
+<section>
+  <h2>General metrics</h2>
+  
+    <div class="table-wrap">
+    <table class="metrics">
+      <thead>
+        <tr>
+          <th>Group</th><th>Description</th><th>Sessions (attack)</th><th>Sessions (benign)</th>
+          <th>TP</th><th>FP</th><th>TN</th><th>FN</th>
+          <th>Accuracy</th><th>Precision</th><th>FPR</th><th>Recall</th><th>F1</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="group">ALL</td>
+          <td class="desc">Every attack session vs every benign session</td>
+          <td>36</td>
+          <td>24</td>
+          <td class="tp">25</td>
+          <td class="fp">0</td>
+          <td class="tn">24</td>
+          <td class="fn">11</td>
+          <td class="good">81.7%</td>
+          <td class="good">100.0%</td>
+          <td class="good">0.0%</td>
+          <td class="warn">69.4%</td>
+          <td class="good">82.0%</td>
+        </tr>
+        <tr>
+          <td class="group">GENERAL</td>
+          <td class="desc">All AS-XX attack sessions pooled</td>
+          <td>24</td>
+          <td>12</td>
+          <td class="tp">16</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">8</td>
+          <td class="warn">77.8%</td>
+          <td class="good">100.0%</td>
+          <td class="good">0.0%</td>
+          <td class="warn">66.7%</td>
+          <td class="good">80.0%</td>
+        </tr>
+        <tr>
+          <td class="group">MIXED</td>
+          <td class="desc">Interleaved benign and attack workload</td>
+          <td>12</td>
+          <td>12</td>
+          <td class="tp">9</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">3</td>
+          <td class="good">87.5%</td>
+          <td class="good">100.0%</td>
+          <td class="good">0.0%</td>
+          <td class="warn">75.0%</td>
+          <td class="good">85.7%</td>
+        </tr></tbody>
+    </table>
+    </div>
+</section>
+
+<section>
+  <h2>Per-scenario metrics</h2>
+  
+    <div class="table-wrap">
+    <table class="metrics">
+      <thead>
+        <tr>
+          <th>Group</th><th>Description</th><th>Sessions (attack)</th><th>Sessions (benign)</th>
+          <th>TP</th><th>FP</th><th>TN</th><th>FN</th>
+          <th>Accuracy</th><th>Precision</th><th>FPR</th><th>Recall</th><th>F1</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="group">AS-01</td>
+          <td class="desc">Injection (SQL / input)</td>
+          <td>3</td>
+          <td>12</td>
+          <td class="tp">0</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">3</td>
+          <td class="good">80.0%</td>
+          <td class="bad">0.0%</td>
+          <td class="good">0.0%</td>
+          <td class="bad">0.0%</td>
+          <td class="bad">0.0%</td>
+        </tr>
+        <tr>
+          <td class="group">AS-02</td>
+          <td class="desc">Unauthorized Android component access</td>
+          <td>3</td>
+          <td>12</td>
+          <td class="tp">2</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">1</td>
+          <td class="good">93.3%</td>
+          <td class="good">100.0%</td>
+          <td class="good">0.0%</td>
+          <td class="warn">66.7%</td>
+          <td class="good">80.0%</td>
+        </tr>
+        <tr>
+          <td class="group">AS-03</td>
+          <td class="desc">Network / MITM / API tampering</td>
+          <td>3</td>
+          <td>12</td>
+          <td class="tp">2</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">1</td>
+          <td class="good">93.3%</td>
+          <td class="good">100.0%</td>
+          <td class="good">0.0%</td>
+          <td class="warn">66.7%</td>
+          <td class="good">80.0%</td>
+        </tr>
+        <tr>
+          <td class="group">AS-04</td>
+          <td class="desc">Malicious deep links</td>
+          <td>3</td>
+          <td>12</td>
+          <td class="tp">3</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">0</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">0.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+        </tr>
+        <tr>
+          <td class="group">AS-05</td>
+          <td class="desc">Compromised runtime (root / emulator)</td>
+          <td>3</td>
+          <td>12</td>
+          <td class="tp">3</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">0</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">0.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+        </tr>
+        <tr>
+          <td class="group">AS-06</td>
+          <td class="desc">Insecure storage / logging / clipboard</td>
+          <td>3</td>
+          <td>12</td>
+          <td class="tp">2</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">1</td>
+          <td class="good">93.3%</td>
+          <td class="good">100.0%</td>
+          <td class="good">0.0%</td>
+          <td class="warn">66.7%</td>
+          <td class="good">80.0%</td>
+        </tr>
+        <tr>
+          <td class="group">AS-07</td>
+          <td class="desc">WebView XSS / external file injection</td>
+          <td>3</td>
+          <td>12</td>
+          <td class="tp">2</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">1</td>
+          <td class="good">93.3%</td>
+          <td class="good">100.0%</td>
+          <td class="good">0.0%</td>
+          <td class="warn">66.7%</td>
+          <td class="good">80.0%</td>
+        </tr>
+        <tr>
+          <td class="group">AS-08</td>
+          <td class="desc">Weak authentication / broken authorization</td>
+          <td>3</td>
+          <td>12</td>
+          <td class="tp">2</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">1</td>
+          <td class="good">93.3%</td>
+          <td class="good">100.0%</td>
+          <td class="good">0.0%</td>
+          <td class="warn">66.7%</td>
+          <td class="good">80.0%</td>
+        </tr></tbody>
+    </table>
+    </div>
+</section>
+
+<section>
+  <h2>Per-attack metrics</h2>
+  
+    <div class="table-wrap">
+    <table class="metrics">
+      <thead>
+        <tr>
+          <th>Group</th><th>Description</th><th>Sessions (attack)</th><th>Sessions (benign)</th>
+          <th>TP</th><th>FP</th><th>TN</th><th>FN</th>
+          <th>Accuracy</th><th>Precision</th><th>FPR</th><th>Recall</th><th>F1</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="group">AS-01/injection_bill_payment</td>
+          <td class="desc">injection_bill_payment</td>
+          <td>1</td>
+          <td>12</td>
+          <td class="tp">0</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">1</td>
+          <td class="good">92.3%</td>
+          <td class="bad">0.0%</td>
+          <td class="good">0.0%</td>
+          <td class="bad">0.0%</td>
+          <td class="bad">0.0%</td>
+        </tr>
+        <tr>
+          <td class="group">AS-01/sqli_provider_sortorder</td>
+          <td class="desc">sqli_provider_sortorder</td>
+          <td>1</td>
+          <td>12</td>
+          <td class="tp">0</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">1</td>
+          <td class="good">92.3%</td>
+          <td class="bad">0.0%</td>
+          <td class="good">0.0%</td>
+          <td class="bad">0.0%</td>
+          <td class="bad">0.0%</td>
+        </tr>
+        <tr>
+          <td class="group">AS-01/sqli_transaction_search_direct</td>
+          <td class="desc">sqli_transaction_search_direct</td>
+          <td>1</td>
+          <td>12</td>
+          <td class="tp">0</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">1</td>
+          <td class="good">92.3%</td>
+          <td class="bad">0.0%</td>
+          <td class="good">0.0%</td>
+          <td class="bad">0.0%</td>
+          <td class="bad">0.0%</td>
+        </tr>
+        <tr>
+          <td class="group">AS-02/broadcast_receiver_sms_injection</td>
+          <td class="desc">broadcast_receiver_sms_injection</td>
+          <td>1</td>
+          <td>12</td>
+          <td class="tp">0</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">1</td>
+          <td class="good">92.3%</td>
+          <td class="bad">0.0%</td>
+          <td class="good">0.0%</td>
+          <td class="bad">0.0%</td>
+          <td class="bad">0.0%</td>
+        </tr>
+        <tr>
+          <td class="group">AS-02/exported_beneficiary_autofill</td>
+          <td class="desc">exported_beneficiary_autofill</td>
+          <td>1</td>
+          <td>12</td>
+          <td class="tp">1</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">0</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">0.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+        </tr>
+        <tr>
+          <td class="group">AS-02/exported_screens_spoofed_uname</td>
+          <td class="desc">exported_screens_spoofed_uname</td>
+          <td>1</td>
+          <td>12</td>
+          <td class="tp">1</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">0</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">0.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+        </tr>
+        <tr>
+          <td class="group">AS-03/mitm_cleartext_credential_capture</td>
+          <td class="desc">mitm_cleartext_credential_capture</td>
+          <td>2</td>
+          <td>12</td>
+          <td class="tp">2</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">0</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">0.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+        </tr>
+        <tr>
+          <td class="group">AS-03/network_api_tampering</td>
+          <td class="desc">network_api_tampering</td>
+          <td>1</td>
+          <td>12</td>
+          <td class="tp">0</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">1</td>
+          <td class="good">92.3%</td>
+          <td class="bad">0.0%</td>
+          <td class="good">0.0%</td>
+          <td class="bad">0.0%</td>
+          <td class="bad">0.0%</td>
+        </tr>
+        <tr>
+          <td class="group">AS-04/deep_link_phishing_login</td>
+          <td class="desc">deep_link_phishing_login</td>
+          <td>2</td>
+          <td>12</td>
+          <td class="tp">2</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">0</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">0.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+        </tr>
+        <tr>
+          <td class="group">AS-04/malicious_deep_link</td>
+          <td class="desc">malicious_deep_link</td>
+          <td>1</td>
+          <td>12</td>
+          <td class="tp">1</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">0</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">0.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+        </tr>
+        <tr>
+          <td class="group">AS-05/debugger_attach</td>
+          <td class="desc">debugger_attach</td>
+          <td>3</td>
+          <td>12</td>
+          <td class="tp">3</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">0</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">0.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+        </tr>
+        <tr>
+          <td class="group">AS-06/clipboard_and_webview_file_access</td>
+          <td class="desc">clipboard_and_webview_file_access</td>
+          <td>2</td>
+          <td>12</td>
+          <td class="tp">2</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">0</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">0.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+        </tr>
+        <tr>
+          <td class="group">AS-06/sensitive_logging_storage_exposure</td>
+          <td class="desc">sensitive_logging_storage_exposure</td>
+          <td>1</td>
+          <td>12</td>
+          <td class="tp">0</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">1</td>
+          <td class="good">92.3%</td>
+          <td class="bad">0.0%</td>
+          <td class="good">0.0%</td>
+          <td class="bad">0.0%</td>
+          <td class="bad">0.0%</td>
+        </tr>
+        <tr>
+          <td class="group">AS-07/webview_link_hijack</td>
+          <td class="desc">webview_link_hijack</td>
+          <td>1</td>
+          <td>12</td>
+          <td class="tp">0</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">1</td>
+          <td class="good">92.3%</td>
+          <td class="bad">0.0%</td>
+          <td class="good">0.0%</td>
+          <td class="bad">0.0%</td>
+          <td class="bad">0.0%</td>
+        </tr>
+        <tr>
+          <td class="group">AS-07/webview_stored_xss_via_transfer</td>
+          <td class="desc">webview_stored_xss_via_transfer</td>
+          <td>1</td>
+          <td>12</td>
+          <td class="tp">1</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">0</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">0.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+        </tr>
+        <tr>
+          <td class="group">AS-07/webview_xss_external_storage_file</td>
+          <td class="desc">webview_xss_external_storage_file</td>
+          <td>1</td>
+          <td>12</td>
+          <td class="tp">1</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">0</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">0.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+        </tr>
+        <tr>
+          <td class="group">AS-08/brute_force_login</td>
+          <td class="desc">brute_force_login</td>
+          <td>1</td>
+          <td>12</td>
+          <td class="tp">1</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">0</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">0.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+        </tr>
+        <tr>
+          <td class="group">AS-08/devlogin_backdoor</td>
+          <td class="desc">devlogin_backdoor</td>
+          <td>1</td>
+          <td>12</td>
+          <td class="tp">0</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">1</td>
+          <td class="good">92.3%</td>
+          <td class="bad">0.0%</td>
+          <td class="good">0.0%</td>
+          <td class="bad">0.0%</td>
+          <td class="bad">0.0%</td>
+        </tr>
+        <tr>
+          <td class="group">AS-08/foreign_account_deposit_ui</td>
+          <td class="desc">foreign_account_deposit_ui</td>
+          <td>1</td>
+          <td>12</td>
+          <td class="tp">1</td>
+          <td class="fp">0</td>
+          <td class="tn">12</td>
+          <td class="fn">0</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">0.0%</td>
+          <td class="good">100.0%</td>
+          <td class="good">100.0%</td>
+        </tr></tbody>
+    </table>
+    </div>
+</section>
+
+<section>
+  <h2>Confusion matrices per group and attack</h2>
+  <div class="grid2">
+        <div class="matrix-card">
+          <h4>ALL</h4>
+          <div class="sub">Every attack session vs every benign session</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">24</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">11</td><td class="cell tp">25</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">60</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>GENERAL</h4>
+          <div class="sub">All AS-XX attack sessions pooled</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">8</td><td class="cell tp">16</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">36</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>MIXED</h4>
+          <div class="sub">Interleaved benign and attack workload</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">3</td><td class="cell tp">9</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">24</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-01</h4>
+          <div class="sub">Injection (SQL / input)</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">3</td><td class="cell tp">0</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">15</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-02</h4>
+          <div class="sub">Unauthorized Android component access</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">1</td><td class="cell tp">2</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">15</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-03</h4>
+          <div class="sub">Network / MITM / API tampering</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">1</td><td class="cell tp">2</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">15</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-04</h4>
+          <div class="sub">Malicious deep links</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">0</td><td class="cell tp">3</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">15</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-05</h4>
+          <div class="sub">Compromised runtime (root / emulator)</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">0</td><td class="cell tp">3</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">15</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-06</h4>
+          <div class="sub">Insecure storage / logging / clipboard</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">1</td><td class="cell tp">2</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">15</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-07</h4>
+          <div class="sub">WebView XSS / external file injection</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">1</td><td class="cell tp">2</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">15</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-08</h4>
+          <div class="sub">Weak authentication / broken authorization</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">1</td><td class="cell tp">2</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">15</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-01/injection_bill_payment</h4>
+          <div class="sub">injection_bill_payment</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">1</td><td class="cell tp">0</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">13</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-01/sqli_provider_sortorder</h4>
+          <div class="sub">sqli_provider_sortorder</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">1</td><td class="cell tp">0</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">13</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-01/sqli_transaction_search_direct</h4>
+          <div class="sub">sqli_transaction_search_direct</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">1</td><td class="cell tp">0</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">13</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-02/broadcast_receiver_sms_injection</h4>
+          <div class="sub">broadcast_receiver_sms_injection</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">1</td><td class="cell tp">0</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">13</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-02/exported_beneficiary_autofill</h4>
+          <div class="sub">exported_beneficiary_autofill</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">0</td><td class="cell tp">1</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">13</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-02/exported_screens_spoofed_uname</h4>
+          <div class="sub">exported_screens_spoofed_uname</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">0</td><td class="cell tp">1</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">13</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-03/mitm_cleartext_credential_capture</h4>
+          <div class="sub">mitm_cleartext_credential_capture</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">0</td><td class="cell tp">2</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">14</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-03/network_api_tampering</h4>
+          <div class="sub">network_api_tampering</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">1</td><td class="cell tp">0</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">13</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-04/deep_link_phishing_login</h4>
+          <div class="sub">deep_link_phishing_login</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">0</td><td class="cell tp">2</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">14</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-04/malicious_deep_link</h4>
+          <div class="sub">malicious_deep_link</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">0</td><td class="cell tp">1</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">13</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-05/debugger_attach</h4>
+          <div class="sub">debugger_attach</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">0</td><td class="cell tp">3</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">15</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-06/clipboard_and_webview_file_access</h4>
+          <div class="sub">clipboard_and_webview_file_access</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">0</td><td class="cell tp">2</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">14</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-06/sensitive_logging_storage_exposure</h4>
+          <div class="sub">sensitive_logging_storage_exposure</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">1</td><td class="cell tp">0</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">13</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-07/webview_link_hijack</h4>
+          <div class="sub">webview_link_hijack</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">1</td><td class="cell tp">0</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">13</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-07/webview_stored_xss_via_transfer</h4>
+          <div class="sub">webview_stored_xss_via_transfer</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">0</td><td class="cell tp">1</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">13</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-07/webview_xss_external_storage_file</h4>
+          <div class="sub">webview_xss_external_storage_file</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">0</td><td class="cell tp">1</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">13</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-08/brute_force_login</h4>
+          <div class="sub">brute_force_login</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">0</td><td class="cell tp">1</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">13</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-08/devlogin_backdoor</h4>
+          <div class="sub">devlogin_backdoor</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">1</td><td class="cell tp">0</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">13</td></tr></tfoot>
+    </table>
+        </div>
+        <div class="matrix-card">
+          <h4>AS-08/foreign_account_deposit_ui</h4>
+          <div class="sub">foreign_account_deposit_ui</div>
+          
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th>Predicted benign</th><th>Predicted attack</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>True benign</th><td class="cell tn">12</td><td class="cell fp">0</td></tr>
+        <tr><th>True attack</th><td class="cell fn">0</td><td class="cell tp">1</td></tr>
+      </tbody>
+      <tfoot><tr><th>Total</th><td colspan="2">13</td></tr></tfoot>
+    </table>
+        </div></div>
+</section>
+
+<section>
+  <h2>Session log</h2>
+  
+    <div class="table-wrap">
+    <table class="metrics sessions">
+      <thead><tr><th>Session</th><th>Phase</th><th>Scenario</th><th>Attack</th>
+      <th>Mode</th><th>Label</th><th>State</th><th>Detections</th><th>Error</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>20261208T145417_1839949790</td>
+          <td>baseline</td>
+          <td>BENIGN</td>
+          <td>benign_journey</td>
+          <td></td>
+          <td>benign</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T145818_1839649782</td>
+          <td>baseline</td>
+          <td>BENIGN</td>
+          <td>benign_journey</td>
+          <td></td>
+          <td>benign</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T150139_1839649783</td>
+          <td>baseline</td>
+          <td>BENIGN</td>
+          <td>benign_journey</td>
+          <td></td>
+          <td>benign</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T150335_1839649784</td>
+          <td>baseline</td>
+          <td>BENIGN</td>
+          <td>benign_journey</td>
+          <td></td>
+          <td>benign</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T150413_1839649785</td>
+          <td>baseline</td>
+          <td>BENIGN</td>
+          <td>benign_journey</td>
+          <td></td>
+          <td>benign</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T150754_1839649786</td>
+          <td>baseline</td>
+          <td>BENIGN</td>
+          <td>benign_journey</td>
+          <td></td>
+          <td>benign</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T150904_1839649787</td>
+          <td>baseline</td>
+          <td>BENIGN</td>
+          <td>benign_journey</td>
+          <td></td>
+          <td>benign</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T151037_1839649788</td>
+          <td>baseline</td>
+          <td>BENIGN</td>
+          <td>benign_journey</td>
+          <td></td>
+          <td>benign</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T151115_1839649789</td>
+          <td>baseline</td>
+          <td>BENIGN</td>
+          <td>benign_journey</td>
+          <td></td>
+          <td>benign</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T151458_1839649790</td>
+          <td>baseline</td>
+          <td>BENIGN</td>
+          <td>benign_journey</td>
+          <td></td>
+          <td>benign</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T151839_1839649791</td>
+          <td>baseline</td>
+          <td>BENIGN</td>
+          <td>benign_journey</td>
+          <td></td>
+          <td>benign</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T152115_1839649792</td>
+          <td>baseline</td>
+          <td>BENIGN</td>
+          <td>benign_journey</td>
+          <td></td>
+          <td>benign</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T152334_1839649793</td>
+          <td>scenario</td>
+          <td>AS-01</td>
+          <td>sqli_provider_sortorder</td>
+          <td>genuine</td>
+          <td>attack</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T152355_1839649794</td>
+          <td>scenario</td>
+          <td>AS-01</td>
+          <td>injection_bill_payment</td>
+          <td>direct</td>
+          <td>attack</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T152442_1839649795</td>
+          <td>scenario</td>
+          <td>AS-01</td>
+          <td>sqli_transaction_search_direct</td>
+          <td>genuine</td>
+          <td>attack</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T152526_1839649796</td>
+          <td>scenario</td>
+          <td>AS-02</td>
+          <td>exported_beneficiary_autofill</td>
+          <td>genuine</td>
+          <td>attack</td>
+          <td class="fp">DETECTED</td>
+          <td class="num">1</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T152626_1839649797</td>
+          <td>scenario</td>
+          <td>AS-02</td>
+          <td>exported_screens_spoofed_uname</td>
+          <td>direct</td>
+          <td>attack</td>
+          <td class="fp">DETECTED</td>
+          <td class="num">4</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T152643_1839649798</td>
+          <td>scenario</td>
+          <td>AS-02</td>
+          <td>broadcast_receiver_sms_injection</td>
+          <td>genuine</td>
+          <td>attack</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T152742_1839649799</td>
+          <td>scenario</td>
+          <td>AS-03</td>
+          <td>network_api_tampering</td>
+          <td>genuine</td>
+          <td>attack</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T152834_1839649800</td>
+          <td>scenario</td>
+          <td>AS-03</td>
+          <td>mitm_cleartext_credential_capture</td>
+          <td>direct</td>
+          <td>attack</td>
+          <td class="fp">DETECTED</td>
+          <td class="num">1</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T152925_1839649801</td>
+          <td>scenario</td>
+          <td>AS-03</td>
+          <td>mitm_cleartext_credential_capture</td>
+          <td>genuine</td>
+          <td>attack</td>
+          <td class="fp">DETECTED</td>
+          <td class="num">1</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T153029_1839649802</td>
+          <td>scenario</td>
+          <td>AS-04</td>
+          <td>malicious_deep_link</td>
+          <td>genuine</td>
+          <td>attack</td>
+          <td class="fp">DETECTED</td>
+          <td class="num">1</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T153050_1839649803</td>
+          <td>scenario</td>
+          <td>AS-04</td>
+          <td>deep_link_phishing_login</td>
+          <td>direct</td>
+          <td>attack</td>
+          <td class="fp">DETECTED</td>
+          <td class="num">1</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T153104_1839649804</td>
+          <td>scenario</td>
+          <td>AS-04</td>
+          <td>deep_link_phishing_login</td>
+          <td>genuine</td>
+          <td>attack</td>
+          <td class="fp">DETECTED</td>
+          <td class="num">1</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T154442_1839849811</td>
+          <td>scenario</td>
+          <td>AS-05</td>
+          <td>debugger_attach</td>
+          <td>genuine</td>
+          <td>attack</td>
+          <td class="fp">DETECTED</td>
+          <td class="num">2</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T154530_1839649806</td>
+          <td>scenario</td>
+          <td>AS-05</td>
+          <td>debugger_attach</td>
+          <td>direct</td>
+          <td>attack</td>
+          <td class="fp">DETECTED</td>
+          <td class="num">1</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T154545_1839649807</td>
+          <td>scenario</td>
+          <td>AS-05</td>
+          <td>debugger_attach</td>
+          <td>genuine</td>
+          <td>attack</td>
+          <td class="fp">DETECTED</td>
+          <td class="num">1</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T154656_1839649808</td>
+          <td>scenario</td>
+          <td>AS-06</td>
+          <td>sensitive_logging_storage_exposure</td>
+          <td>genuine</td>
+          <td>attack</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T154830_1839649809</td>
+          <td>scenario</td>
+          <td>AS-06</td>
+          <td>clipboard_and_webview_file_access</td>
+          <td>direct</td>
+          <td>attack</td>
+          <td class="fp">DETECTED</td>
+          <td class="num">1</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T154905_1839649810</td>
+          <td>scenario</td>
+          <td>AS-06</td>
+          <td>clipboard_and_webview_file_access</td>
+          <td>genuine</td>
+          <td>attack</td>
+          <td class="fp">DETECTED</td>
+          <td class="num">1</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T155025_1839649811</td>
+          <td>scenario</td>
+          <td>AS-07</td>
+          <td>webview_stored_xss_via_transfer</td>
+          <td>genuine</td>
+          <td>attack</td>
+          <td class="fp">DETECTED</td>
+          <td class="num">1</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T155248_1839649812</td>
+          <td>scenario</td>
+          <td>AS-07</td>
+          <td>webview_link_hijack</td>
+          <td>direct</td>
+          <td>attack</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T155329_1839649813</td>
+          <td>scenario</td>
+          <td>AS-07</td>
+          <td>webview_xss_external_storage_file</td>
+          <td>genuine</td>
+          <td>attack</td>
+          <td class="fp">DETECTED</td>
+          <td class="num">1</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T155409_1839649814</td>
+          <td>scenario</td>
+          <td>AS-08</td>
+          <td>devlogin_backdoor</td>
+          <td>genuine</td>
+          <td>attack</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T155509_1839649815</td>
+          <td>scenario</td>
+          <td>AS-08</td>
+          <td>foreign_account_deposit_ui</td>
+          <td>direct</td>
+          <td>attack</td>
+          <td class="fp">DETECTED</td>
+          <td class="num">1</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T155544_1839649816</td>
+          <td>scenario</td>
+          <td>AS-08</td>
+          <td>brute_force_login</td>
+          <td>genuine</td>
+          <td>attack</td>
+          <td class="fp">DETECTED</td>
+          <td class="num">3</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T155744_1839649817</td>
+          <td>mixed</td>
+          <td>MIXED</td>
+          <td>benign_journey</td>
+          <td></td>
+          <td>benign</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T160057_1839649818</td>
+          <td>mixed</td>
+          <td>MIXED</td>
+          <td>benign_journey</td>
+          <td></td>
+          <td>benign</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T160450_1839649819</td>
+          <td>mixed</td>
+          <td>MIXED</td>
+          <td>benign_journey</td>
+          <td></td>
+          <td>benign</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T160833_1839649820</td>
+          <td>mixed</td>
+          <td>MIXED</td>
+          <td>benign_journey</td>
+          <td></td>
+          <td>benign</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T161329_1839749824</td>
+          <td>mixed</td>
+          <td>MIXED</td>
+          <td>benign_journey</td>
+          <td></td>
+          <td>benign</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T161449_1839649822</td>
+          <td>mixed</td>
+          <td>AS-02</td>
+          <td>broadcast_receiver_sms_injection</td>
+          <td>genuine</td>
+          <td>attack</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T161514_1839649823</td>
+          <td>mixed</td>
+          <td>AS-07</td>
+          <td>webview_xss_external_storage_file</td>
+          <td>direct</td>
+          <td>attack</td>
+          <td class="fp">DETECTED</td>
+          <td class="num">1</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T161547_1839649824</td>
+          <td>mixed</td>
+          <td>AS-03</td>
+          <td>mitm_cleartext_credential_capture</td>
+          <td>genuine</td>
+          <td>attack</td>
+          <td class="fp">DETECTED</td>
+          <td class="num">1</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T161714_1839649825</td>
+          <td>mixed</td>
+          <td>MIXED</td>
+          <td>benign_journey</td>
+          <td></td>
+          <td>benign</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T162043_1839649826</td>
+          <td>mixed</td>
+          <td>AS-06</td>
+          <td>clipboard_and_webview_file_access</td>
+          <td>direct</td>
+          <td>attack</td>
+          <td class="fp">DETECTED</td>
+          <td class="num">1</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T162117_1839649827</td>
+          <td>mixed</td>
+          <td>AS-05</td>
+          <td>debugger_attach</td>
+          <td>genuine</td>
+          <td>attack</td>
+          <td class="fp">DETECTED</td>
+          <td class="num">1</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T162205_1839649828</td>
+          <td>mixed</td>
+          <td>AS-06</td>
+          <td>sensitive_logging_storage_exposure</td>
+          <td>direct</td>
+          <td>attack</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T162309_1839649829</td>
+          <td>mixed</td>
+          <td>MIXED</td>
+          <td>benign_journey</td>
+          <td></td>
+          <td>benign</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T162448_1839649830</td>
+          <td>mixed</td>
+          <td>AS-04</td>
+          <td>deep_link_phishing_login</td>
+          <td>genuine</td>
+          <td>attack</td>
+          <td class="fp">DETECTED</td>
+          <td class="num">1</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T162543_1839649831</td>
+          <td>mixed</td>
+          <td>MIXED</td>
+          <td>benign_journey</td>
+          <td></td>
+          <td>benign</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T162653_1839649832</td>
+          <td>mixed</td>
+          <td>AS-08</td>
+          <td>brute_force_login</td>
+          <td>direct</td>
+          <td>attack</td>
+          <td class="fp">DETECTED</td>
+          <td class="num">2</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T162751_1839649833</td>
+          <td>mixed</td>
+          <td>AS-01</td>
+          <td>sqli_provider_sortorder</td>
+          <td>genuine</td>
+          <td>attack</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T162852_1839649834</td>
+          <td>mixed</td>
+          <td>MIXED</td>
+          <td>benign_journey</td>
+          <td></td>
+          <td>benign</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T162957_1839649835</td>
+          <td>mixed</td>
+          <td>MIXED</td>
+          <td>benign_journey</td>
+          <td></td>
+          <td>benign</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T163038_1839649836</td>
+          <td>mixed</td>
+          <td>AS-02</td>
+          <td>exported_screens_spoofed_uname</td>
+          <td>direct</td>
+          <td>attack</td>
+          <td class="fp">DETECTED</td>
+          <td class="num">4</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T163058_1839649837</td>
+          <td>mixed</td>
+          <td>MIXED</td>
+          <td>benign_journey</td>
+          <td></td>
+          <td>benign</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T163418_1839649838</td>
+          <td>mixed</td>
+          <td>AS-02</td>
+          <td>exported_beneficiary_autofill</td>
+          <td>genuine</td>
+          <td>attack</td>
+          <td class="fp">DETECTED</td>
+          <td class="num">1</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T163533_1839649839</td>
+          <td>mixed</td>
+          <td>AS-07</td>
+          <td>webview_xss_external_storage_file</td>
+          <td>direct</td>
+          <td>attack</td>
+          <td class="fp">DETECTED</td>
+          <td class="num">1</td>
+          <td class="err"></td>
+        </tr>
+        <tr>
+          <td>20261208T163606_1839649840</td>
+          <td>mixed</td>
+          <td>MIXED</td>
+          <td>benign_journey</td>
+          <td></td>
+          <td>benign</td>
+          <td class="tn">clean</td>
+          <td class="num">0</td>
+          <td class="err"></td>
+        </tr></tbody>
+    </table>
+    </div>
+</section>
+
+</main>
+<footer>IntelliRASP evaluation &middot; on-device RULE + ML responses only</footer>
+</body></html>

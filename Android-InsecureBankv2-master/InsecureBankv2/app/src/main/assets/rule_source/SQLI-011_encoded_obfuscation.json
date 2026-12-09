@@ -1,0 +1,7 @@
+{
+  "id": "SQLI-011",
+  "name": "Encoded/obfuscated SQL payload",
+  "severity": "HIGH",
+  "pattern": "(?i)(/\\*!?\\d*|\\*/\\s*(or|and|select|union|drop|insert|update|delete)\\b|0x[0-9a-f]{4,}|\\bchar\\s*\\(\\s*\\d+\\s*(,\\s*\\d+\\s*)+|\\bunhex\\s*\\(|\\bfrom_base64\\s*\\(|\\bconcat\\s*\\(\\s*0x)",
+  "description": "Hex literals, CHAR(), comment wrappers and other encodings used to evade keyword filters"
+}

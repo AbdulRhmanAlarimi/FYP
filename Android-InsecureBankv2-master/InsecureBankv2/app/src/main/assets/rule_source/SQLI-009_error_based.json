@@ -1,0 +1,7 @@
+{
+  "id": "SQLI-009",
+  "name": "Error-based SQL injection",
+  "severity": "HIGH",
+  "pattern": "(?i)(\\bextractvalue\\s*\\(|\\bupdatexml\\s*\\(|\\bfloor\\s*\\(\\s*rand\\s*\\(|\\bexp\\s*\\(\\s*~|\\bcast\\s*\\([^)]{0,80}\\bas\\s+(int|integer|numeric)\\b|\\bconvert\\s*\\([^)]{0,80}\\b(int|integer)\\b)",
+  "description": "Functions that force the database to emit data inside an error message"
+}

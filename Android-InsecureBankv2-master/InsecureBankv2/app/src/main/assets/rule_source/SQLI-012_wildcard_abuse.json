@@ -1,0 +1,7 @@
+{
+  "id": "SQLI-012",
+  "name": "LIKE wildcard abuse",
+  "severity": "HIGH",
+  "pattern": "(?i)(^\\s*[%_]+\\s*$|%{3,}|_{3,})",
+  "description": "Pure or repeated SQL wildcards that turn a LIKE filter into a full-table scan / bypass"
+}

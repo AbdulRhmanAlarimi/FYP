@@ -1,7 +1,7 @@
 {
   "id": "SQLI-001",
-  "name": "Tautology injection",
+  "name": "Tautology / boolean SQL injection",
   "severity": "HIGH",
-  "pattern": "(?i)('\\s*or\\s*'[^']*'\\s*=\\s*'[^']*|\\\"\\s*or\\s*\\\"[^\\\"]*\\\"\\s*=\\s*\\\"[^\\\"]*|\\bor\\s+1\\s*=\\s*1\\b)",
-  "description": "' OR '1'='1 style always-true predicate that returns every row"
+  "pattern": "(?i)('\\s*(or|and)\\s*'[^']*'\\s*=\\s*'[^']*|\\\"\\s*(or|and)\\s*\\\"[^\\\"]*\\\"\\s*=\\s*\\\"[^\\\"]*|\\b(or|and)\\s+\\d+\\s*=\\s*\\d+\\b|\\b(or|and)\\s+true\\b|\\b(or|and)\\s+false\\b)",
+  "description": "Always-true/false boolean predicate used to bypass filters or blind-test conditions"
 }

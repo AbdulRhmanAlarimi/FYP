@@ -1,0 +1,11 @@
+{
+  "id": "AS08-DEVLOGIN",
+  "name": "Use of the development login endpoint",
+  "severity": "CRITICAL",
+  "action": "alert",
+  "event_id": "ME-10",
+  "logic": "all",
+  "conditions": [
+    {"field": "url_path", "op": "eq", "value": "/devlogin"}
+  ]
+}

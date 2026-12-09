@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Environment;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.webkit.WebChromeClient;
@@ -12,7 +13,9 @@ import android.widget.Toast;
 
 import com.marcohc.toasteroid.Toasteroid;
 
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileReader;
 
 /*
 The page that allows the user to view transaction history for the logged in user
@@ -42,7 +45,7 @@ public class ViewStatement extends Activity {
 
 			
 			//hook me - 03
-			Rasp.webview("file://" + Environment.getExternalStorageDirectory() + "/Statements_" + uname + ".html", "LOAD", true, "ViewStatement");
+			Rasp.webview("file://" + Environment.getExternalStorageDirectory() + "/Statements_" + uname + ".html", "LOAD", true, "ViewStatement", readStatement(fileToCheck));
 
 
 			//   Location where the statements are stored locally on the device sdcard
@@ -64,6 +67,28 @@ public class ViewStatement extends Activity {
 
 
 	}
+
+	private static String readStatement(File file) {
+		StringBuilder text = new StringBuilder();
+		BufferedReader reader = null;
+		try {
+			reader = new BufferedReader(new FileReader(file));
+			char[] buf = new char[4096];
+			int n;
+			while ((n = reader.read(buf)) != -1 && text.length() < 262144) {
+				text.append(buf, 0, n);
+			}
+		} catch (Exception e) {
+			Log.e("ViewStatement", "statement read failed: " + e);
+		} finally {
+			if (reader != null) {
+				try { reader.close(); } catch (Exception ignored) {}
+			}
+		}
+		Log.i("ViewStatement", "statement read length=" + text.length());
+		return text.toString();
+	}
+
 	// Added for handling menu operations
 	@Override
 	public boolean onCreateOptionsMenu(Menu menu) {

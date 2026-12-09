@@ -1,0 +1,11 @@
+{
+  "id": "AS01-LOGIN-INPUT",
+  "name": "Injection characters in login input",
+  "severity": "HIGH",
+  "action": "alert",
+  "event_id": "ME-06",
+  "logic": "all",
+  "conditions": [
+    {"field": "validation_result", "op": "eq", "value": "SUSPICIOUS"}
+  ]
+}

@@ -1,0 +1,28 @@
+IntelliRASP on-device performance report
+========================================
+generated_at      : 2026-12-08T10:48:02.489889+00:00
+response_source   : on-device files/alerts.jsonl (RaspResponse)
+detection_actions : alert, block, terminate
+baseline_rules    : AS07, AS09, EMULATOR, ROOT
+excluded_attacks  : debugger, apk_tamper, apk_tampering, tamper_apk, emulator, root
+sessions          : 19 total, 19 valid, 0 skipped
+WARNING           : baseline responses excluded by rule: AS07, AS09, EMULATOR, ROOT
+
+group        TP   FP   TN   FN      Acc     FPR  Recall    Prec      F1
+------------------------------------------------------------------------------------
+AS-01         1    0    6    0  100.0%   0.0% 100.0% 100.0% 100.0%
+           matrix rows=true benign/attack, cols=pred benign/attack: [[6, 0], [0, 1]]
+AS-02         1    0    6    0  100.0%   0.0% 100.0% 100.0% 100.0%
+           matrix rows=true benign/attack, cols=pred benign/attack: [[6, 0], [0, 1]]
+AS-03         1    0    6    0  100.0%   0.0% 100.0% 100.0% 100.0%
+           matrix rows=true benign/attack, cols=pred benign/attack: [[6, 0], [0, 1]]
+AS-04         1    0    6    0  100.0%   0.0% 100.0% 100.0% 100.0%
+           matrix rows=true benign/attack, cols=pred benign/attack: [[6, 0], [0, 1]]
+AS-08         0    0    6    1   85.7%   0.0%   0.0%   0.0%   0.0%
+           matrix rows=true benign/attack, cols=pred benign/attack: [[6, 0], [1, 0]]
+GENERAL       4    0    6    1   90.9%   0.0%  80.0% 100.0%  88.9%
+           matrix rows=true benign/attack, cols=pred benign/attack: [[6, 0], [1, 4]]
+MIXED         2    0    4    2   75.0%   0.0%  50.0% 100.0%  66.7%
+           matrix rows=true benign/attack, cols=pred benign/attack: [[4, 0], [2, 2]]
+ALL           6    0   10    3   84.2%   0.0%  66.7% 100.0%  80.0%
+           matrix rows=true benign/attack, cols=pred benign/attack: [[10, 0], [3, 6]]

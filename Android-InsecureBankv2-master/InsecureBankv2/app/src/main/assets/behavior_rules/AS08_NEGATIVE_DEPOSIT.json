@@ -1,0 +1,12 @@
+{
+  "id": "AS08-NEGATIVE-DEPOSIT",
+  "name": "Deposit with a negative amount",
+  "severity": "HIGH",
+  "action": "alert",
+  "event_id": "ME-09",
+  "logic": "all",
+  "conditions": [
+    {"field": "operation", "op": "eq", "value": "DEPOSIT"},
+    {"field": "amount", "op": "regex", "value": "^\\s*-"}
+  ]
+}

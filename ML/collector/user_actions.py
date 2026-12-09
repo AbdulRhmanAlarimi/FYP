@@ -1,22 +1,133 @@
 from config import find, tap, type_in, by_text, PKG
 import screens as S
 from appium.webdriver.common.appiumby import AppiumBy
+from selenium.common.exceptions import TimeoutException
 from human_pauses import think, REVIEW_PAUSE, READ_PAUSE
 
 
 # ------- Helper functions -----------
+def dismiss_blocking_dialog(driver):
+    """OK any modal that can cover the tile grid (alerts, ANR wait/close)."""
+    for rid_ in ("android:id/button1", "android:id/aerr_wait", "android:id/aerr_close"):
+        for element in driver.find_elements(AppiumBy.ID, rid_):
+            try:
+                element.click()
+            except Exception:
+                pass
+
+
+def scroll_to_text(driver, text):
+    """Scroll a list/grid until `text` is visible (handles off-screen tiles)."""
+    try:
+        driver.find_element(
+            AppiumBy.ANDROID_UIAUTOMATOR,
+            'new UiScrollable(new UiSelector().scrollable(true).instance(0))'
+            f'.scrollIntoView(new UiSelector().text("{text}").instance(0))',
+        )
+        return True
+    except Exception:
+        return False
+
+
 def open_tile(driver, label):
-    tap(driver, by_text(label))
-    think(READ_PAUSE)
+    last_error = None
+    for attempt in range(3):
+        try:
+            tap(driver, by_text(label), timeout=8)
+            think(READ_PAUSE)
+            return
+        except TimeoutException as exc:
+            last_error = exc
+            dismiss_blocking_dialog(driver)
+            if not on_home(driver):
+                try:
+                    driver.back()
+                    think(0.5)
+                except Exception:
+                    pass
+            if attempt == 0:
+                scroll_to_text(driver, label)
+            else:
+                try:
+                    driver.swipe(540, 1600, 540, 600, 300)
+                except Exception:
+                    pass
+            think(0.5)
+    raise last_error
+
+def pick_beneficiary(driver, bene_name):
+    """Select a beneficiary from the picker list, scrolling until the row is visible.
+
+    The list holds every beneficiary ever registered (it can be very long), so the
+    chosen name is usually off-screen and a plain tap times out. The picker is a
+    ListView nested in a ScrollView, so try scrolling either container before
+    falling back to manual swipes.
+    """
+    locator = by_text(bene_name)
+    try:
+        tap(driver, locator, timeout=3)
+        return
+    except TimeoutException:
+        pass
+    for scrollable in (
+        'new UiSelector().className("android.widget.ListView")',
+        'new UiSelector().scrollable(true).instance(0)',
+    ):
+        try:
+            driver.find_element(
+                AppiumBy.ANDROID_UIAUTOMATOR,
+                f'new UiScrollable({scrollable})'
+                f'.scrollIntoView(new UiSelector().text("{bene_name}"))',
+            )
+            tap(driver, locator, timeout=3)
+            return
+        except Exception:
+            pass
+    last_error = None
+    for _ in range(15):
+        try:
+            tap(driver, locator, timeout=2)
+            return
+        except TimeoutException as exc:
+            last_error = exc
+            try:
+                driver.swipe(540, 1900, 540, 700, 300)
+            except Exception:
+                pass
+            think(0.3)
+    raise last_error
 
 def select_from_dropdown(driver, dropwon_id, tile_name):
     tap(driver, dropwon_id)
     tap(driver, by_text(tile_name))
 
+def on_home(driver):
+    """True when the post-login tile grid is actually visible."""
+    try:
+        if driver.find_elements(*S.HOME["logout"]):
+            return True
+        return bool(driver.find_elements(*by_text(S.TILE["account_details"])))
+    except Exception:
+        return False
+
+
 def go_back(driver):
+    """Leave the current screen and make sure we are back on the tile grid.
+
+    Some screens (ViewStatement with a JS alert, error dialogs) swallow the
+    first BACK press, which used to leave the next action on the wrong screen.
+    """
     think(1.5)      # glance at the result/confirmation, then leave
     hide_keyboard(driver)
-    driver.back()
+    for _ in range(4):
+        try:
+            driver.back()
+        except Exception:
+            pass
+        think(0.4)
+        dismiss_blocking_dialog(driver)
+        if on_home(driver):
+            return
 
 # ------- Login and manage account actions -----------
 def login(driver, user, pw):
@@ -51,9 +162,13 @@ def login_with_typos(driver, user, pw, rng = None , n_typos = 0):
     login(driver, user, pw)
 
 def refresh(driver, locator):
-    """press the screen's Refresh button and look at the result"""
-    tap(driver, locator)
-    think(READ_PAUSE)
+    """press the screen's Refresh button and look at the result (optional)"""
+    try:
+        tap(driver, locator)
+        think(READ_PAUSE)
+    except TimeoutException:
+        dismiss_blocking_dialog(driver)
+        think(0.5)
 
 def update_profile(driver, email, refresh_first=False):
     open_tile(driver, S.TILE["profile"])
@@ -148,7 +263,7 @@ def transfer_to_beneficiary(driver, amount, account_from, bene_name, get_account
         press_get_accounts(driver)
     type_in(driver, S.TRANSFER["from"], account_from)
     tap(driver, S.TRANSFER["pick_bene"])
-    tap(driver, by_text(bene_name))
+    pick_beneficiary(driver, bene_name)
     if get_accounts in ("last", "twice"):
         press_get_accounts(driver)
     type_in(driver, S.TRANSFER["amount"], amount)
